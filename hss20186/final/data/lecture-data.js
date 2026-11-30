@@ -1,244 +1,248 @@
-// Cards built from lectures/Lecture-01..21.md. {{answer|alt}} marks blanks.
-// Blank rule: only blank things worth memorizing (names, defining features, order, classification) — never filler words.
-//  T(lec,"Term|alias","description with {{key details}}")
-//      -> card A: description shown with details filled in, you type the TERM        (keyword blank → description)
-//      -> card B: TERM shown, description with {{details}} blanked, you fill them    (keyword → description blanks)
-//  W(lec,"sentence with {{composer}} / {{work}} blanks")  -> composer·work recall
-//  F(lec,"sentence with {{blanks}}")                       -> fact
+// Final exam cards, lectures 14–21. Criteria: exam-prep/question-criteria.md
+//   T(lec,"Term|alias","description with {{key details}}")  -> card A: type the TERM / card B: fill the details
+//   F(lec,"context sentence with {{key words}}")             -> typed blanks (max 2). "{{~a}} {{~b}}" = either order
+//   C(lec,"context + question",["correct","wrong",...],"why") -> multiple choice (first option is correct; shuffled)
 const THEORY=(function(){
-const CATS={term:{label:"Term",ask:"Which term is this?"},work:{label:"Composer·Work",ask:""},fact:{label:"Fact",ask:""}};
+const CATS={term:{label:"Term",ask:"Which term is this?"},fact:{label:"Blank",ask:""},choice:{label:"Choice",ask:""}};
 const Q=[];
 const T=(lec,term,text,extra)=>Q.push({cat:"term",lec,term,text,extra});
-const W=(lec,text,extra)=>Q.push({cat:"work",lec,text,extra});
 const F=(lec,text,extra)=>Q.push({cat:"fact",lec,text,extra});
-/* ---------- L1 ---------- */
-T(1,"Gregorian chant|chant","The one-line, {{monophonic}} music of the {{Roman Catholic Church}}; no harmony, no instruments, no regular rhythm, narrow pitch range, speech-like.");
-T(1,"Monophony|monophonic","Texture of {{one melody}} with {{no harmony}}.");
-T(1,"Polyphony|polyphonic","Texture of multiple {{independent}} melodic lines sounding at once; developed {{after}} chant.");
-T(1,"Melismatic","Text setting with {{many notes}} sung on {{one syllable}}.");
-F(1,"Order of music history: {{Middle Ages}} → {{Renaissance}} → {{Baroque}} → {{Classical}} → {{Romantic}} → Post-Romantic/Impressionist → Twentieth century.");
-F(1,"Order inside the Middle Ages: {{Early Christian period}} → {{Gregorian chant}} → development of {{polyphony}}.");
-F(1,"Medieval social hierarchy, top → bottom: {{Pope/Church}} and {{Monarch}}, then Nobles, Knights, Merchants/farmers/craftsmen, Peasants.");
-W(1,"Contrast piece played against chant in class: \"Panis Angelicus\" by {{César Franck}}, which has a female voice, instrument, harmony, tonality and clear cadence.");
-F(1,"Gregorian chant has no {{female voice}}, no {{instrument}}, no {{harmony}} and no {{rhythm}}; narrow pitch range, speech-like.");
-/* ---------- L2 ---------- */
-T(2,"Syllabic chant|syllabic","{{One}} note per syllable; direct reading; {{narrow}} pitch range.");
-T(2,"Melismatic chant","{{Many}} notes per syllable; complex reading; {{broad}} pitch range.");
-F(2,"\"Gloria in excelsis Deo\" is {{syllabic}}; \"Kyrie eleison\" is {{melismatic}}.");
-F(2,"Chant is named after Pope {{Gregory the Great|Gregory I|Gregory}}.");
-F(2,"Major scale half steps lie between notes {{3–4}} and {{7–8}}; minor scale half steps between {{2–3}} and {{5–6}}.");
-F(2,"The authentic church modes are {{Dorian}}, {{Phrygian}}, {{Lydian}} and {{Mixolydian}}; each has a plagal \"Hypo-\" mode.");
-F(2,"In modes {{1, 2, 5 and 6}} the B can be flatted.");
-F(2,"Chant was sung in the church, by men in {{monasteries}} and by women in {{convents|nunneries}}.");
-T(2,"Secular music","Non-church music — the \"{{pop music}}\" of the {{Middle Ages}}.");
-/* ---------- L3 ---------- */
-F(3,"The seven white-note modes: {{Ionian}}, Dorian, Phrygian, Lydian, Mixolydian, {{Aeolian}}, {{Locrian}}.");
-T(3,"Minstrels","Medieval {{secular}} singer-poets; songs of {{love}}, romance or historical events.");
-F(3,"French minstrels are the {{Trouvères}} and {{Troubadours}}; German minstrels are the {{Minnesingers}}.");
-W(3,"\"Unter der linden\" — {{Walther von der Vogelweide}}, a {{Minnesinger}} song.");
-W(3,"\"Latento di Tristano\" — {{Anonymous}}, medieval secular {{dance}} music.");
-T(3,"Rhythm","The time domain of music: {{long or short}} durations of tones. Chant has {{none}}.");
-T(3,"Meter","Long and short tones repeating in a {{pattern}}; clearly felt in {{dance}}.");
-F(3,"Sacred music: place {{church}}, lyrics {{Latin}}, instruments {{no}}. Secular music: place {{castle/palace}}, lyrics {{native language}}, instruments {{yes}}.");
-F(3,"Medieval music, {{dance}} and {{poem}} were closely linked.");
-/* ---------- L4 ---------- */
-T(4,"Organum","The earliest {{polyphonic}} music: a second voice added to a {{Gregorian}} melody at a {{5th|fifth}} or {{4th|fourth}}.");
-F(4,"In organum the original chant is the {{principal}} voice and the added voice is the {{organal}} voice.");
-F(4,"Three types of organum: {{parallel}}, {{contrary}}, {{crossing}}.");
-T(4,"Pythagoras","Proposed the theory of musical {{intervals}}: the {{simpler}} the number ratio, the more consonant the sound.");
-F(4,"Interval ratios: octave {{2:1}}, perfect 5th {{3:2}}, perfect 4th {{4:3}}, major 3rd {{5:4}}, minor 3rd {{6:5}}.");
-W(4,"\"Rex caeli\" — {{Anonymous}}, {{organum}} with principal voice + organal voice.");
-F(4,"Polyphony went from {{improvised}} to {{notated}}; it is the most important feature in the development of {{Western}} music.");
-/* ---------- L5 ---------- */
-T(5,"Notre Dame School","Paris composers of {{organum}}: {{Léonin|Leonin}} and {{Pérotin|Perotin}}.");
-W(5,"{{Léonin}} — \"Alleluia Pascha nostrum\": organum with a {{duplum}} over a sustained {{tenor}}; first known composer of {{polyphony}}.");
-W(5,"{{Pérotin}} — \"Viderunt Omnes\": organum expanded to {{four}} voices (quadruplum, triplum, duplum, tenor).");
-F(5,"Pérotin was Léonin's {{successor}}; he expanded organum by increasing the number of {{voice parts}}.");
-F(5,"The development of organum ended with the invention of {{rhythm notation}}.");
-T(5,"Ars Nova","French music of the {{later Middle Ages}}; \"{{new art}}\"; triple meter gives way to {{duple}} meter.");
-F(5,"Triple meter (3/4) symbolized the perfection of the {{Trinity}}; Renaissance composers preferred {{duple}} meter (2/4).");
-W(5,"{{Guillaume de Machaut}} — \"Ma fin est mon commencement\": a polyphonic {{rondeau|chanson}} whose B section is {{backward|retrograde}} of the A section.");
-W(5,"{{Machaut}} — \"La Messe de Nostre Dame\": the Agnus Dei is a polyphonic {{Mass}}.");
-F(5,"Machaut composed both {{sacred}} and {{secular}} music and was notable for using {{polyphony}} in secular music.");
-F(5,"Baude Cordier wrote a {{heart-shaped}} score of a chanson about {{love}}.");
-T(5,"Mass","The most {{solemn}} ritual of the Catholic Church; divided into the {{Ordinary}} (same every day) and the {{Proper}} (varies by day).");
-F(5,"The Ordinary of the Mass: {{Kyrie}}, {{Gloria}}, {{Credo}}, {{Sanctus}}, {{Agnus Dei}}.");
-F(5,"The Proper of the Mass: {{Introit}}, {{Gradual}}, {{Alleluia|Tract}}, {{Offertory}}, {{Communion}}.");
-F(5,"Order of the Mass: {{Introit}} → Kyrie → {{Gloria}} → Gradual → Alleluia → {{Credo}} → Offertory → {{Sanctus}} → Agnus Dei → {{Communion}}.");
-W(5,"{{Hildegard of Bingen}} — \"Kyrie\" and \"Alleluia, O virga mediatrix\"; {{Palestrina}} — Gloria from the \"Pope Marcellus Mass\".");
-/* ---------- L6 ---------- */
-T(6,"A cappella","Voices {{alone}}, with {{no instruments}}; the Renaissance was its golden age.");
-T(6,"Imitation","Voices {{echoing}} one another's melody in turn; the basis of Renaissance {{polyphony}}.");
-T(6,"Motet","{{Sacred}} polyphony with a {{Latin}} text; composed in {{northern}} Europe; texts praising the {{Virgin Mary}} were popular.");
-W(6,"{{Josquin des Prez}} — \"Ave Maria\": a {{motet}} for {{4}} voices (Superius, Altus, Tenor, Bassus) entering by {{imitation}}.");
-F(6,"Josquin was born in {{northern}} Europe and worked for courts in {{Italy}}; he wrote motets and Masses.");
-T(6,"Madrigal","{{Secular}}, polyphonic, {{a cappella}} music set to {{poetry}}; {{Italian}}.");
-F(6,"Two secular genres joining poetry and music: French {{chanson}} and Italian {{madrigal}}.");
-T(6,"Part song","A {{separate line}} for {{each singer}}, combined into a harmonious whole.");
-T(6,"Word painting","Music that directly reflects the {{meaning}} of the words: \"death\" → {{harsh dissonance}}; \"heaven\", \"star\" → {{ascending}} line.");
-W(6,"{{Luca Marenzio}} — \"Solo e pensoso\": a madrigal for {{five}} voices; word painting on \"{{sospirando}}\" (sighing).");
-/* ---------- L7 ---------- */
-F(7,"Baroque = era of {{absolute monarchy}}; courts modeled on {{Versailles}}, whose {{Hall of Mirrors}} shows the love of elaborate decoration.");
-F(7,"Court musical establishment: {{opera}} troupes, {{chapel choirs}}, {{orchestras}}.");
-F(7,"Vivaldi was a {{priest}} and composer; Handel was an {{opera impresario}}.");
-T(7,"Homophony|homophonic","One {{main melody}} accompanied by {{chords}}.");
-F(7,"Polyphony = two or more melodic lines of {{relatively equal}} importance, with {{imitation}}.");
-F(7,"Texture over time: Middle Ages {{monophonic}} → Renaissance–Baroque {{polyphonic}} → Classical onward {{homophonic}}.");
-W(7,"Renaissance vs. Baroque: {{Josquin}}'s \"Ave Maria\" (polyphony) vs. {{Caccini}}'s \"Amarilli mia bella\" (homophony / monody).");
-T(7,"Florentine Camerata","Aristocratic {{humanists}} in {{Florence}} who wanted to revive the music-drama of {{ancient Greece}}, stressing the emotional power of the {{text}}; Giovanni de' {{Bardi}}.");
-T(7,"Monody","{{Solo}} melody moving freely over {{simple chords}}; an expressive \"{{new style}}\".");
-F(7,"The most notable new genre of the Baroque was {{opera}}.");
-T(7,"Figured bass|basso continuo|continuo","A bass line with {{numbers (figures)}} under the notes showing the {{chords}} to play above it.");
-/* ---------- L8 ---------- */
-T(8,"Opera","Large-scale {{music drama}} combining poetry, acting, scenery, costumes with {{singing}} and {{instrumental}} music.");
-T(8,"Libretto","The {{text}} of an opera; earliest ones based on {{mythology}}, epic poetry, ancient history.");
-F(8,"Components of opera: orchestral {{overture}}, {{arias}} (lyrical songs), {{recitatives}} (speechlike), and ensembles including {{choruses}}.");
-T(8,"Aria","A {{lyrical}} song in an opera.");
-T(8,"Recitative","{{Speechlike}} declamation of the text in an opera.");
-W(8,"{{Monteverdi}} — \"Orfeo\" (L'Orfeo, favola in musica): legend of {{Orpheus}}, written for the Carnival at {{Mantua}}.");
-W(8,"Monteverdi's last opera is \"The Coronation of Poppea\"; the first public opera houses opened in {{Venice}}.");
-F(8,"Orfeo plot: Act I wedding joy → Act II Eurydice dies of a {{snake}} bite → Act III Orpheus crosses the lake to the {{Underworld}} → Act IV Orpheus {{looks back}} and loses her → Act V {{Apollo}} takes him to Heaven.");
-F(8,"Rulers of the Underworld in Orfeo: {{Pluto|Plutone}} and {{Proserpina}}; the opera ends with the dance {{moresca}}.");
-F(8,"Monteverdi stands between the {{Renaissance}} and the {{Baroque}}.");
-/* ---------- L9 ---------- */
-F(9,"Baroque music drama genres: {{opera}}, {{cantata}}, {{oratorio}}.");
-T(9,"Cantata","From {{cantare}} (\"to sing\"); early Italian: 1–2 {{soloists}} with simple accompaniment, built on {{recitativos and arias}}; short; sacred or secular.");
-W(9,"{{J. S. Bach}} — \"Coffee Cantata\": a {{secular}} cantata (\"Without my morning coffee…\").");
-W(9,"{{J. S. Bach}} — \"Wachet auf, ruft uns die Stimme\", BWV 140: a {{Lutheran church}} cantata that elaborates the weekly {{hymn}}.");
-F(9,"Bach's life: born in {{Eisenach}}; Weimar court organist; Cöthen; cantor at St. Thomas Church in {{Leipzig}}; works include St. Matthew Passion and Mass in B Minor.");
-T(9,"Oratorio","From \"place of {{prayer}}\"; large-scale dramatic genre with a {{sacred}} text; soloists, chorus, orchestra; {{biblical}} story; {{not staged or costumed}}.");
-F(9,"Opera vs. oratorio: both have {{aria and recitative}}; only opera has {{costume, acting, stage}}; only oratorio has a {{narrator (testo)}}.");
-T(9,"Testo","The {{narrator}} in an {{oratorio}} (absent in opera).");
-T(9,"BWV","The {{work catalogue}} number of {{Bach}}.");
-/* ---------- L10 ---------- */
-F(10,"The oratorio began in the {{oratory}} (prayer room), where {{Saint Philip Neri}} promoted lay singing.");
-W(10,"{{Handel}} (born in {{Halle}}, settled in {{London}}) invented the {{English oratorio}} (Italian + English style; trusted poets; entrepreneurial venture).");
-W(10,"{{Handel}} wrote the operas Giulio Cesare, Tamerlano, Rodelinda and the oratorios Saul, Israel in Egypt, Messiah and Jephtha (his last).");
-F(10,"Handel became completely {{blind}} and was buried in {{Westminster Abbey}}.");
-W(10,"Handel — \"Messiah\": premiere in {{Dublin}}; libretto from {{biblical}} verses; Part 1 {{Christmas}}, Part 2 {{Easter}}, Part 3 {{Redemption}}.");
-W(10,"\"Rejoice greatly\" — {{soprano}} aria, Messiah Part {{1}}; \"Hallelujah Chorus\" — Messiah Part {{2}}.");
-W(10,"{{Riccardo Broschi}} — \"Ombra fedele\" from \"Idaspe\"; sung by the castrato {{Farinelli}} (film: \"Farinelli, Il Castrato\").");
-W(10,"{{Handel}}'s \"Rinaldo\" contains the aria \"Lascia ch'io pianga\" (listening list).");
-/* ---------- L11 ---------- */
-F(11,"Baroque string makers: {{Stradivarius}}, {{Guarneri}}, {{Amati}}; {{gut}} strings gave a softer but more penetrating sound.");
-F(11,"Baroque instrumental music: long flowing lines with {{ornamentation}} (trills, turns); contrast of {{loud and soft}}, solo and ensemble; {{contrapuntal}} texture; {{harpsichord}} for basso continuo.");
-T(11,"Concerto","A {{solo}} player (or players) with an {{orchestra}}, built on {{contrast}}.");
-T(11,"Concerto grosso","Contrast of a {{small group}} vs. the {{full orchestra}} (orchestra vs. orchestra).");
-T(11,"Solo concerto","Contrast of a {{solo, duo or trio}} against the {{orchestra}}.");
-F(11,"Three kinds of contrast in a concerto: {{tempo}} (fast–slow–fast), {{sonority}} (orchestra–solo–orchestra), {{loudness}} (f–p–f–p).");
-T(11,"Ritornello form","An orchestral {{refrain}} alternating with virtuosic {{solo episodes}}.");
-W(11,"{{Vivaldi}} (born in {{Venice}}) wrote over 230 violin concertos; \"The Four Seasons\" = four solo violin concertos.");
-T(11,"Program music","Music accompanied by a {{poem}} or story, with the music {{mirroring}} the action described.");
-F(11,"Spring, 1st movement: {{solo violin trills|violin trills|trills}} = birds; {{whispering orchestra|whispering strings}} = murmuring brooks; {{minor-key scales|minor scales}} = thunder and lightning.");
-W(11,"{{Vivaldi}} — \"Double Concerto\" Op. 3 No. 8, played by {{David and Igor Oistrakh}}.");
-T(11,"Tutti","The {{whole ensemble}}.");
-/* ---------- L12 ---------- */
-T(12,"Baroque suite|suite","A group of short {{dances}} in the {{same key}} with contrasting tempi; a precedent for the Classical {{multimovement}} cycle.");
-F(12,"{{Allemande}} — German, duple. {{Courante}} — French, triple, fast. {{Sarabande}} — Spanish, triple, accent on the {{second}} beat. {{Gigue|Jig}} — Ireland/England, {{6/8 or 12/8}}, fast.");
-F(12,"Optional dances inserted before the gigue: {{Minuet}}, {{Bourrée}}, {{Passepied}}, {{Gavotte}}.");
-W(12,"{{Handel}} — \"Sarabande\" (listening list).");
-W(12,"{{Handel}} — \"Water Music\" Suite No. 2 in {{D}}, HWV 349, movement \"Alla Hornpipe\"; played for a royal party on the {{Thames}}.");
-F(12,"Alla Hornpipe form: A ({{D major}}) – B ({{B minor}}, strings and woodwinds only) – A, i.e. {{ternary}} form.");
-T(12,"Binary form","{{Two}}-part form: {{A-B}}.");
-T(12,"Ternary form","{{Three}}-part form: {{A-B-A}}.");
-/* ---------- L13 ---------- */
-F(13,"Baroque keyboard instruments: the {{organ}} and the {{harpsichord}}.");
-F(13,"Free-style keyboard pieces: {{toccata}} and {{prelude}} (show dexterity); organised style: {{fugue}}.");
-T(13,"Fugue","An organised keyboard form with {{3 or 4}} voices; a {{theme}} pervades the whole structure, entering {{voice by voice}}.");
-T(13,"Subject","The main theme of a fugue, stated {{alone}} at the beginning in {{one}} voice.");
-T(13,"Answer","The other voices {{imitating}} the subject, starting on a {{different tone}}.");
-/* ---------- L14 ---------- */
-F(14,"The Viennese School: {{Haydn}}, {{Mozart}} and {{Beethoven}}.");
-F(14,"New challenges of Classical music: exploring the {{major-minor}} system and large-scale instrumental form ({{sonata form|sonata}}).");
-F(14,"Social background: {{patronage}} of the aristocracy gave composers security; later music moved from palace to {{concert hall}} with the rise of the {{public concert}}.");
-W(14,"Haydn was employed at the {{Eszterháza|Esterhaza}} Palace in {{Hungary}}.");
-T(14,"Theme","A musical idea used as a {{building block}}.");
-T(14,"Motive|motif","A {{fragment}} of a theme.");
-T(14,"Sequence","Repetition of motives at a {{higher or lower}} level.");
-F(14,"A theme can be varied through its {{melodic outline|melody}}, {{rhythm}} or {{harmony}}.");
-T(14,"Absolute music","Instrumental music that communicates through {{form}}, with no story or text.");
-F(14,"Multimovement cycle: I {{Allegro}} in {{sonata-allegro|sonata}} form; II slow, theme and variations or {{A-B-A|ABA}}; III {{minuet and trio}} (later scherzo); IV lively {{sonata-allegro|sonata}} or {{rondo}}.");
-T(14,"Chamber music","Music for a {{small ensemble}} of {{2}} to about 10 players.");
-F(14,"A string quartet is {{two violins|2 violins}}, a {{viola}} and a {{cello}}.");
-F(14,"A piano trio is {{violin}}, piano and {{cello}}.");
-W(14,"{{Mozart}} — 12 Variations on \"{{Ah, vous dirai-je Maman|Ah vous dirai-je Maman|Twinkle Twinkle Little Star}}\", K. 265, for {{piano}}.");
-W(14,"{{Haydn}} — \"{{Emperor|Kaiser}}\" String Quartet, Op. 76 No. {{3}}; the {{2nd|second}} movement is a theme and variations.");
-F(14,"The Emperor Quartet slow movement is based on Haydn's hymn for Emperor {{Franz II|Franz}}, written when {{Napoleon|Napoleonic}}'s armies invaded.");
-/* ---------- L15 ---------- */
-T(15,"Exposition","Sonata-form section that {{states}} the themes: first theme in the {{tonic}}, bridge, second theme in a {{contrasting|dominant}} key, closing theme; it is {{repeated}}.");
-T(15,"Development","Sonata-form section that builds tension through frequent {{modulation}} and {{fragmentation}} of themes and motives.");
-T(15,"Recapitulation","Restatement in sonata form: both themes now in the {{tonic}}, often followed by a {{coda}}.");
-T(15,"Bridge","Passage that {{modulates}} from the first theme to the second theme's key.");
-T(15,"Coda","Closing section added after the {{recapitulation}}.");
-T(15,"Minuet","Originally a {{Baroque}} court dance in {{triple|3/4}} meter, used as the {{third}} movement.");
-F(15,"Minuet and trio form: {{Minuet}} – {{Trio}} – {{Minuet}}; \"{{Da Capo|D.C.}}\" means from the beginning.");
-F(15,"Two popular expanded chamber genres in Mozart's day: {{Divertimento}} and {{Serenade}}.");
-W(15,"{{Mozart}} — \"{{Eine kleine Nachtmusik|A Little Night Music}}\", K. 525: a serenade for outdoor entertainment in {{four|4}} movements.");
-F(15,"Eine kleine Nachtmusik I: {{sonata-allegro|sonata}} form in {{G}} major; theme 1 is an ascending \"{{rocket}}\" theme; theme 2 is graceful, in {{D}} major.");
-F(15,"Eine kleine Nachtmusik III: {{minuet and trio}} form, tempo {{Allegretto}}.");
-W(15,"Mozart copied down {{Allegri}}'s \"{{Miserere}}\" note for note after hearing it once.");
-/* ---------- L16 ---------- */
-T(16,"Sonata","Instrumental work for {{one or two|1 or 2}} instruments in {{three or four|3 or 4}} contrasting movements.");
-F(16,"Beethoven was born in {{Bonn}}, moved to {{Vienna}}, and wrote {{32|thirty-two}} piano sonatas and {{9|nine}} symphonies.");
-T(16,"Heiligenstadt Testament|Heiligenstadt","Beethoven's famous handwritten document from the time of his {{hearing}} loss.");
-F(16,"Beethoven's periods: First — Classical elements from {{Haydn}} and {{Mozart}}; Middle — strong {{dynamic}} contrasts, explosive {{accents}}, longer movements; Third — more {{chromatic}} harmony.");
-F(16,"The symphony's roots: the {{Italian}} opera {{overture}} in three sections, {{fast-slow-fast|fast slow fast}}.");
-W(16,"{{Haydn}}, \"father of the symphony\", wrote over {{100}} symphonies and established the {{four|4}}-movement structure.");
-W(16,"Beethoven's Symphony No. {{3}}, \"{{Eroica}}\", was originally dedicated to {{Napoleon}}.");
-W(16,"Beethoven's Symphony No. {{9}}, \"{{Choral}}\", adds vocal soloists and chorus; text: {{Schiller}}'s \"{{Ode to Joy|An die Freude}}\".");
-F(16,"Symphony No. 5 main motive: \"{{Fate}} knocking at the door\", rhythm short-short-short-{{long}}; key {{C minor}}, Op. {{67}}.");
-F(16,"Symphony No. 5 movements: I {{sonata-allegro|sonata}} form; II {{theme and variations}}; III {{scherzo}} and trio; IV sonata-allegro in {{C major}}.");
-F(16,"Fifth Symphony I: theme 2 is lyrical, in the {{woodwinds}}, {{E-flat|Eb}} major; the development opens with a {{horn}} call; the recapitulation has a brief {{oboe}} cadenza.");
-/* ---------- L17 ---------- */
-T(17,"Opera seria","\"{{Serious}}\" Italian opera on myth and history, mainly {{recitatives}} and {{arias}}, displaying star singers to the {{aristocracy}}.");
-T(17,"Opera buffa","Italian {{comic}} opera with everyday plots, in the {{vernacular}}, for a rising {{merchant}} class.");
-F(17,"Comic opera by country: England — {{ballad opera}}; Germany — {{Singspiel}}; France — {{opéra comique|opera comique}}; Italy — {{opera buffa}}.");
-W(17,"Librettist of opera seria: {{Metastasio|Pietro Metastasio}}.");
-W(17,"{{Da Ponte}} wrote the librettos for Don Giovanni, The Marriage of {{Figaro}} and {{Così fan tutte|Cosi fan tutte}}.");
-F(17,"Mozart was born in {{Salzburg}}; his father was {{Leopold}}.");
-W(17,"{{Mozart}} — \"The {{Magic Flute}}\", K. 620: a {{Singspiel}} and his {{last|final}} opera.");
-F(17,"Magic Flute characters: {{Pamina}} is the daughter of the {{Queen of the Night}}; {{Sarastro}} is the priest; {{Tamino}} and {{Papageno}} are the two men.");
-/* ---------- L18 ---------- */
-F(18,"Classicism stresses {{reason}}, restraint and {{objectivity}}; Romanticism stresses {{emotion}}, excess and {{subjectivity}}.");
-F(18,"Romantic music: expanded {{pitch}} and {{dynamic}} range, rapid {{tempo}} change, free {{form}}, relation to {{literature}}.");
-T(18,"Lied|Lieder|Art song|Kunstlied","German {{poem}} set for voice with {{piano}} accompaniment.");
-F(18,"Lied poets: {{Goethe}}, {{Heine}}, {{Müller|Muller}}; composers: {{Schubert}} → {{Schumann}} → {{Wolf}}, Strauss.");
-T(18,"Strophic form|Strophic","The {{same}} melody is repeated for every stanza.");
-T(18,"Through-composed|Through composed","Composed from beginning to end {{without}} repetition of large sections.");
-T(18,"Modified strophic form|Modified strophic","A melody repeats for some stanzas, with {{new}} material when the poem requires it.");
-T(18,"Schubertiad|Schubertiade|Schubertiads","Musical gathering at friends' or sponsors' {{homes}} featuring Schubert.");
-W(18,"{{Schubert}} composed more than {{600}} Lieder.");
-W(18,"{{Schubert}} — \"{{Erlkönig|Elfking|Erlkonig}}\", D. 328: a {{Lied}} with four characters: narrator, {{father}}, {{child|son}}, {{Elfking}}.");
-F(18,"Erlkönig: the piano's rapid repeated octaves in {{triplets}} imitate {{horse's hooves|horse hooves|hooves}}; the father sings in a {{low}} range, the son {{high}}, the Elfking in {{major}} mode.");
-F(18,"Berlioz's orchestra (Symphonie fantastique) included {{ophicleides}} and cornets; Tchaikovsky's Nutcracker used the {{celesta}}.");
-/* ---------- L19 ---------- */
-F(19,"19C piano improvements: {{metal}} frame, higher string tension, better action, range from {{5}} to {{7}} octaves; factory {{mass production}} cut cost.");
-T(19,"Character piece|Short lyric piano piece","Short {{lyric}} piano piece in a {{free}}, almost improvisational form.");
-T(19,"Nocturne","A character piece whose name means a \"{{night}}\" piece.");
-T(19,"Impromptu","A character piece \"on the {{spur of the moment}}\".");
-T(19,"Intermezzo","A character piece whose name means \"{{interlude}}\".");
-F(19,"Dances turned into piano pieces: Polish {{mazurka}} and {{polonaise}}; Viennese {{waltz}} and scherzo.");
-W(19,"{{Liszt}}, a {{Hungarian}} pianist, created the solo piano {{recital}}; the craze around him was \"{{Lisztomania|Liztomania}}\".");
-W(19,"{{Liszt}} — \"{{La Campanella}}\" (played by Evgeny Kissin).");
-W(19,"{{Chopin}}, \"the {{poet}} of the piano\", was born in {{Poland}} and spent his career in {{Paris}}.");
+const C=(lec,text,opts,exp)=>Q.push({cat:"choice",lec,text,opts,exp});
+
+/* ================= L14 — Classicism ================= */
+F(14,"The {{Viennese}} School of the Classical era: Haydn, Mozart and Beethoven.");
+F(14,"One new challenge for Classical composers was to explore the possibilities of the {{major-minor|major minor|tonal}} system.");
+F(14,"The other new challenge was a large-scale form for instrumental music: {{sonata form|sonata}}.");
+T(14,"Patronage","Sponsorship by the {{aristocracy|aristocrats|nobility|nobles}}, which gave Classical composers economic security.");
+F(14,"Under aristocratic patronage, music was written for {{social}} events at court.");
+C(14,"As Classical music moved from the palace to the concert hall, public audiences wanted the latest works. What was the result?",["Composers became more productive", "Composers relied only on older works", "Works were kept for private court use", "Composers turned back to church music"],"Rise of the public concert → greater productivity.");
+C(14,"Which opportunity for women belongs to the social background of the Classical era?",["Professional opera singers, court instrumentalists and music teachers for nobles", "Directing public orchestras and composing for the church only", "Singing in church choirs but never in opera", "Teaching only in public conservatories"],"The slide names the pianist Maria Anna Mozart.");
+C(14,"The Classical era treats instrumental music as a \"conversation without words\". What serves as its building block, to be developed afterwards?",["The theme","The libretto","The cadence","The basso continuo"]);
+T(14,"Theme","A musical idea used as a {{building block}} of a work.");
+T(14,"Motive|Motif","A fragment of a theme.");
+T(14,"Sequence","Repetition of a motive at a {{higher or lower|higher or a lower}} level.");
+F(14,"Thematic {{development}} gives instrumental music its coherence and logic.");
+F(14,"Mozart's variations on \"Ah, vous dirai-je Maman\" show how a theme can be varied: through its melodic outline, its {{~rhythm}} or its {{~harmony}}.");
+C(14,"Mozart's piano work on the tune \"Ah, vous dirai-je Maman\" is an example of which procedure?",["Theme and variations", "Sonata-allegro form", "Rondo form", "Minuet and trio"]);
+T(14,"Form|Musical form","The structure of a musical conversation; for example sonata, rondo or ABA.");
+C(14,"What is said about the forms of the Classical style?",["They are fixed and present a fully worked-out rational argument", "They are free and almost improvisational", "They change freely from one performance to the next", "They are shaped mainly by the words of a poem"]);
+F(14,"Classical forms help listeners build {{expectations}} and listening strategies.");
+T(14,"Multimovement cycle|Multi-movement cycle","The sequence of sections or movements that instrumental music follows.");
+F(14,"Classical thinking contrasts {{program}} music, which communicates a story or text, with {{absolute}} music, which communicates through form.");
+C(14,"General scheme of the multimovement cycle: which form does the FIRST movement usually take?",["Sonata-allegro form", "A-B-A form", "Minuet and trio", "Theme and variations"]);
+F(14,"The second movement of the cycle contrasts with the first: it is slow and lyrical, in A-B-A form or {{theme and variations|theme & variations}}.");
+C(14,"General scheme: the optional dancelike THIRD movement was a minuet and trio in the Classical era. What replaced it later?",["Scherzo and trio","Sonata-rondo","Theme and variations","Gigue"]);
+C(14,"General scheme of the multimovement cycle: which forms suit the LAST movement?",["Sonata-allegro, rondo or sonata-rondo", "A-B-A form only", "Minuet and trio only", "Theme and variations on a hymn"]);
+T(14,"Theme and variations|Theme & variations|Variations","A form in which some original ideas are {{retained}} while others are {{altered}}.");
+T(14,"Chamber music","Music for a small ensemble, from two to about ten players.");
+T(14,"String quartet","The most influential Classical chamber genre: two violins, a {{viola}} and a {{cello}}.");
+C(14,"Which is said about the string quartet in the Classical era?",["It was enjoyed by a small group of cultivated music lovers", "It was enjoyed mainly by large outdoor crowds", "It served mainly to open operas", "It was a minor genre that the great composers avoided late in life"],"The late quartets of Haydn, Mozart and Beethoven contain most profound music.");
+T(14,"Duo sonata","Chamber genre for one string instrument with piano.");
+F(14,"The two duo sonata pairings are {{~violin}} with piano and {{~cello}} with piano.");
+T(14,"Piano trio","Chamber genre for {{violin}}, piano and {{cello}}.");
+F(14,"Haydn's \"Emperor\" Quartet: its second movement is a set of {{variations|theme and variations}} on a hymn for the Austrian emperor {{Franz II|Franz}}.");
+C(14,"Why did Haydn write the hymn that appears in the \"Emperor\" Quartet?",["To raise patriotism when Napoleon's armies invaded","To celebrate Napoleon's coronation","As a funeral piece for Mozart","As a dance for an outdoor serenade"],"Gott erhalte Franz den Kaiser became Austria's national anthem.");
+C(14,"What status did Haydn's hymn \"Gott erhalte Franz den Kaiser\" have?",["Austrian national anthem", "French revolutionary song", "Lutheran chorale", "Opera aria from The Magic Flute"]);
+C(14,"Among the Classical-era timeline works, which pair belongs to Haydn?",["Emperor Quartet and the \"Military\" Symphony","Moonlight Sonata and Symphony No. 5","Don Giovanni and the Requiem","Eine kleine Nachtmusik and a piano concerto in G"]);
+C(14,"Which set of works on the Classical-era timeline is by Mozart?",["Eine kleine Nachtmusik, a Piano Concerto in G, Don Giovanni, Requiem","Emperor Quartet, Military Symphony","Moonlight Sonata, Symphony No. 5","Erlkönig, Symphonie fantastique"]);
+C(14,"The Classical timeline represents Beethoven with Symphony No. 5 and which piano work?",["Moonlight Sonata","La Campanella","Four Fleeting Pieces","Maple Leaf Rag"]);
+
+/* ================= L15 — Sonata form, minuet, serenade ================= */
+T(15,"Exposition","The {{statement}} of sonata form: first theme in the tonic, bridge, second theme in a {{contrasting|dominant}} key, closing theme.");
+T(15,"Development","Middle part of sonata form: builds tension through frequent {{modulation}} and the {{fragmentation}} of themes and motives.");
+T(15,"Recapitulation","The restatement of sonata form, in which both themes are heard in the {{tonic}}.");
+T(15,"Bridge","Passage between the two themes; it {{modulates}} in the first part of sonata form but rarely does so when the material returns.");
+T(15,"Coda","An added closing section after the {{recapitulation}}, ending with a cadence in the tonic.");
+C(15,"Which belongs to the exposition of sonata-allegro form?",["An optional slow introduction, and usually a repeat of the whole section","Frequent modulation to foreign keys","The second theme transposed to the tonic","A coda with a final cadence in the tonic"]);
+C(15,"Where does the closing theme of the exposition cadence?",["In the contrasting key", "In the tonic", "In a series of foreign keys", "It has no cadence"]);
+C(15,"How does the recapitulation differ from the exposition?",["The second theme now appears in the tonic", "The second theme moves further to the dominant", "The bridge becomes the main place of modulation", "The first theme returns in a foreign key"]);
+F(15,"Before the recapitulation begins, the development makes a transition back to the {{tonic}}.");
+T(15,"Minuet","Originally a {{Baroque}} court dance in {{triple|3/4}} meter; it became the third movement of the Classical cycle.");
+F(15,"The Classical third movement plays the {{Minuet}}, then the {{Trio}}, then the first section again.");
+T(15,"Da Capo|D.C.","Instruction to return and play again {{from the beginning}}.");
+T(15,"Fine","The mark showing where the piece ends after returning to the start.");
+C(15,"The third movement pairs the minuet with a \"trio\". How does the slide define a trio?",["Music for three instruments", "A three-movement concerto", "A song with three stanzas", "A dance in duple meter"],"In minuet and trio form it comes between the two minuets.");
+F(15,"Two popular expanded chamber genres in Mozart's day were the {{~divertimento}} and the {{~serenade}}.");
+C(15,"Mozart's Eine kleine Nachtmusik was intended for which purpose?",["Public entertainment in outdoor performance","A church service","An opera overture","Private piano practice"]);
+C(15,"Eine kleine Nachtmusik, FIRST movement: which form?",["Sonata-allegro form","Minuet and trio","Sectional rondo form","Theme and variations"]);
+C(15,"Eine kleine Nachtmusik, SECOND movement (Romanza): which form?",["Rondo form", "Sonata-allegro form", "Minuet and trio", "Theme and variations"]);
+C(15,"Eine kleine Nachtmusik, THIRD movement: which form?",["Minuet and trio","Sonata-rondo form","Sonata-allegro form","Through-composed"]);
+C(15,"Eine kleine Nachtmusik, FOURTH movement: which form?",["Sonata-rondo form","Minuet and trio","Theme and variations","Strophic form"]);
+C(15,"In the first movement of Eine kleine Nachtmusik, how do the two themes contrast?",["An aggressive rising \"rocket\" theme vs. a graceful, less hurried theme", "A graceful opening theme vs. an aggressive \"rocket\" second theme", "Two aggressive rising themes in the same character", "A slow singing theme vs. a hurried repetitive theme"]);
+C(15,"Eine kleine Nachtmusik, third movement: how does the trio theme differ from the minuet theme?",["The trio is more lyrical and connected; the minuet is accented and decisive", "The trio is accented and decisive; the minuet is lyrical and connected", "The trio changes to duple meter", "The trio is a set of variations on the minuet"]);
+
+/* ================= L16 — Beethoven ================= */
+T(16,"Sonata","Instrumental work for one or two instruments in three or four contrasting {{movements}}; important for {{amateurs}} at home as well as for concerts.");
+C(16,"Besides amateurs at home, for whom was the sonata an important genre?",["Composers such as Mozart and Beethoven performing their own music at concerts", "Opera seria star singers", "Large symphony orchestras", "Church organists accompanying worship"]);
+C(16,"Which support helped Beethoven in Vienna?",["Aristocrats and a middle-class public going to concerts","A single church employer","The French court of Napoleon","An opera guild"]);
+T(16,"Heiligenstadt Testament|Heiligenstadt","Beethoven's handwritten document connected with his loss of {{hearing}}.");
+F(16,"Beethoven's {{first|early}} period reflects the Classical elements he inherited from Haydn and Mozart.");
+F(16,"Beethoven's middle period shows traits closer to Romanticism: strong {{dynamic}} contrasts, explosive {{accents}} and longer movements.");
+C(16,"Which is a trait of Beethoven's middle period?",["Longer movements", "Shorter movements", "A return to basso continuo", "Avoidance of accents"]);
+C(16,"Which describes Beethoven's THIRD period?",["More chromatic harmonies and a skeletal language that transcended his time", "Classical elements inherited from Haydn and Mozart", "A turn to strict Baroque fugue writing alone", "Simple melodies in the manner of Italian opera"]);
+T(16,"Symphony","A multimovement work for {{orchestra}}, central to Classical instrumental music.");
+F(16,"The symphony grew from the Italian opera {{overture}}, whose three sections followed the order {{fast-slow-fast|fast slow fast}}.");
+C(16,"What happened to the three sections of the Italian opera overture?",["First played to introduce an opera, they eventually became separate movements","They turned into recitative and aria","They merged into a single fugue","They became the minuet and trio"]);
+F(16,"Called the \"father of the {{symphony}}\", Haydn established its {{four-movement|four movement|4-movement}} structure.");
+C(16,"Beethoven's first two symphonies are closest in style to which composers?",["Haydn and Mozart", "Berlioz and Liszt", "Bach and Handel", "Schubert and Schumann"]);
+F(16,"Beethoven's Third Symphony, the Eroica, expanded the possibilities of the genre and was originally dedicated to {{Napoleon|Bonaparte}}.");
+C(16,"How was Beethoven's Third Symphony quickly interpreted?",["As a personal narrative of individual heroism", "As a funeral work for Napoleon", "As a portrait of country life", "As a religious confession of faith"]);
+C(16,"Why did Beethoven tear up the dedication of the Eroica?",["Napoleon declared himself emperor","Napoleon banned his music","The French Revolution had just begun","Haydn criticised the work"],"He had at first admired Napoleon; the original title was Bonaparte.");
+C(16,"How did Beethoven's attitude toward Napoleon change after Napoleon rose to power following the French Revolution?",["Great admiration at first, then disillusion", "Hostility at first, then admiration", "Indifference throughout", "Admiration that grew once Napoleon was emperor"]);
+C(16,"Which statement about Beethoven's Fifth Symphony is correct?",["It is viewed as a model of the genre that both fits and pushes beyond the Classical cycle", "It adds vocal soloists and a chorus", "It was originally titled Bonaparte", "It follows the three-section overture plan"]);
+F(16,"Fifth Symphony: the main motive, described as \"{{Fate}} knocking at the door\", dominates the symphony.");
+C(16,"What is the rhythm of the Fifth Symphony's main motive?",["Short–short–short–long","Long–short–short–short","Short–long–short–long","Long–long–long–short"]);
+C(16,"Fifth Symphony: which forms do the SECOND and THIRD movements use?",["Theme and variations; scherzo and trio","Sonata-allegro; rondo","Rondo; minuet and trio","A-B-A song form; fugue"]);
+F(16,"The first and last movements of the Fifth Symphony are both in {{sonata-allegro|sonata allegro|sonata}} form.");
+C(16,"In the development of the Fifth Symphony's first movement, what is mainly worked on?",["The four-note motive, moved through sequences and varied", "A new lyrical theme unrelated to the opening", "Only the second theme, unchanged", "A dance tune from the third movement"]);
+T(16,"Cadenza","A brief solo passage in which one player stands out from the ensemble.");
+F(16,"In Beethoven's Ninth, the \"{{Choral}}\" Symphony, vocal soloists and a {{chorus|choir}} join the orchestra.");
+C(16,"Which text does the finale of Beethoven's Ninth set?",["Schiller's \"Ode to Joy\"", "Goethe's \"Erlkönig\"", "A libretto by Da Ponte", "A Latin Mass"]);
+C(16,"What does the finale of the Ninth prophesy?",["A time when all people will be brothers", "Napoleon's final victory", "The return of the aristocracy", "The end of public concerts"]);
+
+/* ================= L17 — Opera and Mozart ================= */
+T(17,"Opera seria","Serious, tragic Italian opera inherited from the Baroque, consisting mainly of {{~recitatives|recitative}} and {{~arias|aria}}.");
+C(17,"What was opera seria designed to display, and to whom?",["The virtuosity of star singers, to the aristocracy","Everyday humour, to merchants","Ballet spectacle, to the church","Folk tunes, to peasants"]);
+C(17,"Which statement about opera seria is correct?",["It was a serious, formalized genre reflecting the society of its time", "It was a comic genre in the vernacular", "It arose to replace recitative with spoken dialogue", "It was written for a merchant-class audience"]);
+C(17,"What stories did Metastasio's opera seria librettos tell?",["Stories of kings and heroes", "Everyday middle-class comedy", "Folk tales in local dialect", "Biblical oratorio scenes"]);
+T(17,"Opera buffa","Italian {{comic}} opera with down-to-earth plots, sung in the {{vernacular}}.");
+F(17,"The audience of opera buffa was a rising {{merchant}} class; as the Age of Revolution approached, comic opera became an important social force.");
+C(17,"As the Age of Revolution approached, what did comic opera become?",["An important social force", "A private entertainment for the aristocracy", "A form of church music", "A purely instrumental genre"]);
+C(17,"Which is NOT a feature of opera buffa?",["Remote concerns of gods and mythological heroes","Farcical situations and humorous dialogue","Popular tunes","Realistic human emotions"]);
+C(17,"Compare opera seria with opera buffa. Which row is correct for opera SERIA?",["Myth and history, many actors, decorated stage","Everyday experience, few actors, simple stage","Everyday experience, many actors, simple stage","Myth and history, few actors, simple stage"]);
+C(17,"Compare opera seria with opera buffa. Which row is correct for opera BUFFA?",["Everyday experience, few actors, simple stage","Myth and history, many actors, decorated stage","Myth and history, few actors, decorated stage","Everyday experience, many actors, decorated stage"]);
+F(17,"Comic opera took national forms: in Germany it was the {{Singspiel}}, in England the {{ballad}} opera.");
+F(17,"The French form of comic opera was the {{opéra comique|opera comique}}; the Italian form was the opera {{buffa}}.");
+T(17,"Libretto","The words of an opera that are set to music.");
+C(17,"Who wrote the librettos for Don Giovanni, The Marriage of Figaro and Così fan tutte?",["Da Ponte", "Metastasio", "Schiller", "Dumas"]);
+C(17,"Which group lists the three Mozart operas highlighted as examples of opera culminating in his works?",["Don Giovanni, The Marriage of Figaro, The Magic Flute","Rigoletto, La Traviata, Die Walküre","Orfeo, Rinaldo, The Magic Flute","Don Giovanni, Madame Butterfly, Così fan tutte"]);
+C(17,"Which describes Mozart's career and output?",["A freelance musician who contributed to nearly all Classical genres", "A court composer who wrote mainly operas", "A church organist who wrote mainly sacred music", "A Viennese virtuoso who wrote mainly piano sonatas"]);
+F(17,"The Magic Flute, Mozart's last opera, belongs to the German genre called {{Singspiel}}.");
+C(17,"The Magic Flute: who is Pamina's mother?",["The Queen of the Night","Sarastro","Papageno","Violetta"]);
+C(17,"The Magic Flute: which character is the priest?",["Sarastro","Tamino","Papageno","Germont"]);
+C(17,"Besides Pamina, Sarastro and the Queen of the Night, which pair are characters of The Magic Flute?",["Tamino and Papageno", "Alfredo and the Baron", "Figaro and Don Giovanni", "Orfeo and Euridice"]);
+
+/* ================= L18 — Romanticism and the Lied ================= */
+T(18,"Romanticism|Romantik","The movement that set emotion and feeling against Classical {{reason}}, and subjectivity against {{objectivity}}.");
+C(18,"Which group describes Romanticism rather than Classicism?",["Exuberance, excess, subjectivity","Restraint, caution, objectivity","Reason, thought, balance","Fixed forms, rational argument, restraint"]);
+F(18,"Romantic music expanded the {{~pitch}} range and the {{~dynamic}} range.");
+F(18,"Romantic music also used rapid changes of {{tempo}}, free form, and a close relation to {{literature}}.");
+C(18,"Which social change belongs to Romantic music?",["Music moved from palace and church to the public concert hall and orchestras grew", "Music moved from public halls back to aristocratic courts", "Composers depended more on court patronage than before", "Chamber ensembles replaced the orchestra in concert halls"]);
+C(18,"How did the position of musicians change in the Romantic era?",["They gained freedom, and popular solo performers became stars", "They returned to service as court servants", "They stopped performing as soloists", "They worked only for the church"]);
+C(18,"The violinist Paganini and the pianist Liszt illustrate which Romantic phenomenon?",["Popular solo performers becoming \"stars\"","Anonymous court musicians","The decline of instrumental music","The return of opera seria"]);
+F(18,"The Romantic orchestra's greater {{size}} appears in works by Berlioz, Brahms and Tchaikovsky.");
+C(18,"On the Romantic timeline, which work is by Tchaikovsky?",["The Nutcracker", "Peer Gynt", "Requiem", "Die Walküre"]);
+T(18,"Lied|Lieder|Art song|Kunstlied","A German {{poem}} set for voice with {{piano}} accompaniment.");
+C(18,"Three links between music and literature: which pairing is correct for the art song?",["Direct relation of poem and music","Musical expression of a poem without singing","A message communicated by instruments alone","Music with no relation to words"]);
+T(18,"Poetic music","Music that is the musical expression of a poem.");
+C(18,"In the music–literature scheme, program music is described as:",["A message communicated by music","The direct union of poem and voice","Music without any association","A spoken drama with songs"]);
+F(18,"The Lied flourished in Germany and Austria; its common themes were love, {{longing}} and the beauty of {{nature}}.");
+C(18,"Whose poems are named as sources of Lieder?",["Goethe, Heine, Müller", "Dumas, Hugo, Austen", "Metastasio, Da Ponte, Dumas", "Shakespeare, Byron, Sand"]);
+C(18,"In which order does the slide trace the Lied composers?",["Schubert → Schumann → Wolf and Strauss","Wolf → Schubert → Mozart","Brahms → Schubert → Liszt","Schumann → Haydn → Strauss"]);
+F(18,"The great appeal of the Romantic art song was partly due to the popularity and availability of the {{piano}}.");
+C(18,"The Poem & Music discussion compares speaking with singing in order to show what?",["The expressive potential of song", "That poems should not be set to music", "The superiority of instrumental music", "The rules of sonata form"]);
+T(18,"Strophic form|Strophic","Song structure in which the same melody is repeated for every stanza.");
+T(18,"Through-composed|Through composed","Song composed from beginning to end without repetition of large sections.");
+T(18,"Modified strophic form|Modified strophic","A mix: a melody repeats for some stanzas, with new material when the poem requires it.");
+T(18,"Schubertiad|Schubertiade|Schubertiads","A musical gathering in the {{homes}} of friends or sponsors where Schubert's music was performed.");
+C(18,"What characterises Schubert's Lieder style?",["Somber lyricism and a subtle interaction of voice and accompaniment","Virtuoso choral counterpoint","Plain recitative without accompaniment","Large orchestral program music"]);
+C(18,"How is Schubert introduced as a song composer?",["A songwriting prodigy", "A late starter who wrote few songs", "Mainly an opera composer", "A virtuoso who avoided song"]);
+C(18,"Which Lied, composed when Schubert was young, brought him public recognition?",["Erlkönig (Elfking)", "In the Lovely Month of May", "Jeanie with the Light Brown Hair", "The Year"]);
+F(18,"In Erlkönig, the piano's rapid repeated octaves in {{triplets}} imitate the horse's {{hooves|hoofs}}.");
+C(18,"Erlkönig: which four characters does one singer portray?",["Narrator, father, child, Elfking","Narrator, mother, daughter, priest","Father, son, doctor, Death","Poet, lover, miller, brook"]);
+C(18,"Erlkönig: how are father and son distinguished?",["Father in a low range, son in a high range","Father in a high range, son in a low range","Father in major mode, son in a speaking voice","Both in the same range, only the piano changes"]);
+C(18,"Erlkönig: how is the Elfking's music set apart?",["Major mode and melodic, cajoling at first, then threatening","Minor mode and speechlike throughout","The lowest range with no accompaniment","A chorus joins for his lines"]);
+C(18,"Erlkönig: how does the story end?",["The father reaches home with the child dead in his arms", "The child escapes with the Elfking's daughters", "The father kills the Elfking", "The child wakes from a dream"]);
+C(18,"Erlkönig: what does the child's cry do as the story progresses?",["It grows more dissonant and terrified", "It grows calmer as the father reassures", "It repeats unchanged each time", "It fades into silence after the first time"]);
+C(18,"Erlkönig: how does the father explain away what the child sees and hears?",["A streak of mist, wind in dry leaves, old willows", "A fever, a dream, the moon", "Thunder, a river, an owl", "Travellers, church bells, shadows of the house"]);
+C(18,"Erlkönig: which of these does the Elfking use to lure the child?",["His daughters", "A golden sword", "A magic flute", "A letter from the mother"]);
+C(18,"Erlkönig: how does the narrator deliver the ending?",["Almost in speech", "In a soaring aria", "As a duet with the Elfking", "With a repeated refrain"]);
+C(18,"On the Romantic timeline, which opera is by Verdi?",["Rigoletto","Die Walküre","Madame Butterfly","Peer Gynt"]);
+C(18,"On the Romantic timeline, which opera is by Wagner?",["Die Walküre","Rigoletto","Madame Butterfly","The Nutcracker"]);
+C(18,"On the Romantic timeline, which opera is by Puccini?",["Madame Butterfly","Rigoletto","Die Walküre","The Year"]);
+C(18,"On the Romantic timeline, which work is by Fanny Mendelssohn Hensel?",["The Year","In the Lovely Month of May","Jeanie with the Light Brown Hair","The Banjo"]);
+C(18,"On the Romantic timeline, which work is by Chopin?",["Mazurka in B-flat minor","The Year","Maple Leaf Rag","Peer Gynt"]);
+C(18,"On the Romantic timeline, which song is by Robert Schumann?",["In the Lovely Month of May","Jeanie with the Light Brown Hair","Elfking","The Year"]);
+C(18,"On the Romantic timeline, which song is by Stephen Foster?",["Jeanie with the Light Brown Hair","In the Lovely Month of May","The Banjo","Maple Leaf Rag"]);
+C(18,"On the Romantic timeline, which piano work is by Louis Moreau Gottschalk?",["The Banjo","Maple Leaf Rag","La Campanella","The Year"]);
+C(18,"On the Romantic timeline, which work is by Scott Joplin?",["Maple Leaf Rag","The Banjo","Peer Gynt","Prelude to \"The Afternoon of a Faun\""]);
+C(18,"On the Romantic timeline, which work is by Grieg?",["Peer Gynt","The Nutcracker","Requiem","Die Walküre"]);
+C(18,"On the Romantic timeline, which work is by Gabriel Fauré?",["Requiem","Peer Gynt","Prelude to \"The Afternoon of a Faun\"","Rigoletto"]);
+C(18,"On the Romantic timeline, which work is by Debussy?",["Prelude to \"The Afternoon of a Faun\"","Symphonie fantastique","Requiem","The Nutcracker"]);
+
+/* ================= L19 — Piano, Liszt, Chopin ================= */
+F(19,"The Romantic era was the piano's golden age: it shaped the taste of the new mass {{public}}, with melody and {{harmony}} on one instrument.");
+C(19,"What status did the piano reach in Romantic concert life?",["The most important solo instrument in the concert hall", "Mainly a continuo instrument in the orchestra", "An instrument used only in churches", "A rarity found only at court"]);
+C(19,"Which technical improvements gave the Romantic piano greater power and range?",["Metal frame, higher string tension, improved action", "Wooden frame, lower string tension, lighter action", "Plucked strings, two manuals, organ stops", "Gut strings, shorter keyboard, softer hammers"]);
+F(19,"Factory manufacturing brought {{mass}} production of pianos and a reduced {{cost}}.");
+T(19,"Character piece","A short {{lyric}} piano piece in a {{free}}, almost improvisational form.");
+C(19,"Which character-piece title means an \"interlude\"?",["Intermezzo","Impromptu","Nocturne","Prelude"]);
+C(19,"Which character-piece title suggests something made \"on the spur of the moment\"?",["Impromptu","Intermezzo","Nocturne","Polonaise"]);
+C(19,"Which character-piece title means a \"night piece\"?",["Nocturne","Impromptu","Prelude","Mazurka"]);
+C(19,"Which group lists character-piece genres?",["Prelude, intermezzo, impromptu, nocturne","Allemande, courante, sarabande, gigue","Recitative, aria, chorus, overture","Mass, motet, madrigal, chanson"]);
+F(19,"Piano versions of dances include the Polish {{~mazurka}} and {{~polonaise}}.");
+F(19,"Piano versions of dances also include the Viennese {{waltz}} and the {{scherzo}}.");
+C(19,"Which group names composers of Romantic piano music?",["Schubert, Chopin, Liszt, Mendelssohn, the Schumanns, Brahms","Monteverdi, Handel, Vivaldi","Rossini, Donizetti, Bellini","Machaut, Josquin, Palestrina"]);
+F(19,"Liszt created a new kind of musical event, the solo piano {{recital}}.");
+C(19,"Why did Liszt place the piano parallel to the front of the stage?",["So the audience could see his every movement", "So the sound would be softer in the hall", "So he could conduct an orchestra from the keyboard", "So a second pianist could sit beside him"]);
+C(19,"Which describes Liszt as a musician?",["A theatrical pianist fascinated by the piano's technical possibilities", "A shy composer who avoided public performance", "A violinist who wrote only chamber music", "A singer famous for Lieder"]);
+T(19,"Lisztomania|Liztomania","The frenzy of audiences around a star pianist.");
+C(19,"Which work illustrates Liszt's dazzling, difficult piano writing in class?",["La Campanella","Erlkönig","Four Fleeting Pieces","Eine kleine Nachtmusik"]);
+T(19,"Salon","The more private setting for Romantic piano music, alongside the concert hall.");
+F(19,"Chopin, \"the {{poet}} of the piano\", wrote music that is central to the pianist's repertory.");
+C(19,"Which list matches Chopin's output?",["Ballades, sonatas, études, mazurkas, polonaises, nocturnes","Operas, oratorios and cantatas","Symphonies and string quartets","Lieder cycles and Masses"]);
 T(19,"Rubato","\"{{Robbed}} time\": liberties with the rhythm without upsetting the basic {{beat}}.");
-W(19,"{{Chopin}} — Ballade No. 2 in {{F}} major, Op. {{38}}.");
-W(19,"{{George Sand}}, a novelist, was Chopin's lover.");
-/* ---------- L20 ---------- */
-T(20,"Program music","Instrumental music with {{literary}} or {{pictorial}} associations; the program is given by the {{composer}} in the title or a note.");
-T(20,"Absolute music","Music without a {{program}}, relying entirely on structures of {{sound}}.");
-W(20,"Program vs. absolute symphony in class: program — {{Berlioz}}; absolute — {{Brahms}}.");
-W(20,"{{Clara Schumann}} — \"Four Fleeting Pieces\", Op. 15: conveys {{mood}} or character.");
-W(20,"{{Berlioz}} — \"{{Symphonie fantastique}}\": a {{five|5}}-movement program symphony inspired by the actress {{Harriet Smithson|Smithson}}.");
-T(20,"Idée fixe|Idee fixe|Fixed idea","A {{recurrent}} theme representing the {{beloved}}.");
-F(20,"Symphonie fantastique: I Reveries, Passions; II A {{Ball}}; III Scene in the {{Fields}}; IV March to the {{Scaffold}}; V Dream of a {{Witches' Sabbath|Witches Sabbath}}.");
-F(20,"Symphonie fantastique: in II the idée fixe returns in {{waltz}} time; in IV it appears on the {{clarinet}} before the blade falls; V parodies the {{Dies irae}}.");
-W(20,"{{Brahms}} studied with {{Robert Schumann|Schumann}}, settled in {{Vienna}}, and wrote the \"Four Serious Songs\".");
-F(20,"Brahms Symphony No. {{3}}, 3rd movement: {{ternary|ABA}} form; the A melody is played by the {{cello|cellos}}, the B figure by the {{woodwinds}}.");
-/* ---------- L21 ---------- */
-F(21,"Romantic opera styles: Italy — {{love}} stories, simple lyric arias; Germany — {{myth}}, complex melody; France — {{ballet}}, splendid staging.");
-F(21,"Italian Romantic opera composers: {{Rossini}} → {{Donizetti}} → {{Bellini}} → {{Verdi}}.");
-W(21,"{{Verdi}}, a {{nationalist}}, wrote simple but appealing melodies and intense dramatic situations.");
-W(21,"{{Verdi}} — \"{{La Traviata}}\" (\"The Fallen Woman\"), based on a work by {{Dumas|Alexandre Dumas}}, premiered in {{Venice}}.");
-F(21,"La Traviata: {{Violetta}} is loved by {{Alfredo}}, whose father is {{Giorgio Germont|Giorgio}}.");
+C(19,"Chopin's Op. 38 in F major, heard in class, belongs to which genre?",["Ballade", "Nocturne", "Waltz", "Sonata"]);
+
+/* ================= L20 — Program vs. absolute music ================= */
+T(20,"Program music","Instrumental music with {{~literary}} or {{~pictorial}} associations; the composer supplies the program in the title or a note.");
+T(20,"Absolute music","Music without a story, relying entirely on structures of {{sound}} for its expressive power.");
+F(20,"Program music grew from the Romantic wish to reflect the intensity of {{personal}} experience.");
+C(20,"Which composer represents program music, against Brahms for absolute music, in the Romantic symphony?",["Berlioz", "Schubert", "Verdi", "Chopin"]);
+C(20,"Berlioz's Overture to King Lear is given as program music because it portrays:",["Specific characters and events", "Only the general mood of a work", "Only structures of sound", "A single recurring dance rhythm"]);
+C(20,"Clara Schumann's Four Fleeting Pieces show a program of which kind?",["The mood or character of the work", "Specific characters and events of a play", "A story printed in an explanatory note about a hero", "A painting described scene by scene"]);
+C(20,"Which two figures did Berlioz greatly admire?",["Beethoven and Shakespeare", "Mozart and Goethe", "Haydn and Schiller", "Verdi and Dumas"]);
+C(20,"Who inspired the idée fixe of Symphonie fantastique?",["The actress Harriet Smithson", "The pianist Clara Schumann", "The novelist George Sand", "The pianist Maria Anna Mozart"]);
+T(20,"Idée fixe|Idee fixe|Fixed idea","A recurrent theme that stands for the beloved and haunts the artist.");
+T(20,"Program symphony","A multimovement orchestral work that follows a story.");
+F(20,"Symphonie fantastique is a program symphony in {{five|5}} movements, based on Berlioz's {{personal}} experience.");
+C(20,"What sets off the visions in the story of Symphonie fantastique?",["A lovesick young musician takes opium and falls into a heavy sleep","A father rides through the night with his child","A poet reads Shakespeare aloud","A soldier returns from Napoleon's war"]);
+C(20,"Symphonie fantastique, movement I (Reveries, Passions): what happens musically?",["The idée fixe is introduced as a soaring melody","The idée fixe is cut off by a blade","The Dies irae is parodied","Two shepherds pipe a duet"]);
+C(20,"Symphonie fantastique, movement II (A Ball): which is correct?",["A dance movement in ternary form; the idée fixe returns in waltz time","A march to execution","A pastoral scene with shepherds","A witches' dance with bells"]);
+C(20,"Symphonie fantastique, movement III (Scene in the Fields): what mood did Berlioz aim for?",["Sorrowful loneliness","Triumphant joy","Comic farce","Military pride"]);
+F(20,"Symphonie fantastique IV (the march to the scaffold): the idée fixe returns for an instant and is interrupted by the fall of the {{blade}}.");
+C(20,"How does movement IV of Symphonie fantastique end after the fall of the blade?",["Pizzicato bass notes, then loud triumphant chords", "A quiet shepherd duet", "A slow return of the waltz", "A solo voice singing the Dies irae"]);
+C(20,"Symphonie fantastique IV: what does the artist dream?",["He has killed his beloved and is led to execution","He dances with her at a ball","He walks with shepherds in the country","He attends her wedding"]);
+C(20,"Symphonie fantastique V (Dream of a Witches' Sabbath): what happens to the idée fixe?",["It becomes a vulgar, grotesque tune","It turns into a calm hymn","It disappears completely","It is sung by a soloist"]);
+F(20,"The last movement of Symphonie fantastique parodies the chant {{Dies irae}} and combines it with the witches' {{dance}}.");
+F(20,"In movement IV of Symphonie fantastique, the first theme later returns {{inverted|in inversion}}.");
+C(20,"Symphonie fantastique I: what does the program describe?",["Weariness before meeting the beloved, then volcanic love, delirious suffering and religious consolation", "A summer evening in the country with piping shepherds", "A funeral attended by fearsome spirits", "A brilliant ball where the beloved appears"]);
+C(20,"Symphonie fantastique III: what happens in the scene in the fields?",["Calm with two piping shepherds, then painful forebodings when she appears", "A march to the scaffold", "A waltz at a ball", "A witches' dance with tolling bells"]);
+C(20,"Symphonie fantastique V: what happens at the sabbath?",["Spirits gather for his funeral and the beloved joins the diabolical dance", "He wins back the beloved at a ball", "Shepherds comfort him in the fields", "He wakes calmly from the opium dream"]);
+C(20,"Symphonie fantastique, movement IV: which describes its two main themes?",["A downward minor scale theme and a diabolical march tune", "An upward major scale theme and a diabolical march tune", "A downward minor scale theme and a pastoral pipe tune", "A broad chorale and a graceful waltz"]);
+T(20,"Pizzicato","A string technique: the strings are {{plucked}}.");
+C(20,"Which is NOT said about absolute music?",["Its composer supplies a story in an explanatory note","It is music for its own sake","It dominates orchestral concerts","Listeners are free to interpret it individually"]);
+C(20,"How did Romantic composers treat the three- or four-movement cycle in absolute music?",["Kept its basic parts but did not always follow the traditional rules", "Abandoned movements altogether", "Followed Classical rules more strictly than before", "Required every movement to be in sonata form"]);
+C(20,"Which traits mark absolute music in the Romantic era?",["Lyrical \"singing\" themes, harmonic experiments, individual expression", "Recitative, aria and chorus", "Strict imitation of Classical themes and harmony", "A printed story for every movement"]);
+C(20,"Absolute music, \"music for its own sake\", was dominant in which setting?",["Orchestral concerts", "Opera houses", "Church services", "Dance halls"]);
+F(20,"Public concert halls led to larger orchestras and therefore to {{longer}}, more {{expansive}} structures.");
+C(20,"What was Brahms's relationship with Robert and Clara Schumann?",["He studied with Robert, was taken into their home, and later supported Clara", "He taught Robert and later quarrelled with Clara", "He competed with Robert for the same post and avoided the family", "He was Clara's pupil but never met Robert"]);
+C(20,"Which work was prompted by Clara Schumann's declining health?",["Brahms's Four Serious Songs","Schumann's Fleeting Pieces","Berlioz's King Lear","Schubert's Erlkönig"]);
+C(20,"Brahms's Symphony No. 3, third movement, has which form?",["Ternary (A–B–A')","Sonata-allegro","Theme and variations","Through-composed"]);
+
+/* ================= L21 — Romantic opera ================= */
+C(21,"Romantic opera developed national styles. Which describes ITALY?",["Love stories with lyric arias and simple melodies","Myths with complicated melody","Ballet with splendid sets and costumes","Everyday comedy with spoken dialogue"]);
+C(21,"Which describes GERMAN Romantic opera?",["Myth, with complicated melody","Love stories with simple melody","Ballet and splendid staging","Ballad tunes in English"]);
+C(21,"Which describes FRENCH Romantic opera?",["Ballet and splendid stage decoration and costumes","Myth with complicated melody","Simple arias without scenery","Comic Singspiel"]);
+F(21,"Italian Romantic opera did not use the new Romantic {{chromatic}} harmony; it relied on lyric {{arias|aria}}.");
+T(21,"Aria","A lyric solo song in an opera.");
+C(21,"Which lists the Italian opera composers in the slide's order?",["Rossini → Donizetti → Bellini → Verdi", "Rossini → Bellini → Donizetti → Verdi", "Donizetti → Rossini → Bellini → Verdi", "Rossini → Donizetti → Verdi → Bellini"]);
+F(21,"Verdi, a {{nationalist}}, tried to preserve {{Italian}} musical styles.");
+C(21,"What characterises Verdi's operas?",["Simple but appealing melodies and intense dramatic situations","Complex myths with endless melody","Comic plots with spoken dialogue","Ballet-centred spectacle without arias"]);
+F(21,"The title of Verdi's La Traviata means \"The {{Fallen}} Woman\".");
+C(21,"Verdi's La Traviata is based on which work?",["La dame aux camélias by Dumas", "A Midsummer Night's Dream by Shakespeare", "Ode to Joy by Schiller", "A libretto about kings by Metastasio"]);
+C(21,"La Traviata: who is the heroine, loved by Alfredo?",["Violetta Valéry","Pamina","Giorgio Germont","Harriet Smithson"]);
+C(21,"La Traviata: who loves the heroine Violetta?",["Alfredo Germont", "Tamino", "Papageno", "Sarastro"]);
+C(21,"La Traviata: what is Giorgio Germont's relation to Alfredo?",["His father","His patron","His rival","His brother"]);
+C(21,"La Traviata: who is Violetta's patron?",["A baron", "Giorgio Germont", "Alfredo", "Her father"]);
 return {CATS,Q};})();

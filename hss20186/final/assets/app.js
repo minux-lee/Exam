@@ -1,12 +1,9 @@
 /* ============ item building ============ */
-const CAT={student:{label:"Student quiz",ask:""},term:{label:"Term",ask:"Which term is this?"},work:{label:"Composer·Work",ask:""},fact:{label:"Fact",ask:""}};
-const SNAME={101:"S·Renaissance",102:"S·Voices",103:"S·Baroque",104:"S·Keyboard",105:"S·Rococo",106:"S·Strings",107:"S·Classicism",108:"S·Wind",109:"S·Romanticism"};
-const LECNAME=l=>l<100?"L"+l:SNAME[l];
-// midterm range: lectures 1–13 + student decks 101–105; the rest is after the midterm
-const rangeOf=l=>(l<=13||(l>100&&l<=105))?"mid":"after";
+const CAT={student:{label:"Student quiz",ask:""},term:{label:"Term",ask:"Which term is this?"},fact:{label:"Blank",ask:""},choice:{label:"Choice",ask:""}};
+const LECNAME=l=>l<100?"L"+l:({106:"S·Strings",107:"S·Classicism",108:"S·Wind",109:"S·Romanticism"})[l];
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function parse(text){const parts=[],blanks=[];let last=0,m;const re=/\{\{(.+?)\}\}/g;
-  while((m=re.exec(text))){if(m.index>last)parts.push({t:text.slice(last,m.index)});blanks.push(m[1].split("|"));parts.push({b:blanks.length-1});last=re.lastIndex;}
+  while((m=re.exec(text))){if(m.index>last)parts.push({t:text.slice(last,m.index)});const free=m[1][0]==="~";const alts=(free?m[1].slice(1):m[1]).split("|");alts.free=free;blanks.push(alts);parts.push({b:blanks.length-1});last=re.lastIndex;}
   if(last<text.length)parts.push({t:text.slice(last)});return{parts,blanks};}
 
 const ITEMS=[],BYID={};
@@ -18,13 +15,14 @@ STUDENT.forEach(q=>{
   else add({id:"s|"+q.q.slice(0,70),cat:"student",lec:q.lec,kind:"mcq",title:"Student quiz",sub:LECNAME(q.lec),parts:[{t:q.q}],blanks:[[q.opts[q.a]]],opts:q.opts,exp:q.exp});
 });
 THEORY.Q.forEach(q=>{
+  if(q.opts){add({id:q.cat+"|"+q.text.slice(0,90),cat:q.cat,lec:q.lec,kind:"mcq",title:"Multiple choice",parts:[{t:q.text}],blanks:[[q.opts[0]]],opts:q.opts,shuffle:true,exp:q.exp});return;}
   const {parts,blanks}=parse(q.text);const c=THEORY.CATS[q.cat];
   if(q.term){
     const alts=q.term.split("|"),base=q.cat+"|"+alts[0];
     const filled=parts.map(p=>p.b!==undefined?{t:blanks[p.b][0]}:p);
     add({id:base+"|def"+q.lec,cat:q.cat,lec:q.lec,kind:"term",title:CAT.term.ask,parts:filled,blanks:[alts],mask:alts,extra:q.extra});
     if(blanks.length)add({id:base+"|det"+q.lec,cat:q.cat,lec:q.lec,kind:"fill",title:alts[0],sub:c.label+" · fill in the details",parts,blanks,extra:q.extra});
-  }else add({id:q.cat+"|"+q.text.slice(0,60),cat:q.cat,lec:q.lec,kind:"fill",title:q.cat==="work"?"Composer · Work":"Fact",sub:c.label,parts,blanks,extra:q.extra});
+  }else add({id:q.cat+"|"+q.text.slice(0,90),cat:q.cat,lec:q.lec,kind:"fill",title:"Fill in the blank",parts,blanks,extra:q.extra});
 });
 
 /* ============ answer checking ============ */
@@ -40,7 +38,7 @@ const isMC=it=>it.kind==='mcq';
 const CIRC="①②③④⑤⑥⑦⑧⑨⑩";
 
 /* ============ archive ("필요없음": not on the exam) ============ */
-const AK="hss20186/final:archive";
+const AK="hss20186/final:v2:archive";
 let ARCH={}; // id -> {id,cat,lec,prompt,answer,ts}
 function saveArch(){try{localStorage.setItem(AK,JSON.stringify(ARCH));}catch(e){}}
 async function loadArch(){let local=null;try{local=JSON.parse(localStorage.getItem(AK));}catch(e){}
@@ -51,7 +49,7 @@ function archiveIt(it){ARCH[it.id]={id:it.id,cat:it.cat,lec:it.lec,prompt:prompt
 function restoreIt(id){delete ARCH[id];const it=BYID[id];if(it&&!ITEMS.includes(it))ITEMS.push(it);saveArch();}
 
 /* ============ progress + persistence ============ */
-const PK="hss20186/final:progress";
+const PK="hss20186/final:v2:progress";
 let P={v:1,items:{},hist:[],settings:{}};
 const badge=document.getElementById("badge");
 function setBadge(){badge.textContent="💾 진행 상황은 이 브라우저에만 저장됩니다 · 기기를 옮기려면 Dashboard의 Export / Import";}
@@ -75,26 +73,24 @@ function promptOf(it){
   return it.title+": "+plain(it);}
 
 /* ============ setup view ============ */
-const F={range:"after",cat:"",lec:0,status:"all",len:20};
+const F={cat:"",lec:0,status:"all",len:20};
 const $=id=>document.getElementById(id);
-function matches(){return ITEMS.filter(it=>(!F.range||rangeOf(it.lec)===F.range)&&(!F.cat||it.cat===F.cat)&&(!F.lec||it.lec===F.lec)&&
+function matches(){return ITEMS.filter(it=>(!F.cat||it.cat===F.cat)&&(!F.lec||it.lec===F.lec)&&
   (F.status==="all"||(F.status==="notm"?statusOf(it.id)!=="mastered":statusOf(it.id)===F.status)));}
 function chips(host,opts,cur,fn){host.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");b.className="chip"+(v===cur?" on":"");b.textContent=l;b.onclick=()=>fn(v);host.appendChild(b);});}
 function renderSetup(){
   const cnt=(f)=>ITEMS.filter(f).length;
-  chips($("fRange"),[["","All"],["mid","중간 범위"],["after","중간 이후"]],F.range,v=>{F.range=v;F.lec=0;renderSetup();});
   chips($("fCat"),[["","All ("+ITEMS.length+")"],...Object.keys(CAT).map(c=>[c,CAT[c].label+" ("+cnt(i=>i.cat===c)+")"])],F.cat,v=>{F.cat=v;renderSetup();});
-  const lecs=[...new Set(ITEMS.map(i=>i.lec))].filter(l=>!F.range||rangeOf(l)===F.range).sort((a,b)=>a-b);
+  const lecs=[...new Set(ITEMS.map(i=>i.lec))].sort((a,b)=>a-b);
   chips($("fLec"),[[0,"All"],...lecs.map(l=>[l,LECNAME(l)])],F.lec,v=>{F.lec=v;renderSetup();});
   chips($("fStatus"),[["all","All"],["new","New"],["weak","Weak"],["notm","Not mastered"],["mastered","Mastered"]],F.status,v=>{F.status=v;renderSetup();});
   chips($("fLen"),[[10,"10"],[20,"20"],[50,"50"],[9999,"All"]],F.len,v=>{F.len=v;renderSetup();});
   const m=matches();$("matchInfo").textContent=`조건에 맞는 문제 ${m.length}개 → 이번 세션 ${Math.min(m.length,F.len)}개`;
   $("btnStart").disabled=!m.length;
-  const w=inRange("weak").length,n=inRange("new").length;
+  const w=ITEMS.filter(i=>statusOf(i.id)==="weak").length,n=ITEMS.filter(i=>statusOf(i.id)==="new").length;
   $("btnWeak").textContent=`약점 복습 (${w})`;$("btnWeak").disabled=!w;
   $("btnNew").textContent=`안 풀어본 문제 (${n})`;$("btnNew").disabled=!n;
 }
-const inRange=st=>ITEMS.filter(i=>(!F.range||rangeOf(i.lec)===F.range)&&statusOf(i.id)===st);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 
 /* ============ session ============ */
@@ -123,7 +119,7 @@ function renderCard(){
   let h=`<div class="card"><div class="meta"><span>${CAT[it.cat].label.toUpperCase()}</span><span>${esc(LECNAME(it.lec))}</span><span class="pill ${st}">${st}</span></div>
     <div class="title">${esc(it.title)}</div>${it.sub?`<div class="sub">${esc(it.sub)}</div>`:""}${bodyHTML(it)}`;
   const mc=isMC(it);
-  if(mc){cur.options=it.opts.slice();h+=`<div class="opts" id="opts">`+cur.options.map((n,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(n)}</button>`).join("")+`</div>`;}
+  if(mc){cur.options=it.shuffle?shuffle(it.opts):it.opts.slice();h+=`<div class="opts" id="opts">`+cur.options.map((n,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(n)}</button>`).join("")+`</div>`;}
   else if(it.kind==="idmc"||it.kind==="term")h+=`<input type="text" class="blank wide" data-k="0" placeholder="${it.kind==="idmc"?"Full name (first + last)":"용어"}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="opts" id="opts" style="margin-top:10px"></div>`;
   h+=`<div class="ctl" id="ctl"></div><div id="fbHost"></div></div>`;
   $("cardHost").innerHTML=h;
@@ -158,7 +154,7 @@ function archiveCur(){const it=cur.it;
   nextCard();}
 function inputs(){return[...document.querySelectorAll("#cardHost input.blank")];}
 function hint(){cur.hinted=true;const ins=inputs(),it=cur.it;
-  const target=ins.find(i=>!okBlank(i.value,it.blanks[+i.dataset.k]))||ins[0];if(!target)return;
+  const vals=[];ins.forEach(i=>vals[+i.dataset.k]=i.value);const marks=grade(vals,it.blanks);const target=ins.find(i=>!marks[+i.dataset.k])||ins[0];if(!target)return;
   const a=it.blanks[+target.dataset.k][0];target.placeholder=a[0]+a.slice(1).replace(/[^\s]/g,"_")+"  ("+a.length+")";target.focus();}
 function showChoices(){cur.hinted=true;cur.choicesShown=true;const it=cur.it;
   const pool=[...new Set(ITEMS.filter(x=>x.kind==="term"&&x.cat===it.cat&&x.id!==it.id).map(x=>x.blanks[0][0]))];
@@ -168,8 +164,17 @@ function showChoices(){cur.hinted=true;cur.choicesShown=true;const it=cur.it;
 function choose(i){if(cur.answered)return;const it=cur.it,correct=it.blanks[0][0];const ok=cur.options[i]===correct;
   document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(cur.options[j]===correct)b.classList.add("right");else if(j===i)b.classList.add("wrong");});
   finish(ok?"ok":"wrong");}
+function grade(values,blanks){ // which inputs are right; blanks marked free may be answered in any order
+  const res=values.map((v,k)=>okBlank(v,blanks[k]));const free=blanks.map((b,k)=>b.free?k:-1).filter(k=>k>=0);
+  if(free.length<2)return res;const used=new Set();
+  const best=(i)=>{if(i===free.length)return{n:0,m:[]};let top=null;
+    for(const t of free){if(used.has(t))continue;used.add(t);const rest=best(i+1);used.delete(t);
+      const hit=okBlank(values[free[i]],blanks[t]);const c={n:rest.n+(hit?1:0),m:[hit,...rest.m]};if(!top||c.n>top.n)top=c;}
+    return top;};
+  best(0).m.forEach((hit,i)=>res[free[i]]=hit);return res;}
 function check(){if(cur.answered)return;const it=cur.it;let allOk=true;
-  inputs().forEach(inp=>{const g=okBlank(inp.value,it.blanks[+inp.dataset.k]);inp.classList.toggle("ok",g);inp.classList.toggle("bad",!g);if(!g)allOk=false;inp.readOnly=true;});
+  const ins=inputs(),vals=[];ins.forEach(inp=>vals[+inp.dataset.k]=inp.value);const marks=grade(vals,it.blanks);
+  ins.forEach(inp=>{const g=marks[+inp.dataset.k];inp.classList.toggle("ok",g);inp.classList.toggle("bad",!g);if(!g)allOk=false;inp.readOnly=true;});
   finish(allOk?(cur.hinted?"hint":"ok"):"wrong");}
 function giveUp(){if(cur.answered)return;inputs().forEach(i=>{i.classList.add("bad");i.readOnly=true;});
   document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
@@ -228,13 +233,13 @@ function renderDash(){
   h+=`<div class="ctl"><button class="primary" id="dWeak" ${weak.length?"":"disabled"}>약점 복습 시작</button>
    <button id="dExp">Export JSON</button><button id="dImp">Import JSON</button><button id="dReset">Reset all</button></div><div class="small" id="dMsg" style="margin-top:8px"></div>`;
   const ar=Object.values(ARCH).sort((a,b)=>b.ts-a.ts);
-  h+=`<h2>Archive — 필요없음 (${ar.length})</h2><div class="card">`+(ar.length?ar.map(e=>`<div class="weak-item">${esc(e.prompt)}<br><span class="a">→ ${esc(e.answer)}</span> <span class="s">${esc(CAT[e.cat]?CAT[e.cat].label:e.cat)} · ${esc(LECNAME(e.cat==="student"&&e.lec<100&&e.lec>=14&&e.lec<=18?e.lec+87:e.lec))}</span> <button class="chip" data-restore="${esc(e.id)}">복원</button></div>`).join(""):`<div class="small">비어 있음</div>`)+`</div>`;
+  h+=`<h2>Archive — 필요없음 (${ar.length})</h2><div class="card">`+(ar.length?ar.map(e=>`<div class="weak-item">${esc(e.prompt)}<br><span class="a">→ ${esc(e.answer)}</span> <span class="s">${esc(CAT[e.cat]?CAT[e.cat].label:e.cat)} · ${esc(LECNAME(e.lec))}</span> <button class="chip" data-restore="${esc(e.id)}">복원</button></div>`).join(""):`<div class="small">비어 있음</div>`)+`</div>`;
   $("vDash").innerHTML=h;
   document.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>{restoreIt(b.dataset.restore);renderDash();});
-  document.querySelectorAll("[data-cat]").forEach(e=>e.onclick=()=>{F.range="";F.cat=e.dataset.cat;F.lec=0;F.status="all";show("vSetup");renderSetup();});
-  document.querySelectorAll("[data-lec]").forEach(e=>e.onclick=()=>{F.range="";F.lec=+e.dataset.lec;F.cat="";F.status="all";show("vSetup");renderSetup();});
+  document.querySelectorAll("[data-cat]").forEach(e=>e.onclick=()=>{F.cat=e.dataset.cat;F.lec=0;F.status="all";show("vSetup");renderSetup();});
+  document.querySelectorAll("[data-lec]").forEach(e=>e.onclick=()=>{F.lec=+e.dataset.lec;F.cat="";F.status="all";show("vSetup");renderSetup();});
   $("dWeak").onclick=()=>startSession(weak.slice(0,F.len));
-  $("dExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:"application/json"}));a.download="classic-quiz-progress.json";a.click();};
+  $("dExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:"application/json"}));a.download="classic-final-progress.json";a.click();};
   $("dImp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.items)throw 0;P=j;save();renderDash();}catch(e){$("dMsg").textContent="올바른 파일이 아닙니다.";}};i.click();};
   $("dReset").onclick=()=>{if(confirm("모든 기록을 지울까요?")){P={v:1,items:{},hist:[],settings:P.settings};save();renderDash();}};
 }
@@ -243,8 +248,8 @@ function renderDash(){
 $("tabStudy").onclick=()=>{if(S&&cur&&S.i<S.queue.length)show("vSession");else{show("vSetup");renderSetup();}};
 $("tabDash").onclick=renderDash;
 $("btnStart").onclick=()=>startSession(matches().slice(0,0).concat(shuffle(matches()).slice(0,F.len)));
-$("btnWeak").onclick=()=>startSession(shuffle(inRange("weak")).slice(0,F.len));
-$("btnNew").onclick=()=>startSession(shuffle(inRange("new")).slice(0,F.len));
+$("btnWeak").onclick=()=>startSession(shuffle(ITEMS.filter(i=>statusOf(i.id)==="weak")).slice(0,F.len));
+$("btnNew").onclick=()=>startSession(shuffle(ITEMS.filter(i=>statusOf(i.id)==="new")).slice(0,F.len));
 $("btnQuit").onclick=()=>{if(Object.keys(S.first).length)summary();else{show("vSetup");renderSetup();}};
 document.addEventListener("keydown",e=>{
   if($("vSession").hidden||!cur)return;
