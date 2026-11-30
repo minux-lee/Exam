@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSS20186 Final Trainer</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="disc"></div><h1>HSS20186 Final Trainer</h1>
+  <div class="tabs"><button id="tabStudy" class="on">Study</button><button id="tabDash">Dashboard</button></div>
+  <div class="badge" id="badge"></div>
+</header>
+
+<section id="vSetup">
+  <div class="row"><span class="lbl">Range</span><span id="fRange" class="row" style="margin:0"></span></div>
+  <div class="row"><span class="lbl">Category</span><span id="fCat" class="row" style="margin:0"></span></div>
+  <div class="row"><span class="lbl">Lecture</span><span id="fLec" class="row" style="margin:0"></span></div>
+  <div class="row"><span class="lbl">Status</span><span id="fStatus" class="row" style="margin:0"></span></div>
+  <div class="row"><span class="lbl">Length</span><span id="fLen" class="row" style="margin:0"></span></div>
+    <div class="card" style="margin-top:16px">
+    <div class="small" id="matchInfo"></div>
+    <div class="ctl" style="margin-top:12px">
+      <button class="primary" id="btnStart">Start</button>
+      <button id="btnWeak"></button>
+      <button id="btnNew"></button>
+    </div>
+  </div>
+  <div class="small">한 번에 한 문제 · 틀린 문제는 세션 끝에 한 번 더 나옵니다 · 힌트를 쓰면 약점으로 기록됩니다 · Enter = 확인/다음 · 1–4 = 보기 선택</div>
+</section>
+
+<section id="vSession" hidden>
+  <div class="stat"><span id="sCount"></span><span id="sScore"></span></div>
+  <div class="prog"><div id="sBar" style="width:0"></div></div>
+  <div id="cardHost"></div>
+  <div class="ctl"><button id="btnQuit">⟵ End session</button></div>
+</section>
+
+<section id="vSummary" hidden></section>
+<section id="vDash" hidden></section>
+</div>
+
+<script src="data/student-data.js"></script>
+<script src="data/lecture-data.js"></script>
+<script src="data/archive-seed.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
