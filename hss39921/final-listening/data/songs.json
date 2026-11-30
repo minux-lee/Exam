@@ -1,0 +1,781 @@
+[
+ {
+  "id": "6sr7BXinJMw",
+  "artist": "Dexter Gordon",
+  "title": "Blue Bossa",
+  "lecture": 0,
+  "group": "Lectures 11–12",
+  "note": "플레이리스트 1번. 11~20강 슬라이드의 듣기 곡에는 없음",
+  "durs": {
+   "6sr7BXinJMw": 531
+  }
+ },
+ {
+  "id": "3_81Wv_hK-c",
+  "artist": "Thelonious Monk",
+  "title": "Misterioso",
+  "lecture": 11,
+  "group": "Lectures 11–12",
+  "durs": {
+   "3_81Wv_hK-c": 201
+  }
+ },
+ {
+  "id": "ncMmN90fYFY",
+  "artist": "John Lewis",
+  "title": "Django",
+  "lecture": 12,
+  "group": "Lectures 11–12",
+  "alt": [
+   "MlBaHeUYrE8"
+  ],
+  "note": "베를린 실황과 2000년 실황 두 영상",
+  "durs": {
+   "ncMmN90fYFY": 292,
+   "MlBaHeUYrE8": 270
+  }
+ },
+ {
+  "id": "et6RjXvTE6Y",
+  "artist": "Modern Jazz Quartet",
+  "title": "Summertime",
+  "lecture": 12,
+  "group": "Lectures 11–12",
+  "aka": [
+   "MJQ",
+   "The Modern Jazz Quartet"
+  ],
+  "tka": [
+   "Summer Time"
+  ],
+  "durs": {
+   "et6RjXvTE6Y": 358
+  }
+ },
+ {
+  "id": "2QWrM-lxPJ0",
+  "artist": "Bud Powell",
+  "title": "Anthropology",
+  "lecture": 12,
+  "group": "Lectures 11–12",
+  "durs": {
+   "2QWrM-lxPJ0": 328
+  }
+ },
+ {
+  "id": "MnvJfB1sOug",
+  "artist": "Bud Powell",
+  "title": "Tea for Two",
+  "lecture": 12,
+  "group": "Lectures 11–12",
+  "durs": {
+   "MnvJfB1sOug": 257
+  }
+ },
+ {
+  "id": "En0LHPjS4RM",
+  "artist": "Oscar Peterson",
+  "title": "Every Time We Say Goodbye",
+  "lecture": 12,
+  "group": "Lectures 11–12",
+  "tka": [
+   "Everytime We Say Goodbye"
+  ],
+  "durs": {
+   "En0LHPjS4RM": 139
+  }
+ },
+ {
+  "id": "tCrrZ1NnCuM",
+  "artist": "Oscar Peterson",
+  "title": "Hymn to Freedom",
+  "lecture": 12,
+  "group": "Lectures 11–12",
+  "durs": {
+   "tCrrZ1NnCuM": 414
+  }
+ },
+ {
+  "id": "e4Jge9jOPAU",
+  "artist": "Sarah Vaughan",
+  "title": "I Cried for You",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "durs": {
+   "e4Jge9jOPAU": 145
+  }
+ },
+ {
+  "id": "dluI_e78mu4",
+  "artist": "Sarah Vaughan",
+  "title": "Body and Soul",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "durs": {
+   "dluI_e78mu4": 196
+  }
+ },
+ {
+  "id": "C43OA2qAAY4",
+  "artist": "Sarah Vaughan",
+  "title": "All of Me",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "durs": {
+   "C43OA2qAAY4": 199
+  }
+ },
+ {
+  "id": "uR1GYQzf8zY",
+  "artist": "Sarah Vaughan",
+  "title": "Somewhere Over the Rainbow",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "tka": [
+   "Over the Rainbow"
+  ],
+  "durs": {
+   "uR1GYQzf8zY": 246
+  }
+ },
+ {
+  "id": "lJXLqAutql4",
+  "artist": "Sarah Vaughan",
+  "title": "Misty",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "durs": {
+   "lJXLqAutql4": 346
+  }
+ },
+ {
+  "id": "UHCREo9pVAE",
+  "artist": "Sarah Vaughan",
+  "title": "Happy Talk",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "durs": {
+   "UHCREo9pVAE": 260
+  }
+ },
+ {
+  "id": "bRlicxf8iJQ",
+  "artist": "Sarah Vaughan",
+  "title": "A Lover's Concerto",
+  "lecture": 13,
+  "group": "Lectures 13–14",
+  "tka": [
+   "Lover's Concerto"
+  ],
+  "durs": {
+   "bRlicxf8iJQ": 168
+  }
+ },
+ {
+  "id": "w8llIYf5tVk",
+  "artist": "Billie Holiday",
+  "title": "What a Little Moonlight Can Do",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "durs": {
+   "w8llIYf5tVk": 178
+  }
+ },
+ {
+  "id": "x6RwSsHSIfs",
+  "artist": "Billie Holiday",
+  "title": "The Blues Are Brewin'",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "aka": [
+   "Louis Armstrong"
+  ],
+  "tka": [
+   "The Blues Are Brewing"
+  ],
+  "note": "Billie Holiday & Louis Armstrong",
+  "durs": {
+   "x6RwSsHSIfs": 129
+  }
+ },
+ {
+  "id": "m4jU8IQK5b0",
+  "artist": "Billie Holiday",
+  "title": "New Orleans",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "aka": [
+   "Louis Armstrong"
+  ],
+  "note": "Billie Holiday & Louis Armstrong",
+  "durs": {
+   "m4jU8IQK5b0": 120
+  }
+ },
+ {
+  "id": "0MWRheQtvmA",
+  "artist": "Billie Holiday",
+  "title": "Don't Explain",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "durs": {
+   "0MWRheQtvmA": 171
+  }
+ },
+ {
+  "id": "LZ-T04tl4yg",
+  "artist": "Billie Holiday",
+  "title": "Blue Moon",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "durs": {
+   "LZ-T04tl4yg": 209
+  }
+ },
+ {
+  "id": "qA4BXkF8Dfo",
+  "artist": "Billie Holiday",
+  "title": "I'm a Fool to Want You",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "durs": {
+   "qA4BXkF8Dfo": 205
+  }
+ },
+ {
+  "id": "-DGY9HvChXk",
+  "artist": "Billie Holiday",
+  "title": "Strange Fruit",
+  "lecture": 14,
+  "group": "Lectures 13–14",
+  "durs": {
+   "-DGY9HvChXk": 199
+  }
+ },
+ {
+  "id": "4TqyGMjeIpA",
+  "artist": "Herb Alpert",
+  "title": "Rise",
+  "lecture": 15,
+  "group": "Lectures 15–17",
+  "durs": {
+   "4TqyGMjeIpA": 458
+  }
+ },
+ {
+  "id": "wk4ftn4PArg",
+  "artist": "Notorious B.I.G.",
+  "title": "Hypnotize",
+  "lecture": 15,
+  "group": "Lectures 15–17",
+  "aka": [
+   "Notorious BIG",
+   "The Notorious B.I.G.",
+   "Biggie",
+   "Biggie Smalls"
+  ],
+  "durs": {
+   "wk4ftn4PArg": 232
+  }
+ },
+ {
+  "id": "HLzqjmoZZAc",
+  "artist": "Miles Davis",
+  "title": "Boplicity",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "durs": {
+   "HLzqjmoZZAc": 183
+  }
+ },
+ {
+  "id": "vuUwovvrF54",
+  "artist": "Miles Davis",
+  "title": "The Maids of Cadiz",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "alt": [
+   "f3C3FvsiMfw"
+  ],
+  "durs": {
+   "vuUwovvrF54": 216,
+   "f3C3FvsiMfw": 234
+  }
+ },
+ {
+  "id": "CsWidlDldVk",
+  "artist": "Miles Davis",
+  "title": "Concierto de Aranjuez",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "tka": [
+   "Concierto de Aranjuez Part 1",
+   "Concierto de Aranjuez Part One"
+  ],
+  "alt": [
+   "VnKecZiA4HI"
+  ],
+  "durs": {
+   "CsWidlDldVk": 500,
+   "VnKecZiA4HI": 726
+  }
+ },
+ {
+  "id": "_ey_Wp54CaY",
+  "artist": "Miles Davis",
+  "title": "The Duke",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "durs": {
+   "_ey_Wp54CaY": 215
+  }
+ },
+ {
+  "id": "YMoOIJCPbLw",
+  "artist": "Miles Davis",
+  "title": "New Rhumba",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "durs": {
+   "YMoOIJCPbLw": 277
+  }
+ },
+ {
+  "id": "vmDDOFXSgAs",
+  "artist": "Dave Brubeck",
+  "title": "Take Five",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "aka": [
+   "Dave Brubeck Quartet"
+  ],
+  "durs": {
+   "vmDDOFXSgAs": 330
+  }
+ },
+ {
+  "id": "r-CA7rpNASQ",
+  "artist": "Dave Brubeck",
+  "title": "Thank You",
+  "lecture": 16,
+  "group": "Lectures 15–17",
+  "aka": [
+   "Dave Brubeck Quartet"
+  ],
+  "tka": [
+   "Dziekuje",
+   "Thank You (Dziekuje)"
+  ],
+  "durs": {
+   "r-CA7rpNASQ": 216
+  }
+ },
+ {
+  "id": "y6qfgwy77ms",
+  "artist": "Chet Baker",
+  "title": "I Fall in Love Too Easily",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "durs": {
+   "y6qfgwy77ms": 197
+  }
+ },
+ {
+  "id": "nfk58XdlZJA",
+  "artist": "Chet Baker",
+  "title": "Time After Time",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "durs": {
+   "nfk58XdlZJA": 164
+  }
+ },
+ {
+  "id": "QuMzUXPEPRM",
+  "artist": "Chet Baker",
+  "title": "My Funny Valentine",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "note": "플레이리스트에만 있고 슬라이드에는 없음",
+  "durs": {
+   "QuMzUXPEPRM": 137
+  }
+ },
+ {
+  "id": "rMX1LxBba9g",
+  "artist": "Chet Baker",
+  "title": "There Will Never Be Another You",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "durs": {
+   "rMX1LxBba9g": 177
+  }
+ },
+ {
+  "id": "I5l0jkC71Yk",
+  "artist": "Chet Baker",
+  "title": "Almost Blue",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "durs": {
+   "I5l0jkC71Yk": 476
+  }
+ },
+ {
+  "id": "bcrEqIpi6sg",
+  "artist": "Joni Mitchell",
+  "title": "Both Sides Now",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "alt": [
+   "yXr2EFomFkU"
+  ],
+  "durs": {
+   "bcrEqIpi6sg": 218,
+   "yXr2EFomFkU": 275
+  }
+ },
+ {
+  "id": "wBZYkWQTEzY",
+  "artist": "The Singers Unlimited",
+  "title": "Both Sides Now",
+  "lecture": 17,
+  "group": "Lectures 15–17",
+  "aka": [
+   "Singers Unlimited"
+  ],
+  "durs": {
+   "wBZYkWQTEzY": 184
+  }
+ },
+ {
+  "id": "Ses_IarHeJ0",
+  "artist": "Horace Silver",
+  "title": "The Preacher",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "durs": {
+   "Ses_IarHeJ0": 260
+  }
+ },
+ {
+  "id": "yKWphXfIsxs",
+  "artist": "Horace Silver",
+  "title": "Senor Blues",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "durs": {
+   "yKWphXfIsxs": 422
+  }
+ },
+ {
+  "id": "-C90bDODGOA",
+  "artist": "Sonny Rollins",
+  "title": "Kiss and Run",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "aka": [
+   "Clifford Brown",
+   "Sonny Rollins and Clifford Brown"
+  ],
+  "note": "Sonny Rollins & Clifford Brown",
+  "durs": {
+   "-C90bDODGOA": 432
+  }
+ },
+ {
+  "id": "Cv9NSR-2DwM",
+  "artist": "Art Blakey",
+  "title": "Moanin'",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "aka": [
+   "Art Blakey and the Jazz Messengers",
+   "Jazz Messengers"
+  ],
+  "tka": [
+   "Moaning"
+  ],
+  "durs": {
+   "Cv9NSR-2DwM": 582
+  }
+ },
+ {
+  "id": "ltIZJe0dtD4",
+  "artist": "Wes Montgomery",
+  "title": "Yesterdays",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "aka": [
+   "Wes Montgomery Trio"
+  ],
+  "durs": {
+   "ltIZJe0dtD4": 200
+  }
+ },
+ {
+  "id": "fVF8ushvqzk",
+  "artist": "Wes Montgomery",
+  "title": "Windy",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "durs": {
+   "fVF8ushvqzk": 143
+  }
+ },
+ {
+  "id": "umJHfkVtASs",
+  "artist": "Wes Montgomery",
+  "title": "Here's That Rainy Day",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "durs": {
+   "umJHfkVtASs": 300
+  }
+ },
+ {
+  "id": "P8Mu5frmenA",
+  "artist": "Wes Montgomery",
+  "title": "Caravan",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "durs": {
+   "P8Mu5frmenA": 161
+  }
+ },
+ {
+  "id": "9y_hwwRBMrU",
+  "artist": "Sonny Rollins",
+  "title": "St. Thomas",
+  "lecture": 18,
+  "group": "Lectures 18",
+  "tka": [
+   "Saint Thomas"
+  ],
+  "durs": {
+   "9y_hwwRBMrU": 408
+  }
+ },
+ {
+  "id": "mD-XMA7ysiM",
+  "artist": "Charlie Parker",
+  "title": "52nd Street Theme",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "aka": [
+   "Charlie Parker Quintet"
+  ],
+  "note": "feat. Miles Davis",
+  "durs": {
+   "mD-XMA7ysiM": 323
+  }
+ },
+ {
+  "id": "KV2lNHfSXBQ",
+  "artist": "Miles Davis",
+  "title": "Bye Bye Blackbird",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "aka": [
+   "Miles Davis Quintet"
+  ],
+  "alt": [
+   "hnV29LznOFs"
+  ],
+  "durs": {
+   "KV2lNHfSXBQ": 478,
+   "hnV29LznOFs": 474
+  }
+ },
+ {
+  "id": "O-rrt8IYhe0",
+  "artist": "Miles Davis",
+  "title": "Footprints",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "O-rrt8IYhe0": 586
+  }
+ },
+ {
+  "id": "ylXk1LBvIqU",
+  "artist": "Miles Davis",
+  "title": "So What",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "ylXk1LBvIqU": 564
+  }
+ },
+ {
+  "id": "-488UORrfJ0",
+  "artist": "Miles Davis",
+  "title": "All Blues",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "-488UORrfJ0": 694
+  }
+ },
+ {
+  "id": "nTwp1sgUJrM",
+  "artist": "Miles Davis",
+  "title": "Flamenco Sketches",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "nTwp1sgUJrM": 567
+  }
+ },
+ {
+  "id": "O4nD4cVSLgc",
+  "artist": "Miles Davis",
+  "title": "Call It Anything",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "O4nD4cVSLgc": 2104
+  }
+ },
+ {
+  "id": "YtycjA-CUrQ",
+  "artist": "Miles Davis",
+  "title": "Something's On Your Mind",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "YtycjA-CUrQ": 437
+  }
+ },
+ {
+  "id": "E389uQJn2II",
+  "artist": "Miles Davis",
+  "title": "Burn",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "E389uQJn2II": 218
+  }
+ },
+ {
+  "id": "-SpYVtjemPo",
+  "artist": "Miles Davis",
+  "title": "Portia",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "durs": {
+   "-SpYVtjemPo": 381
+  }
+ },
+ {
+  "id": "fh6J9dyl6oI",
+  "artist": "Miles Davis",
+  "title": "Jo-Jo",
+  "lecture": 19,
+  "group": "Lectures 19",
+  "tka": [
+   "JoJo"
+  ],
+  "durs": {
+   "fh6J9dyl6oI": 292
+  }
+ },
+ {
+  "id": "zH3JpqhpkXg",
+  "artist": "John Coltrane",
+  "title": "My Favorite Things",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "durs": {
+   "zH3JpqhpkXg": 645
+  }
+ },
+ {
+  "id": "2kotK9FNEYU",
+  "artist": "John Coltrane",
+  "title": "Giant Steps",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "durs": {
+   "2kotK9FNEYU": 292
+  }
+ },
+ {
+  "id": "cT1YTkl0-NY",
+  "artist": "John Coltrane",
+  "title": "My One and Only Love",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "aka": [
+   "Johnny Hartman",
+   "John Coltrane and Johnny Hartman"
+  ],
+  "note": "John Coltrane & Johnny Hartman",
+  "durs": {
+   "cT1YTkl0-NY": 309
+  }
+ },
+ {
+  "id": "bPAC6zt_1ZM",
+  "artist": "John Coltrane",
+  "title": "Naima",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "durs": {
+   "bPAC6zt_1ZM": 266
+  }
+ },
+ {
+  "id": "DTDytLBwHb8",
+  "artist": "Cannonball & Coltrane",
+  "title": "Flamenco Sketches",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "aka": [
+   "Cannonball",
+   "Cannonball Adderley",
+   "Coltrane",
+   "John Coltrane"
+  ],
+  "note": "Miles Davis 곡의 솔로 발췌. 원곡(Miles Davis)과 구분",
+  "durs": {
+   "DTDytLBwHb8": 237
+  }
+ },
+ {
+  "id": "yrqb0373cVs",
+  "artist": "John Coltrane",
+  "title": "Wise One",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "durs": {
+   "yrqb0373cVs": 547
+  }
+ },
+ {
+  "id": "03juO5oS2gg",
+  "artist": "John Coltrane",
+  "title": "Impressions",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "aka": [
+   "John Coltrane Quartet"
+  ],
+  "tka": [
+   "Impression"
+  ],
+  "durs": {
+   "03juO5oS2gg": 846
+  }
+ },
+ {
+  "id": "7MRo-sRmEUY",
+  "artist": "John Coltrane",
+  "title": "Mars",
+  "lecture": 20,
+  "group": "Lectures 20",
+  "durs": {
+   "7MRo-sRmEUY": 636
+  }
+ }
+]

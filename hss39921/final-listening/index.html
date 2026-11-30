@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSS39921 Jazz Final Listening</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<h1>🎷 Jazz Final Listening Quiz</h1>
+<div class="sub">듣고 아티스트와 곡명을 맞혀보세요. 영상은 화면에 표시되지 않습니다.</div>
+
+<div id="start" class="card">
+  <div class="row">
+    <label style="margin:0">그룹
+      <select id="group"></select>
+    </label>
+    <label style="margin:0">문항 수
+      <select id="count"></select>
+    </label>
+    <label style="margin:0">재생 구간
+      <select id="clip">
+        <option value="0" selected>처음부터 끝까지</option>
+        <option value="20">20초 (랜덤 구간)</option>
+        <option value="40">40초 (랜덤 구간)</option>
+      </select>
+    </label>
+  </div>
+  <p class="small">타이핑한 답은 철자가 조금 틀려도, 그리고 성(Armstrong)만 써도 인정됩니다. 곡명의 The/'A' 같은 관사나 구두점은 무시해요.</p>
+  <label style="margin:12px 0"><input type="checkbox" id="studyShuffle"> 암기 모드에서도 순서 섞기</label>
+  <button class="primary" id="go">퀴즈 시작</button>
+  <button id="study">암기 모드</button>
+  <button id="retryWrong" class="hidden">지난 오답만 다시</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="meta"><span id="qn"></span><span><span id="score"></span> <button id="exit" style="padding:2px 10px;margin-left:8px">나가기</button></span></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="card">
+    <div class="stage" id="stage">
+      <div id="ytwrap"><div id="yt"></div></div>
+      <div class="cover" id="cover">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <button class="play" id="play" aria-label="재생/일시정지">▶</button>
+        <button id="replay" title="처음부터 다시">↺</button>
+      </div>
+    </div>
+    <form id="form" autocomplete="off">
+      <label for="artist">Artist</label>
+      <input type="text" id="artist" autocapitalize="off" spellcheck="false">
+      <label for="title">Title</label>
+      <input type="text" id="title" autocapitalize="off" spellcheck="false">
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="submit" type="submit">정답 확인</button>
+        <button type="button" id="skip">모르겠어요</button>
+      </div>
+    </form>
+    <div id="studyBox" class="hidden">
+      <div class="small" id="genreTag" style="margin-bottom:10px"></div>
+      <div class="row"><button id="prev">← 이전</button><button class="primary" id="showAns">정답 보기</button><button id="snext">다음 →</button></div>
+      <div id="studyAns" class="result ok hidden"></div>
+    </div>
+    <div id="result" class="result hidden"></div>
+    <div class="row" style="margin-top:12px"><button class="primary hidden" id="next">다음 →</button></div>
+  </div>
+</div>
+
+<div id="end" class="card hidden">
+  <h2 id="final" style="margin-top:0"></h2>
+  <ul class="list" id="wrongList"></ul>
+  <div class="row">
+    <button class="primary" id="again">처음으로</button>
+    <button id="retryWrong2">틀린 곡만 다시</button>
+  </div>
+</div>
+</main>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
