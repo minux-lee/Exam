@@ -11,18 +11,20 @@
   iframe{display:block;border:0;width:100%;height:100%}
   .box{max-width:560px;margin:0 auto;padding:48px 16px}
   a{color:var(--ac)} li{margin:8px 0} .m{color:var(--mut)}
+  details{margin-top:32px} summary{cursor:pointer;color:var(--mut)}
 </style>
 </head>
 <body>
 <div id="v"></div>
 <script>
+/* archived: true → past exam, listed under the collapsed Archive on the home page (route still works). */
 /* Hash router: #/<course>/<exam> loads <course>/<exam>/ (a self-contained quiz) in a full-page iframe. */
 var QUIZZES = [
-  { path: 'cs30300/midterm', title: 'CS330 OS — Midterm Trainer' },
-  { path: 'cs30300/final', title: 'CS330 OS — Final Trainer' },
-  { path: 'hss20186/final', title: 'HSS20186 Understanding Music — Final Trainer' },
-  { path: 'hss39921/final', title: 'HSS39921 Understanding of Jazz — Final Trainer' },
-  { path: 'hss39921/final-listening', title: 'HSS39921 Understanding of Jazz — Final Listening' }
+  { path: 'cs30300/midterm', title: '운영체제 및 실험 — Midterm Trainer', archived: true },
+  { path: 'cs30300/final', title: '운영체제 및 실험 — Final Trainer' },
+  { path: 'hss20186/final', title: '서양음악의 이해 — Final Trainer' },
+  { path: 'hss39921/final', title: '예술학특강<재즈의 이해> — Final Trainer' },
+  { path: 'hss39921/final-listening', title: '예술학특강<재즈의 이해> — Final Listening' }
 ];
 var v = document.getElementById('v');
 function route() {
@@ -39,8 +41,12 @@ function route() {
   if (!h && QUIZZES.length === 1) { location.replace('#/' + QUIZZES[0].path); return; }
   document.title = 'Exam';
   v.style.height = 'auto';
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function li(x) { return '<li><a href="#/' + x.path + '">' + esc(x.title) + '</a> <span class="m">#/' + x.path + '</span></li>'; }
+  var cur = QUIZZES.filter(function (x) { return !x.archived; }), old = QUIZZES.filter(function (x) { return x.archived; });
   v.innerHTML = '<div class="box"><h1>Exam</h1>' + (h ? '<p class="m">Unknown quiz: ' + h.replace(/[<>&"]/g, '') + '</p>' : '') +
-    '<ul>' + QUIZZES.map(function (x) { return '<li><a href="#/' + x.path + '">' + x.title + '</a> <span class="m">#/' + x.path + '</span></li>'; }).join('') + '</ul></div>';
+    '<ul>' + cur.map(li).join('') + '</ul>' +
+    (old.length ? '<details><summary>Archive (' + old.length + ')</summary><ul>' + old.map(li).join('') + '</ul></details>' : '') + '</div>';
 }
 window.addEventListener('hashchange', route);
 route();
