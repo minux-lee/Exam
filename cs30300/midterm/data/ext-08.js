@@ -269,18 +269,18 @@
   /* ============================== generated: AMAT with other numbers ============================== */
   QZ.gens.amatVar = () => {
     const tm = pick([100, 200, 50]), tdms = pick([5, 8, 10]), td = tdms * 1e6, pm = pick([0.0001, 0.0005, 0.001, 0.005, 0.01]);
-    const amat = (1 - pm) * tm + pm * td, slow = amat / tm;
-    const pmax = 0.1 * tm / (td - tm) * 100; // percent
+    const amat = tm + pm * td, slow = amat / tm;
+    const pmax = 0.1 * tm / td * 100; // percent
     const pct = pm * 100;
     return {
-      kind: 'sim', q: 'AMAT = P_hit * T_M + P_miss * T_D. Answer all three parts.',
+      kind: 'sim', q: 'AMAT = T_M + P_miss * T_D. Answer all three parts.',
       state: { text: `T_M = ${tm} ns (memory access)\nT_D = ${tdms} ms (disk access) = ${td.toLocaleString('en-US')} ns\nPage fault (miss) probability = ${pct}%` },
       fields: [
         { label: 'AMAT in ns', ans: amat, kind: 'num', tol: 0.01, unit: 'ns' },
-        { label: 'AMAT / T_M (how many times slower than a pure hit)', ans: slow, kind: 'num', tol: 0.02 },
+        { label: 'AMAT / T_M (how many times slower than a memory access alone)', ans: slow, kind: 'num', tol: 0.02 },
         { label: 'Largest miss probability (in %) for which AMAT stays within 10% of T_M (AMAT <= 1.1 * T_M)', ans: pmax, kind: 'num', tol: 0.03, unit: '%' },
       ],
-      steps: `AMAT = ${(1 - pm)} * ${tm} + ${pm} * ${td.toLocaleString('en-US')} = ${amat.toFixed(1)} ns\nratio = ${amat.toFixed(1)} / ${tm} = ${slow.toFixed(1)}x\nAMAT = T_M + p*(T_D - T_M) <= 1.1*T_M  =>  p <= 0.1*${tm} / (${td.toLocaleString('en-US')} - ${tm}) p = ${(pmax / 100).toExponential(3)} (fraction) = ${pmax.toExponential(3)} %\nThe miss penalty is so large that even a tiny miss rate dominates the average.`,
+      steps: `AMAT = ${tm} + ${pm} * ${td.toLocaleString('en-US')} = ${amat.toFixed(1)} ns\nratio = ${amat.toFixed(1)} / ${tm} = ${slow.toFixed(1)}x\nAMAT = T_M + p*T_D <= 1.1*T_M  =>  p <= 0.1*${tm} / ${td.toLocaleString('en-US')}; p = ${(pmax / 100).toExponential(3)} (fraction) = ${pmax.toExponential(3)} %\nThe miss penalty is so large that even a tiny miss rate dominates the average.`,
     };
   };
   QZ.GEN_LABEL.amatVar = 'AMAT with other miss rates';

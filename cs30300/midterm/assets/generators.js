@@ -127,11 +127,11 @@
   /* 9. AMAT ----------------------------------------------------------------- */
   G.amat = () => {
     const tm = pick([50, 100, 200]), td = pick([5e6, 1e7]), pm = pick([0.0001, 0.001, 0.005]);
-    const a = (1 - pm) * tm + pm * td;
+    const a = tm + pm * td;
     return {
-      q: `AMAT = P_hit·T_M + P_miss·T_D. T_M = ${tm} ns, T_D = ${td / 1e6} ms, page fault (miss) probability = ${pm * 100}%. What is AMAT in ns? (tolerance 1%)`,
+      q: `AMAT = T_M + P_miss·T_D. T_M = ${tm} ns, T_D = ${td / 1e6} ms, page fault (miss) probability = ${pm * 100}%. What is AMAT in ns? (tolerance 1%)`,
       kind: 'num', ans: a, tol: 0.01, unit: undefined,
-      steps: `T_D = ${td.toLocaleString('en-US')} ns\nAMAT = ${(1 - pm)} × ${tm} + ${pm} × ${td.toLocaleString('en-US')} = ${a.toFixed(1)} ns  (${(a / tm).toFixed(0)}× the hit time)`,
+      steps: `T_D = ${td.toLocaleString('en-US')} ns\nAMAT = ${tm} + ${pm} × ${td.toLocaleString('en-US')} = ${a.toFixed(1)} ns  (${(a / tm).toFixed(0)}× the memory access time)`,
     };
   };
 
