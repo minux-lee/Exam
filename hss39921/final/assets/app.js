@@ -40,7 +40,7 @@ function grade(it,values){ // one boolean per blank; "~" blanks may be filled in
 const PK="hss39921/final:progress";
 let P={v:1,items:{},hist:[],settings:{idMode:"type"}};
 const badge=document.getElementById("badge");
-function setBadge(){badge.className="badge";badge.textContent="💾 진행 상황은 이 브라우저에만 저장됩니다 · 기기를 옮기려면 Dashboard의 Export / Import";}
+function setBadge(){badge.className="badge";badge.textContent="💾 진행 상황은 이 브라우저에만 저장됩니다 · 기기를 옮기려면 기록 탭의 내보내기 / 가져오기";}
 function save(){try{localStorage.setItem(PK,JSON.stringify(P));}catch(e){}}
 async function load(){let local=null;try{local=JSON.parse(localStorage.getItem(PK));}catch(e){}
   if(local&&local.items)P=local;
@@ -60,39 +60,101 @@ function promptOf(it){
   return it.title+": "+plain(it);}
 
 /* ============ setup view ============ */
-const F={cat:"",lec:0,status:"all",len:20};
+const LECNAME=l=>"L"+l;
+const LECTITLE={11:"Thelonious Monk",12:"Music Terms · Bebop Musicians",13:"Sarah Vaughan",14:"Billie Holiday",
+  15:"Contrafact · Blues Form · Scales",16:"Cool Jazz · Jazz Slang",17:"Chet Baker",18:"Hard Bop · Montgomery · Rollins",
+  19:"Miles Davis",20:"Coltrane · Avant-Garde · Free Jazz"};
+const lecKey=LECNAME;
+const F={cats:new Set(),lecs:new Set(),status:"all"};
 const $=id=>document.getElementById(id);
-function matches(){return ITEMS.filter(it=>(!F.cat||it.cat===F.cat)&&(!F.lec||it.lec===F.lec)&&
-  (F.status==="all"||(F.status==="notm"?statusOf(it.id)!=="mastered":statusOf(it.id)===F.status)));}
-function chips(host,opts,cur,fn){host.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");b.className="chip"+(v===cur?" on":"");b.textContent=l;b.onclick=()=>fn(v);host.appendChild(b);});}
+const STATUS=[["all","전체"],["new","안 푼 것"],["weak","약점"],["notm","외움 제외"],["mastered","외운 것"]];
+const LEN=()=>P.settings.len||9999; // default: all
+const inScope=it=>(!F.cats.size||F.cats.has(it.cat))&&(!F.lecs.size||F.lecs.has(it.lec));
+const inStatus=(it,v)=>v==="all"||(v==="notm"?statusOf(it.id)!=="mastered":statusOf(it.id)===v);
+const matches=()=>ITEMS.filter(it=>inScope(it)&&inStatus(it,F.status));
+function tally(list){const t={mastered:0,learning:0,weak:0,new:0,total:list.length,n:0,c:0};
+  list.forEach(i=>{t[statusOf(i.id)]++;const s=P.items[i.id];if(s){t.n+=s.n;t.c+=s.c;}});t.done=t.total-t.new;return t;}
+const progPct=t=>t.total?Math.floor(t.done/t.total*100):0;
+const accText=(c,n)=>n?Math.round(c/n*100)+"%":"–";
+function bar(t){const p=k=>(t.total?t[k]/t.total*100:0).toFixed(2)+"%";
+  return`<span class="seg"><i class="m" style="width:${p("mastered")}"></i><i class="l" style="width:${p("learning")}"></i><i class="w" style="width:${p("weak")}"></i></span>`;}
+function chips(host,group,opts,cur,fn){host.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");b.type="button";
+  b.className=v===cur?"on":"";b.setAttribute("aria-pressed",v===cur);b.dataset.f=group+":"+v;b.innerHTML=l;b.onclick=()=>fn(v);host.appendChild(b);});}
+function rows(host,group,head,keys,set,keyOf,nameOf,listOf){
+  host.innerHTML=`<div class="lr head"><span class="hn">${head}</span><span class="hp">진행</span><span class="acc">정답률</span></div>`+
+    keys.map((k,i)=>{const t=tally(listOf(k)),on=set.has(k);
+      return`<button type="button" class="lr${on?" on":""}" aria-pressed="${on}" data-i="${i}" data-f="${group}:${k}"><span class="ck"></span>`+
+        (keyOf?`<span class="key">${esc(keyOf(k))}</span><span class="nm">${esc(nameOf(k))}</span>`:`<span class="nm wide">${esc(nameOf(k))}</span>`)+
+        `${bar(t)}<span class="num">${t.done}/${t.total}</span><span class="acc">${accText(t.c,t.n)}</span></button>`;}).join("");
+  host.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=keys[+b.dataset.i];if(set.has(k))set.delete(k);else set.add(k);renderSetup();});}
+function scopeLabel(){const p=[];
+  if(F.lecs.size)p.push([...F.lecs].sort((a,b)=>a-b).map(LECNAME).join(", "));
+  if(F.cats.size)p.push([...F.cats].map(c=>CAT[c].label).join(", "));
+  if(F.status!=="all")p.push(STATUS.find(s=>s[0]===F.status)[1]);
+  return p.join(" · ")||"전체";}
+function renderStats(){
+  const all=tally(ITEMS),today=new Date();today.setHours(0,0,0,0);
+  const th=P.hist.filter(h=>h.ts>=today.getTime()),tc=th.filter(h=>h.r==="ok").length;
+  $("hStats").innerHTML=`<div class="kpis">
+    <div class="kpi"><span>진행률</span><b>${progPct(all)}%</b><em>${all.done} / ${all.total}문제 풀어봄</em></div>
+    <div class="kpi"><span>정답률</span><b>${accText(all.c,all.n)}</b><em>${th.length?`오늘 ${accText(tc,th.length)} (${th.length}회)`:"오늘 푼 문제 없음"}</em></div>
+    <div class="kpi ok"><span>외운 문제</span><b>${all.mastered}</b><em>2회 연속 정답</em></div>
+    <div class="kpi weak"><span>약점</span><b>${all.weak}</b><em>마지막에 틀림·힌트</em></div></div>
+    ${bar(all)}<div class="legend"><span><i class="m"></i>외움 ${all.mastered}</span><span><i class="l"></i>익히는 중 ${all.learning}</span><span><i class="w"></i>약점 ${all.weak}</span><span><i></i>안 푼 것 ${all.new}</span></div>`;}
+function renderResume(){
+  const r=savedSession(),host=$("hResume");if(!r){host.innerHTML="";return;}
+  const res=Object.values(r.first),done=res.length,ok=res.filter(x=>x==="ok").length;
+  host.innerHTML=`<div class="resume"><div class="info"><b>풀던 문제 · ${esc(r.label)}</b><span>${done} / ${r.total}문제 · 정답률 ${accText(ok,done)}</span>
+    <div class="prog"><div style="width:${done/r.total*100}%"></div></div></div>
+    <div class="ra"><button class="primary" id="btnResume">▶ 이어 풀기</button><button class="link" id="btnDrop">버리기</button></div></div>`;
+  $("btnResume").onclick=resumeSession;
+  $("btnDrop").onclick=()=>{if(confirm("풀던 세션을 버릴까요? 문제별 기록은 남습니다.")){P.session=null;S=null;save();renderSetup();}};}
 function renderSetup(){
-  const cnt=(f)=>ITEMS.filter(f).length;
-  chips($("fCat"),[["","All ("+ITEMS.length+")"],...Object.keys(CAT).map(c=>[c,CAT[c].label+" ("+cnt(i=>i.cat===c)+")"])],F.cat,v=>{F.cat=v;renderSetup();});
+  const focused=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
+  renderStats();renderResume();
+  const scoped=ITEMS.filter(inScope);
+  chips($("fStatus"),"st",STATUS.map(([v,l])=>[v,`${l}<em>${scoped.filter(i=>inStatus(i,v)).length}</em>`]),F.status,v=>{F.status=v;renderSetup();});
   const lecs=[...new Set(ITEMS.map(i=>i.lec))].sort((a,b)=>a-b);
-  chips($("fLec"),[[0,"All"],...lecs.map(l=>[l,"L"+l])],F.lec,v=>{F.lec=v;renderSetup();});
-  chips($("fStatus"),[["all","All"],["new","New"],["weak","Weak"],["notm","Not mastered"],["mastered","Mastered"]],F.status,v=>{F.status=v;renderSetup();});
-  chips($("fLen"),[[10,"10"],[20,"20"],[50,"50"],[9999,"All"]],F.len,v=>{F.len=v;renderSetup();});
-  chips($("fId"),[["mc","객관식"],["type","직접 입력"]],P.settings.idMode,v=>{P.settings.idMode=v;save();renderSetup();});
-  const m=matches();$("matchInfo").textContent=`조건에 맞는 문제 ${m.length}개 → 이번 세션 ${Math.min(m.length,F.len)}개`;
-  $("btnStart").disabled=!m.length;
-  const w=ITEMS.filter(i=>statusOf(i.id)==="weak").length,n=ITEMS.filter(i=>statusOf(i.id)==="new").length;
-  $("btnWeak").textContent=`약점 복습 (${w})`;$("btnWeak").disabled=!w;
-  $("btnNew").textContent=`안 풀어본 문제 (${n})`;$("btnNew").disabled=!n;
+  rows($("fLec"),"lec","강의",lecs,F.lecs,lecKey,l=>LECTITLE[l]||LECNAME(l),l=>ITEMS.filter(i=>i.lec===l));
+  rows($("fCat"),"cat","종류",Object.keys(CAT).filter(c=>ITEMS.some(i=>i.cat===c)),F.cats,null,c=>CAT[c].label,c=>ITEMS.filter(i=>i.cat===c));
+  $("clrLec").hidden=!F.lecs.size;$("clrCat").hidden=!F.cats.size;
+  chips($("fLen"),"len",[[9999,"전부"],[10,"10"],[20,"20"],[50,"50"]],LEN(),v=>{P.settings.len=v;save();renderSetup();});
+  chips($("fId"),"id",[["mc","객관식"],["type","직접 입력"]],P.settings.idMode,v=>{P.settings.idMode=v;save();renderSetup();});
+  $("optSum").textContent=`옵션 — 문제 수 ${LEN()===9999?"전부":LEN()}`+` · 이름 문제 ${P.settings.idMode==="mc"?"객관식":"직접 입력"}`;
+  const m=matches(),n=Math.min(m.length,LEN());
+  $("matchInfo").innerHTML=`<b>${n}문제</b><span>${esc(scopeLabel())}${n<m.length?` · ${m.length}개 중 무작위`:""}</span>`;
+  $("btnStart").disabled=!n;$("btnStart").textContent=savedSession()?"새로 시작":"시작";
+  if(focused){const el=document.querySelector(`[data-f="${focused}"]`);if(el)el.focus({preventScroll:true});}
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 
 /* ============ session ============ */
-let S=null,cur=null; // S={queue,i,first:{},retried:Set,total}
-function startSession(items){if(!items.length)return;S={queue:shuffle(items),i:0,first:{},retried:new Set(),total:items.length};
+let S=null,cur=null; // S={queue,i,first:{},retried:Set,total,label}
+/* the running session is saved with the progress, so it survives reloads */
+function persist(){if(!S)return;const skip=cur&&cur.answered&&S.queue[S.i]===cur.it?1:0;
+  P.session={q:S.queue.map(x=>x.id),i:S.i+skip,first:S.first,retried:[...S.retried],total:S.total,label:S.label};save();}
+function restoreSession(){const s=P.session;if(!s||!Array.isArray(s.q))return null;
+  const live=new Map(ITEMS.map(x=>[x.id,x])),queue=[];let i=0;
+  s.q.forEach((id,k)=>{const it=live.get(id);if(!it)return;queue.push(it);if(k<s.i)i++;});
+  if(i>=queue.length)return null;
+  const first={};Object.keys(s.first||{}).forEach(id=>{if(live.has(id))first[id]=s.first[id];});
+  return{queue,i,first,retried:new Set(s.retried),total:new Set(queue).size,label:s.label||"전체"};}
+function savedSession(){const r=restoreSession();return r&&Object.keys(r.first).length?r:null;}
+function startSession(items,label){if(!items.length)return;
+  if(savedSession()&&!confirm("풀던 세션이 있습니다. 버리고 새로 시작할까요?"))return;
+  S={queue:shuffle(items),i:0,first:{},retried:new Set(),total:items.length,label:label||"전체"};cur=null;
   show("vSession");nextCard();}
+function resumeSession(){const r=restoreSession();if(!r)return;S=r;cur=null;show("vSession");nextCard();}
 function show(v){["vSetup","vSession","vSummary","vDash"].forEach(x=>$(x).hidden=x!==v);
-  $("tabStudy").classList.toggle("on",v!=="vDash");$("tabDash").classList.toggle("on",v==="vDash");}
+  $("tabStudy").classList.toggle("on",v!=="vDash");$("tabDash").classList.toggle("on",v==="vDash");window.scrollTo(0,0);}
+function goHome(){show("vSetup");renderSetup();}
+function updateStat(){const r=Object.values(S.first),done=r.length,ok=r.filter(x=>x==="ok").length;
+  $("sCount").textContent=`${S.label} · ${cur.no} / ${S.total}`+(S.queue.length>S.total?`  (+${S.queue.length-S.total} retry)`:"");
+  $("sScore").textContent=`✓ ${ok}   ✗ ${done-ok}   정답률 ${accText(ok,done)}`;$("sBar").style.width=(done/S.total*100)+"%";}
 function nextCard(){
   if(S.i>=S.queue.length)return summary();
-  const it=S.queue[S.i];cur={it,answered:false,hinted:false,prev:null,res:null,choicesShown:false};
-  const done=Object.keys(S.first).length,ok=Object.values(S.first).filter(r=>r==="ok").length;
-  $("sCount").textContent=`${Math.min(done+1,S.total)} / ${S.total}`+(S.queue.length>S.total?`  (+${S.queue.length-S.total} retry)`:"");
-  $("sScore").textContent=`✓ ${ok}   ✗ ${done-ok}`;$("sBar").style.width=(done/S.total*100)+"%";
+  const it=S.queue[S.i];cur={it,answered:false,hinted:false,prev:null,res:null,choicesShown:false,no:Math.min(Object.keys(S.first).length+1,S.total)};
+  persist();updateStat();
   renderCard();}
 const isMC=it=>it.kind==="name"&&P.settings.idMode==="mc";
 function bodyHTML(it){
@@ -169,60 +231,50 @@ function finish(res){cur.answered=true;cur.res=res;const it=cur.it;cur.prev=reco
   let recap="";
   if(it.kind==="name")recap=`<div class="recap"><b>${esc(it.blanks[0].alts[0])}</b></div>`;
   else if(res!=="ok")recap=`<div class="recap" style="white-space:pre-line">${it.parts.map(p=>p.t!==undefined?esc(p.t):"<b>"+esc(it.blanks[p.b].alts[0])+"</b>").join("")}</div>`;
-  $("fbHost").innerHTML=fb+recap;setCtl();
+  $("fbHost").innerHTML=fb+recap;setCtl();persist();updateStat();
   const n=$("cardHost").querySelector(".ctl button.primary");if(n)n.focus();}
 function override(){if(!cur.answered||cur.res!=="wrong")return;undo(cur.it.id,cur.prev);
   // remove the queued retry
   const it=cur.it;if(S.queue[S.queue.length-1]===it&&S.queue.length-1>S.i){S.queue.pop();S.retried.delete(it.id);}
   cur.prev=record(it.id,cur.hinted?"hint":"ok");S.first[it.id]=cur.hinted?"hint":"ok";cur.res="ok";
   inputs().forEach(i=>{i.classList.add("ok");i.classList.remove("bad");});
-  $("fbHost").innerHTML=`<div class="fb ok">✓ 정답으로 수정했습니다.</div>`;setCtl();}
+  $("fbHost").innerHTML=`<div class="fb ok">✓ 정답으로 수정했습니다.</div>`;setCtl();persist();updateStat();}
 
 function summary(){
-  show("vSummary");const res=Object.entries(S.first);const ok=res.filter(([,r])=>r==="ok").length;
+  P.session=null;show("vSummary");const res=Object.entries(S.first);const ok=res.filter(([,r])=>r==="ok").length;
   const wrong=res.filter(([,r])=>r!=="ok").map(([id])=>BYID[id]);
   $("vSummary").innerHTML=`<div class="card" style="text-align:center"><h2 style="margin-top:0">Session complete</h2>
     <div style="font-family:var(--mono);font-size:2.2rem;margin:8px 0">${ok} / ${res.length}</div>
-    <div class="small">첫 시도 기준 · 힌트 사용은 오답으로 집계</div></div>
+    <div class="small">정답률 ${accText(ok,res.length)} · 첫 시도 기준 · 힌트 사용은 오답으로 집계</div></div>
     ${wrong.length?`<h2>다시 볼 것 (${wrong.length})</h2><div class="card">`+wrong.map(it=>`<div class="weak-item">${esc(promptOf(it))}<br><span class="a">→ ${esc(answerOf(it))}</span></div>`).join("")+`</div>`:""}
-    <div class="ctl"><button class="primary" id="sumRetry" ${wrong.length?"":"disabled"}>틀린 것만 다시</button><button id="sumHome">처음으로</button><button id="sumDash">Dashboard</button></div>`;
-  $("sumRetry").onclick=()=>{startSession(wrong);};$("sumHome").onclick=()=>{show("vSetup");renderSetup();};$("sumDash").onclick=renderDash;
+    <div class="ctl"><button class="primary" id="sumRetry" ${wrong.length?"":"disabled"}>틀린 것만 다시</button><button id="sumHome">메인으로</button><button id="sumDash">기록</button></div>`;
+  $("sumRetry").onclick=()=>{startSession(wrong,"틀린 것 다시");};$("sumHome").onclick=goHome;$("sumDash").onclick=renderDash;
   save();}
 
-/* ============ dashboard ============ */
-function tally(list){const t={mastered:0,learning:0,weak:0,new:0,total:list.length};list.forEach(i=>t[statusOf(i.id)]++);return t;}
-function bar(t){const p=k=>(t[k]/t.total*100).toFixed(1)+"%";return`<div class="seg"><i class="m" style="width:${p("mastered")}"></i><i class="l" style="width:${p("learning")}"></i><i class="w" style="width:${p("weak")}"></i></div>`;}
+/* ============ record view ============ */
 function renderDash(){
-  show("vDash");const all=tally(ITEMS);
-  const today=new Date();today.setHours(0,0,0,0);const th=P.hist.filter(h=>h.ts>=today.getTime());
-  let h=`<div class="card"><div class="stat"><span>전체 ${all.total}문제</span><span>mastered ${all.mastered} · learning ${all.learning} · weak ${all.weak} · new ${all.new}</span></div><div style="margin-top:8px">${bar(all)}</div>
-   <div class="small" style="margin-top:8px">오늘: ${th.length}회 풀이, 정답률 ${th.length?Math.round(th.filter(x=>x.r==="ok").length/th.length*100):0}%  ·  mastered = 연속 2회 정답 (힌트·오답이면 초기화)</div></div>`;
-  h+=`<h2>Category (클릭 → 해당 범위 학습)</h2><div class="card">`+Object.keys(CAT).map(c=>{const t=tally(ITEMS.filter(i=>i.cat===c));
-    return`<div class="brow click" data-cat="${c}"><span>${CAT[c].label}</span>${bar(t)}<span>${t.mastered}/${t.total}${t.weak?` · ✗${t.weak}`:""}</span></div>`;}).join("")+`</div>`;
-  const lecs=[...new Set(ITEMS.map(i=>i.lec))].sort((a,b)=>a-b);
-  h+=`<h2>Lecture</h2><div class="card">`+lecs.map(l=>{const t=tally(ITEMS.filter(i=>i.lec===l));
-    return`<div class="brow click" data-lec="${l}"><span>Lecture ${l}</span>${bar(t)}<span>${t.mastered}/${t.total}${t.weak?` · ✗${t.weak}`:""}</span></div>`;}).join("")+`</div>`;
+  show("vDash");
   const weak=ITEMS.filter(i=>statusOf(i.id)==="weak").sort((a,b)=>(P.items[b.id].ts)-(P.items[a.id].ts));
-  h+=`<h2>약점 목록 (${weak.length})</h2><div class="card">`+(weak.length?weak.map(it=>{const s=P.items[it.id];
-    return`<div class="weak-item">${esc(promptOf(it))}<br><span class="a">→ ${esc(answerOf(it))}</span> <span class="s">${CAT[it.cat].label} · L${it.lec} · ${s.c}/${s.n} 정답</span></div>`;}).join(""):`<div class="small">아직 약점이 없습니다. 문제를 풀어보세요!</div>`)+`</div>`;
-  h+=`<div class="ctl"><button class="primary" id="dWeak" ${weak.length?"":"disabled"}>약점 복습 시작</button>
-   <button id="dExp">Export JSON</button><button id="dImp">Import JSON</button><button id="dReset">Reset all</button></div><div class="small" id="dMsg" style="margin-top:8px"></div>`;
+  let h=`<div class="h-head"><h2>약점 목록 (${weak.length})</h2><button class="primary" id="dWeak" ${weak.length?"":"disabled"}>약점 복습 시작</button></div>
+   <div class="card">`+(weak.length?weak.map(it=>{const s=P.items[it.id];
+    return`<div class="weak-item">${esc(promptOf(it))}<br><span class="a">→ ${esc(answerOf(it))}</span> <span class="s">${CAT[it.cat].label} · L${it.lec} · ${s.c}/${s.n} 정답</span></div>`;}).join(""):`<div class="small">아직 약점이 없습니다.</div>`)+`</div>`;
+  h+=`<h2>데이터</h2><div class="ctl">
+   <button id="dExp">내보내기 (JSON)</button><button id="dImp">가져오기</button><button id="dReset">전체 초기화</button></div><div class="small" id="dMsg" style="margin-top:8px"></div>`;
   $("vDash").innerHTML=h;
-  document.querySelectorAll("[data-cat]").forEach(e=>e.onclick=()=>{F.cat=e.dataset.cat;F.lec=0;F.status="all";show("vSetup");renderSetup();});
-  document.querySelectorAll("[data-lec]").forEach(e=>e.onclick=()=>{F.lec=+e.dataset.lec;F.cat="";F.status="all";show("vSetup");renderSetup();});
-  $("dWeak").onclick=()=>startSession(weak.slice(0,F.len));
+  $("dWeak").onclick=()=>startSession(shuffle(weak).slice(0,LEN()),"약점");
   $("dExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:"application/json"}));a.download="jazz-final-progress.json";a.click();};
-  $("dImp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.items)throw 0;P=j;save();renderDash();}catch(e){$("dMsg").textContent="올바른 파일이 아닙니다.";}};i.click();};
-  $("dReset").onclick=()=>{if(confirm("모든 기록을 지울까요?")){P={v:1,items:{},hist:[],settings:P.settings};save();renderDash();}};
+  $("dImp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.items)throw 0;P=j;P.hist=P.hist||[];P.settings=P.settings||{};S=null;save();renderDash();}catch(e){$("dMsg").textContent="올바른 파일이 아닙니다.";}};i.click();};
+  $("dReset").onclick=()=>{if(confirm("모든 기록을 지울까요?")){P={v:1,items:{},hist:[],settings:P.settings};S=null;save();renderDash();}};
 }
 
 /* ============ wiring ============ */
-$("tabStudy").onclick=()=>{if(S&&cur&&S.i<S.queue.length)show("vSession");else{show("vSetup");renderSetup();}};
+$("tabStudy").onclick=goHome;
 $("tabDash").onclick=renderDash;
-$("btnStart").onclick=()=>startSession(matches().slice(0,0).concat(shuffle(matches()).slice(0,F.len)));
-$("btnWeak").onclick=()=>startSession(shuffle(ITEMS.filter(i=>statusOf(i.id)==="weak")).slice(0,F.len));
-$("btnNew").onclick=()=>startSession(shuffle(ITEMS.filter(i=>statusOf(i.id)==="new")).slice(0,F.len));
-$("btnQuit").onclick=()=>{if(Object.keys(S.first).length)summary();else{show("vSetup");renderSetup();}};
+$("btnStart").onclick=()=>startSession(shuffle(matches()).slice(0,LEN()),scopeLabel());
+$("clrLec").onclick=()=>{F.lecs.clear();renderSetup();};
+$("clrCat").onclick=()=>{F.cats.clear();renderSetup();};
+$("btnHome").onclick=goHome;
+$("btnQuit").onclick=()=>{if(Object.keys(S.first).length)summary();else{P.session=null;S=null;save();goHome();}};
 document.addEventListener("keydown",e=>{
   if($("vSession").hidden||!cur)return;
   if(e.key==="Enter"){e.preventDefault();if(cur.answered){S.i++;nextCard();}else if(!isMC(cur.it))check();}

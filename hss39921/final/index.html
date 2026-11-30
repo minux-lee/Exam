@@ -10,36 +10,36 @@
 <div class="wrap">
 <header>
   <div class="disc"></div><h1>HSS39921 Jazz Final Trainer</h1>
-  <div class="tabs"><button id="tabStudy" class="on">Study</button><button id="tabDash">Dashboard</button></div>
-  <div class="badge" id="badge"></div>
+  <nav class="tabs"><button id="tabStudy" class="on">메인</button><button id="tabDash">기록</button></nav>
 </header>
 
-<section id="vSetup">
-  <div class="row"><span class="lbl">Category</span><span id="fCat" class="row" style="margin:0"></span></div>
-  <div class="row"><span class="lbl">Lecture</span><span id="fLec" class="row" style="margin:0"></span></div>
-  <div class="row"><span class="lbl">Status</span><span id="fStatus" class="row" style="margin:0"></span></div>
-  <div class="row"><span class="lbl">Length</span><span id="fLen" class="row" style="margin:0"></span></div>
-  <div class="row"><span class="lbl">이름 문제</span><span id="fId" class="row" style="margin:0"></span></div>
-  <div class="card" style="margin-top:16px">
-    <div class="small" id="matchInfo"></div>
-    <div class="ctl" style="margin-top:12px">
-      <button class="primary" id="btnStart">Start</button>
-      <button id="btnWeak"></button>
-      <button id="btnNew"></button>
-    </div>
-  </div>
-  <div class="small">한 번에 한 문제 · 틀린 문제는 세션 끝에 한 번 더 나옵니다 · 힌트를 쓰면 약점으로 기록됩니다 · Enter = 확인/다음 · 1–4 = 보기 선택</div>
+<section id="vSetup" class="home">
+  <div id="hStats"></div>
+  <div id="hResume"></div>
+  <h2>무엇을 풀까</h2>
+  <div class="picks" id="fStatus"></div>
+  <div class="h-head"><h2>강의<small>눌러서 선택 · 선택이 없으면 전체</small></h2><button class="link" id="clrLec" hidden>선택 해제</button></div>
+  <div class="rows" id="fLec"></div>
+  <div class="h-head"><h2>종류</h2><button class="link" id="clrCat" hidden>선택 해제</button></div>
+  <div class="rows" id="fCat"></div>
+  <details class="more"><summary id="optSum">옵션</summary>
+      <div class="h-opt"><b>문제 수</b><span id="fLen" class="picks"></span></div>
+      <div class="h-opt"><b>이름 문제</b><span id="fId" class="picks"></span></div>
+  </details>
+  <p class="keys-help">틀린 문제는 세션 끝에 한 번 더 · 힌트를 쓰면 약점으로 기록 · Enter 확인/다음 · 1–4 보기 선택</p>
+  <div class="startbar"><div id="matchInfo"></div><button id="btnStart" class="go">시작</button></div>
 </section>
 
 <section id="vSession" hidden>
   <div class="stat"><span id="sCount"></span><span id="sScore"></span></div>
   <div class="prog"><div id="sBar" style="width:0"></div></div>
   <div id="cardHost"></div>
-  <div class="ctl"><button id="btnQuit">⟵ End session</button></div>
+  <div class="ctl"><button id="btnHome">⟵ 메인 (이어 풀기 가능)</button><button id="btnQuit">세션 끝내기</button></div>
 </section>
 
 <section id="vSummary" hidden></section>
-<section id="vDash" hidden></section>
+<section id="vDash" class="home" hidden></section>
+<div class="badge" id="badge"></div>
 </div>
 
 <script src="data/cards.js"></script>
