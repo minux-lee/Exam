@@ -119,6 +119,25 @@
      match: conn  = array (per left) of chosen right-pair index or null (right k is correct for left k)
      sim  : vals  = array of strings, checked per field with checkCalc                               */
   const ratioRes = (c, n) => ({ ok: c === n, c, n, pts: c / n, res: c === n ? 'ok' : (c > 0 ? 'partial' : 'wrong') });
+  /* put item k into position `to` and return the new slots. An occupied target is pushed aside,
+     neighbours shift into the nearest gap (for a move, toward where k came from). On a full board a
+     new item replaces the target, which returns to the pool (recall mode mixes in wrong steps).  */
+  QZ.orderPlace = (slots, k, to) => {
+    const s = slots.slice(), from = s.indexOf(k);
+    if (from === to) return s;
+    if (from >= 0) s[from] = null;
+    if (s[to] !== null) {
+      const below = () => { for (let g = to + 1; g < s.length; g++) if (s[g] === null) return g; return -1; };
+      const above = () => { for (let g = to - 1; g >= 0; g--) if (s[g] === null) return g; return -1; };
+      let g = from >= 0 && from < to ? above() : below();
+      if (g < 0) g = from >= 0 && from < to ? below() : above();
+      if (g > to) for (let i = g; i > to; i--) s[i] = s[i - 1];
+      else if (g >= 0) for (let i = g; i < to; i++) s[i] = s[i + 1]; // g < 0: full board, replace
+    }
+    s[to] = k;
+    return s;
+  };
+
   QZ.gradeOrder = (items, slots) => { const oks = slots.map((k, i) => k !== null && k !== undefined && items[k].ci === i); return Object.assign(ratioRes(oks.filter(Boolean).length, oks.length), { oks }); };
   QZ.gradeMatch = (conn, n) => { const oks = []; for (let i = 0; i < n; i++) oks.push(conn[i] === i); return Object.assign(ratioRes(oks.filter(Boolean).length, n), { oks }); };
   QZ.gradeSim = (q, vals) => { const oks = q.fields.map((f, i) => QZ.checkCalc(f, vals[i]).ok); return Object.assign(ratioRes(oks.filter(Boolean).length, oks.length), { oks }); };

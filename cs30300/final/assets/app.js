@@ -151,39 +151,141 @@
   };
 
 
-  /* ---- ORDER: chip pool + numbered slots; click or drag ---- */
+  /* ---- ORDER: chip pool + numbered slots; tap or drag, inserting pushes the others ---- */
+  const MOVE_MS = 200, EASE = 'cubic-bezier(.2,.8,.2,1)';
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   H.order = {
     render(q) {
       const n = q.steps.length, recall = q.mode === 'recall';
       const items = q.steps.map((t, i) => ({ t, ci: i })).concat(recall ? (q.distract || []).map(t => ({ t, ci: -1 })) : []);
-      q._o = { items: shuffle(items), slots: new Array(n).fill(null) };
+      q._o = { items: shuffle(items), slots: new Array(n).fill(null), arm: null, dragEnd: -1000, dragK: null, view: null, over: null };
       if (!recall && n > 1 && q._o.items.every((it, k) => it.ci === k)) q._o.items.reverse();
-      return `<div class="q">${fmt(q.q)}</div><div class="small">${recall ? '각 단계의 내용과 순서를 모두 맞히세요 (보기에는 오답 단계가 섞여 있음).' : '단계를 올바른 순서로 배치하세요.'} 칩을 누르면 다음 빈 칸에 들어가고, 배치된 칩을 누르면 되돌아갑니다. 배치된 칩은 끌어서 순서를 바꿀 수 있습니다.</div><div class="ord"><ol class="slots"></ol><div class="pool"></div></div><div class="hintbox small" hidden></div>`;
+      return `<div class="q">${fmt(q.q)}</div><div class="small">${recall ? '각 단계의 내용과 순서를 모두 맞히세요 (<b>정답이 아닌 보기도 섞여 있음</b>). ' : '단계를 올바른 순서로 배치하세요. '}칩을 누르면 다음 빈 칸에 들어갑니다. <b>끼워넣기:</b> 칩을 원하는 칸으로 끌거나(터치는 ⠿ 손잡이), 칸 번호를 누른 뒤 칩을 누르세요. 나머지는 밀립니다(빈 칸이 없으면 교체). 배치된 칩을 누르면 빠집니다.</div><div class="ord"><ol class="slots"></ol><div class="pool"></div></div><div class="hintbox small" hidden></div>`;
     },
-    bind(q, el) { H.order.draw(q, el); },
+    bind(q, el) {
+      const root = $('.ord', el);
+      root.addEventListener('click', e => {
+        const o = q._o; if (el.dataset.done || e.timeStamp - o.dragEnd < 80) return;
+        const chip = e.target.closest('.chip2'), slot = e.target.closest('.slot');
+        let landed = -1;
+        if (chip) {
+          const k = +chip.dataset.k, at = o.slots.indexOf(k);
+          if (o.arm !== null) { landed = o.arm; o.slots = QZ.orderPlace(o.slots, k, o.arm); o.arm = null; }
+          else if (at >= 0) o.slots[at] = null;
+          else { const i = o.slots.indexOf(null); if (i < 0) return; o.slots[i] = k; landed = i; }
+        } else if (slot) { const i = +slot.dataset.i; o.arm = o.arm === i ? null : i; }
+        else return;
+        H.order.slide(q, el);
+        if (landed >= 0) H.order.show(el, landed);
+      });
+      root.addEventListener('pointerdown', e => H.order.drag(q, el, e));
+      H.order.draw(q, el);
+    },
+    show(el, i) { // keep the slot just filled from hiding behind the sticky pool
+      const hidden = $(`.slot[data-i="${i}"]`, el).getBoundingClientRect().bottom + 8 - $('.pool', el).getBoundingClientRect().top;
+      if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'smooth' });
+    },
+    /* fly a floating chip to where `dest` sits, then show `dest` in its place */
+    fly(node, dest) {
+      const to = dest.getBoundingClientRect(), from = node.getBoundingClientRect();
+      node.classList.add('ghost', 'landing'); node.classList.remove('drag');
+      Object.assign(node.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px' });
+      if (!node.isConnected) document.body.appendChild(node);
+      dest.style.visibility = 'hidden';
+      const done = () => { node.remove(); dest.style.visibility = ''; };
+      void node.offsetWidth; // commit the start position so the transition runs
+      Object.assign(node.style, { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px' });
+      setTimeout(done, MOVE_MS + 40);
+    },
+    /* redraw, letting every chip glide from where it was to where it is now */
+    slide(q, el) {
+      const root = $('.ord', el); if (!root) return;
+      const before = new Map($$('.chip2', root).map(c => [c.dataset.k, { r: c.getBoundingClientRect(), pooled: !!c.closest('.pool') }]));
+      H.order.draw(q, el);
+      if (calm()) return;
+      $$('.chip2', root).forEach(c => {
+        const was = before.get(c.dataset.k); if (!was) return;
+        const now = c.getBoundingClientRect(), dx = was.r.left - now.left, dy = was.r.top - now.top;
+        if (!dx && !dy) return;
+        if (c.closest('.pool') && !was.pooled) { // the pool clips its children, so fly a copy in from outside
+          const copy = c.cloneNode(true);
+          Object.assign(copy.style, { position: 'fixed', left: was.r.left + 'px', top: was.r.top + 'px', width: was.r.width + 'px' });
+          document.body.appendChild(copy); H.order.fly(copy, c);
+          return;
+        }
+        c.classList.add('moving');
+        c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: MOVE_MS, easing: EASE })
+          .onfinish = () => c.classList.remove('moving');
+      });
+    },
+    drag(q, el, e) {
+      const o = q._o, chip = e.target.closest('.chip2');
+      if (!chip || el.dataset.done || e.button > 0 || o.dragK !== null) return;
+      if (e.pointerType === 'touch' && !e.target.closest('.grip')) return; // a swipe on the text still scrolls
+      if (e.pointerType === 'mouse') e.preventDefault(); // no text selection while dragging
+      const k = +chip.dataset.k, box = chip.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top;
+      const root = $('.ord', el), pool = $('.pool', el), base = o.slots.slice();
+      let x = e.clientX, y = e.clientY, ghost = null, raf = 0, shown = null, lastX = x, lastY = y + scrollY; // last retarget point
+      const target = () => { // slot index, 'pool', null (outside), or undefined (a gap: keep the current preview)
+        const t = document.elementFromPoint(x, y);
+        if (!t || !root.contains(t)) return null;
+        const hit = t.closest('.slot, .pool');
+        return !hit ? undefined : hit === pool ? 'pool' : +hit.dataset.i;
+      };
+      const arrange = t => t === null ? base.slice() : t === 'pool' ? base.map(v => v === k ? null : v) : QZ.orderPlace(base, k, t);
+      const preview = () => { // others make room as soon as the chip hovers a place
+        const t = target();
+        // small hysteresis: rows can change height while sliding, which must not make the target flicker
+        if (t === undefined || t === shown || Math.hypot(x - lastX, y + scrollY - lastY) < 8) return;
+        shown = t; lastX = x; lastY = y + scrollY; o.over = t; o.view = arrange(t); H.order.slide(q, el);
+      };
+      const scroll = () => { // auto-scroll near the top edge, or just above the pool / bottom edge
+        const floor = Math.min(innerHeight, pool.getBoundingClientRect().top);
+        const v = y < 60 ? -8 : (y > floor - 36 && y < floor ? 8 : 0);
+        if (v) { window.scrollBy(0, v); preview(); }
+        raf = requestAnimationFrame(scroll);
+      };
+      const move = ev => {
+        if (ev.pointerId !== e.pointerId) return;
+        x = ev.clientX; y = ev.clientY;
+        if (!ghost) {
+          if (Math.hypot(x - e.clientX, y - e.clientY) < 6 || el.dataset.done) return;
+          // capture on the stable container: the chip itself is re-rendered while dragging
+          try { root.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+          ghost = chip.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = box.width + 'px';
+          document.body.appendChild(ghost);
+          pool.style.minHeight = pool.offsetHeight + 'px'; // keep the layout still while chips leave the pool
+          root.classList.add('dragging'); // chips ignore hit tests, so sliding ones cannot steal the target
+          o.dragK = k; o.arm = null; shown = base.includes(k) ? base.indexOf(k) : 'pool';
+          o.view = base.slice(); H.order.draw(q, el); raf = requestAnimationFrame(scroll);
+        }
+        ev.preventDefault();
+        ghost.style.left = (x - dx) + 'px'; ghost.style.top = (y - dy) + 'px'; preview();
+      };
+      const end = ev => {
+        if (ev.pointerId !== e.pointerId) return;
+        removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+        if (!ghost) return; // a plain tap: the click handler takes it
+        cancelAnimationFrame(raf);
+        o.dragEnd = ev.timeStamp; // swallow a click that comes with the end of a drag
+        const t = ev.type !== 'pointerup' ? null : target() === undefined ? shown : target();
+        pool.style.minHeight = ''; root.classList.remove('dragging');
+        if (el.dataset.done) { ghost.remove(); return; } // checked mid-drag: leave the graded board alone
+        o.slots = arrange(t); o.view = null; o.over = null; o.dragK = null; H.order.slide(q, el);
+        const dest = $(`.chip2[data-k="${k}"]`, el);
+        if (dest && !calm()) H.order.fly(ghost, dest); else ghost.remove();
+      };
+      addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    },
     draw(q, el) {
       const o = q._o, done = !!el.dataset.done, root = $('.ord', el); if (!root) return;
-      const placed = new Set(o.slots.filter(k => k !== null));
-      $('.slots', root).innerHTML = o.slots.map((k, i) => `<li class="slot${k === null ? '' : ' full'}" data-i="${i}"><span class="no">${i + 1}</span>${k === null ? '<span class="ph">&nbsp;</span>' : `<span class="chip2" data-k="${k}"${done ? '' : ' draggable="true"'}>${fmt(o.items[k].t)}</span>`}</li>`).join('');
-      $('.pool', root).innerHTML = o.items.map((it, k) => placed.has(k) ? '' : `<span class="chip2" data-k="${k}">${fmt(it.t)}</span>`).join('');
-      if (done) return;
-      $$('.pool .chip2', root).forEach(c => c.onclick = () => { const i = o.slots.indexOf(null); if (i >= 0) { o.slots[i] = +c.dataset.k; H.order.draw(q, el); } });
-      $$('.slot .chip2', root).forEach(c => {
-        c.onclick = () => { o.slots[+c.closest('.slot').dataset.i] = null; H.order.draw(q, el); };
-        c.ondragstart = e => { e.dataTransfer.setData('text/plain', 's' + c.closest('.slot').dataset.i); e.dataTransfer.effectAllowed = 'move'; c.classList.add('drag'); };
-        c.ondragend = () => c.classList.remove('drag');
-      });
-      $$('.pool .chip2', root).forEach(c => { c.draggable = true; c.ondragstart = e => { e.dataTransfer.setData('text/plain', 'p' + c.dataset.k); e.dataTransfer.effectAllowed = 'move'; }; });
-      $$('.slot', root).forEach(sl => {
-        sl.ondragover = e => { e.preventDefault(); sl.classList.add('over'); };
-        sl.ondragleave = () => sl.classList.remove('over');
-        sl.ondrop = e => {
-          e.preventDefault(); const to = +sl.dataset.i, d = e.dataTransfer.getData('text/plain'); if (!d) return;
-          if (d[0] === 's') { const from = +d.slice(1); if (from !== to) { const t = o.slots[to]; o.slots[to] = o.slots[from]; o.slots[from] = t; } }
-          else o.slots[to] = +d.slice(1);
-          H.order.draw(q, el);
-        };
-      });
+      const slots = o.view || o.slots, placed = new Set(slots.filter(k => k !== null));
+      const chip = k => `<span class="chip2${o.dragK === k ? ' drag' : ''}" data-k="${k}">${done ? '' : '<span class="grip" aria-hidden="true">⠿</span>'}<span>${fmt(o.items[k].t)}</span></span>`;
+      const tag = (k, i) => { const ci = o.items[k].ci; return !done || ci === i ? '' : `<span class="tag">${ci < 0 ? '오답 보기' : '정답 ' + (ci + 1) + '번'}</span>`; };
+      root.classList.toggle('done', done);
+      $('.slots', root).innerHTML = slots.map((k, i) => `<li class="slot${k === null ? '' : ' full'}${o.arm === i ? ' armed' : ''}${o.over === i ? ' over' : ''}" data-i="${i}"><button class="no" aria-label="${i + 1}번 칸에 끼워넣기"${done ? ' disabled' : ''}>${i + 1}</button>${k === null ? `<span class="ph">${o.arm === i ? '다음에 누르는 칩이 여기에' : ''}</span>` : chip(k) + tag(k, i)}</li>`).join('');
+      $('.pool', root).innerHTML = o.items.map((it, k) => placed.has(k) ? '' : chip(k)).join('');
+      $('.pool', root).classList.toggle('over', o.over === 'pool');
     },
     read: (q, el) => q._o.slots.slice(),
     restore(q, el, ans) { if (ans) { q._o.slots = ans.slice(); H.order.draw(q, el); } },
@@ -192,15 +294,17 @@
       return { res: r.ok ? (hinted ? 'hint' : 'ok') : r.res, pts: r.pts, oks: r.oks };
     },
     reveal(q, el, ans, g) {
-      el.dataset.done = 1; H.order.draw(q, el);
+      el.dataset.done = 1; Object.assign(q._o, { arm: null, view: null, over: null, dragK: null }); H.order.draw(q, el);
       $$('.slot', el).forEach((sl, i) => sl.classList.add(g.oks[i] ? 'ok' : 'bad'));
     },
     solution: q => `<b>정답 순서</b><ol class="sol">${q.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol>${q.distract && q.distract.length ? `<div class="small">오답 보기: ${q.distract.map(fmt).join(' · ')}</div>` : ''}<div>${fmt(q.why || '')}</div>`,
-    hint(q, el) {
-      if (q.hint) { const b = $('.hintbox', el); b.hidden = false; b.innerHTML = '💡 ' + fmt(q.hint); return; }
-      const o = q._o, k = o.items.findIndex(it => it.ci === 0); if (k < 0) return;
-      const cur = o.slots.indexOf(k); if (cur >= 0) o.slots[cur] = null;
-      o.slots[0] = k; H.order.draw(q, el);
+    hint(q, el) { // first the written hint, then one more correct step per press
+      const o = q._o, b = $('.hintbox', el);
+      if (q.hint && b.hidden) { b.hidden = false; b.innerHTML = '💡 ' + fmt(q.hint); return; }
+      const i = o.slots.findIndex((k, i) => k === null || o.items[k].ci !== i); if (i < 0) return;
+      const k = o.items.findIndex(it => it.ci === i), at = o.slots.indexOf(k);
+      if (at >= 0) o.slots[at] = null;
+      o.slots[i] = k; o.arm = null; H.order.slide(q, el);
     },
   };
 
@@ -211,10 +315,11 @@
       q._m = { perm, conn: new Array(n).fill(null), sel: null };
       const L = q.pairs.map((p, i) => `<div class="mi"><span class="mt">${fmt(p[0])}</span><span class="dot" data-s="L" data-k="${i}" role="button" tabindex="0" aria-label="left ${i + 1}"></span></div>`).join('');
       const R = perm.map(k => `<div class="mi r"><span class="dot" data-s="R" data-k="${k}" role="button" tabindex="0" aria-label="right"></span><span class="mt">${fmt(q.pairs[k][1])}</span></div>`).join('');
-      return `<div class="q">${fmt(q.q)}</div><div class="small">왼쪽 점을 누른 뒤 오른쪽 점을 눌러 선을 긋습니다. 연결된 점이나 선을 다시 누르면 지워집니다. (1:1 대응)</div><div class="match"><svg class="mlines" xmlns="http://www.w3.org/2000/svg"></svg><div class="mcols"><div class="mcol">${L}</div><div class="mcol">${R}</div></div></div><div class="hintbox small" hidden></div>`;
+      return `<div class="q">${fmt(q.q)}</div><div class="small">왼쪽 항목과 오른쪽 항목을 차례로 누르면 선이 그어집니다. 연결된 항목이나 선을 다시 누르면 지워집니다. (1:1 대응)</div><div class="match"><svg class="mlines" xmlns="http://www.w3.org/2000/svg"></svg><div class="mcols"><div class="mcol">${L}</div><div class="mcol">${R}</div></div></div><div class="hintbox small" hidden></div>`;
     },
     bind(q, el) {
       const m = q._m, box = $('.match', el);
+      box.classList.add('live');
       const dot = (s, k) => $(`.dot[data-s="${s}"][data-k="${k}"]`, box);
       const redraw = () => H.match.lines(q, el);
       m.redraw = redraw;
@@ -233,7 +338,7 @@
           else m.sel = { s, k };
           redraw();
         };
-        d.onclick = act; d.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); act(); } };
+        d.closest('.mi').onclick = act; d.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); act(); } };
       });
       if (window.ResizeObserver) { m.ro = new ResizeObserver(redraw); m.ro.observe(box); }
       redraw();
@@ -251,13 +356,14 @@
         const s = d.dataset.s, k = +d.dataset.k;
         d.classList.toggle('sel', !!m.sel && m.sel.s === s && m.sel.k === k);
         d.classList.toggle('on', s === 'L' ? m.conn[k] !== null : m.conn.includes(k));
+        d.closest('.mi').classList.toggle('sel', d.classList.contains('sel'));
       });
       if (!done) $$('.mh', svg).forEach(ln => ln.onclick = () => { m.conn[+ln.dataset.l] = null; m.sel = null; m.redraw(); });
     },
     read: (q, el) => q._m.conn.slice(),
     restore(q, el, ans) { if (ans) { q._m.conn = ans.slice(); H.match.lines(q, el); } },
     grade(q, ans) { const r = QZ.gradeMatch(ans, q.pairs.length); return { res: r.res, pts: r.pts, oks: r.oks }; },
-    reveal(q, el, ans, g) { el.dataset.done = 1; q._m.sel = null; H.match.lines(q, el, g); },
+    reveal(q, el, ans, g) { el.dataset.done = 1; q._m.sel = null; $('.match', el).classList.remove('live'); H.match.lines(q, el, g); },
     solution: q => `<b>정답 짝</b><ul class="sol">${q.pairs.map(p => `<li>${fmt(p[0])} → ${fmt(p[1])}</li>`).join('')}</ul><div>${fmt(q.why || '')}</div>`,
     hint(q, el) {
       const b = $('.hintbox', el); b.hidden = false;
@@ -280,7 +386,7 @@
     bind(q, el) {
       const ins = $$('input.simin', el);
       ins.forEach((i, k) => i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (k < ins.length - 1) ins[k + 1].focus(); else checkNow(); } });
-      if (ins[0]) ins[0].focus();
+      if (ins[0]) ins[0].focus({ preventScroll: true });
     },
     read: (q, el) => $$('input.simin', el).map(i => i.value),
     restore: (q, el, ans) => $$('input.simin', el).forEach((i, k) => { i.value = (ans && ans[k]) || ''; }),
@@ -312,44 +418,65 @@
   let view = 'home', S = null, X = null, timer = null;
 
   function setNav(v) { view = v; $$('nav button').forEach(b => b.classList.toggle('on', b.id === 'n' + v[0].toUpperCase() + v.slice(1))); }
-  $('#nHome').onclick = () => home();
-  $('#nPractice').onclick = () => practiceSetup();
-  $('#nExam').onclick = () => examSetup();
+  const examRunning = () => !!X && !X.done;
+  const goTo = go => () => { if (examRunning() && !confirm('모의고사를 중단할까요? 작성한 답은 사라집니다.')) return; X = null; go(); };
+  $('#nHome').onclick = goTo(() => home());
+  $('#nPractice').onclick = goTo(() => practiceSetup());
+  $('#nExam').onclick = goTo(() => examSetup());
+  addEventListener('beforeunload', e => { if (examRunning()) { e.preventDefault(); e.returnValue = ''; } });
 
   function tally(list) { const t = { mastered: 0, learning: 0, weak: 0, new: 0, total: list.length }; list.forEach(q => t[statusOf(q.id)]++); return t; }
   function barHTML(t) { const p = k => (t.total ? t[k] / t.total * 100 : 0).toFixed(1) + '%'; return `<div class="bar"><i class="m" style="width:${p('mastered')}"></i><i class="l" style="width:${p('learning')}"></i><i class="w" style="width:${p('weak')}"></i></div>`; }
+
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+  const attempts = list => list.reduce((a, q) => { const s = P.items[q.id]; if (s) { a[0] += s.c; a[1] += s.n; } return a; }, [0, 0]);
+  function resumeHTML() {
+    const s = savedSession(); if (!s) return '';
+    const first = s.res.filter(r => !r.retry), ok = first.filter(r => r.res === 'ok').length, retries = s.queue.slice(s.i).filter(it => it.retry).length;
+    return `<div class="resume"><div class="info"><b>풀던 연습 세션</b><div class="small">${first.length} / ${s.total}문제 · 첫 시도 정답률 ${pct(ok, first.length)}${retries ? ` · 남은 재도전 ${retries}` : ''}</div><div class="prog"><div style="width:${first.length / s.total * 100}%"></div></div></div><button class="primary" id="resume">▶ 이어 풀기</button><button id="drop">버리기</button></div>`;
+  }
+  function bindResume(redraw) {
+    if (!$('#resume')) return;
+    $('#resume').onclick = resumePractice;
+    $('#drop').onclick = () => { if (confirm('풀던 세션을 버릴까요? 문제별 기록은 남습니다.')) { delete P.session; saveP(); redraw(); } };
+  }
 
   function home() {
     stopTimer(); S = null; setNav('home');
     const all = active(), t = tally(all), dueN = all.filter(q => statusOf(q.id) !== 'new' && isDue(q.id)).length;
     const nBy = k => all.filter(q => typeOf(q) === k).length, nArch = Object.keys(P.archive).length;
     const rows = Object.keys(LEC).map(l => {
-      const list = all.filter(q => q.lec == l), tt = tally(list);
-      return `<div class="lrow" data-l="${l}" role="button" tabindex="0"><span>${esc(LEC[l])}</span>${barHTML(tt)}<span class="n">${tt.mastered}/${tt.total}</span></div>`;
+      const list = all.filter(q => q.lec == l), tt = tally(list), a = attempts(list);
+      return `<div class="lrow" data-l="${l}" role="button" tabindex="0"><span>${esc(LEC[l])}</span>${barHTML(tt)}<span class="n">${tt.total - tt.new}/${tt.total}</span><span class="acc">${pct(a[0], a[1])}</span></div>`;
     }).join('');
     const recent = P.hist.slice(-50), acc = recent.length ? Math.round(recent.reduce((a, h) => a + h[1], 0) / recent.length * 100) : null;
+    const total = attempts(all);
     app.innerHTML = `
-      <div class="grid3">
-        <div class="kpi"><b>${all.length}</b><span>문제 은행 (생성형 ${all.filter(q => q.t === 'gen').length}종은 무한)</span></div>
+      <div class="grid4">
+        <div class="kpi"><b>${t.total ? Math.floor((t.total - t.new) / t.total * 100) : 0}%</b><span>진행률 · ${t.total - t.new}/${t.total} 풀어봄</span></div>
+        <div class="kpi"><b>${pct(total[0], total[1])}</b><span>정답률 · 최근 ${recent.length}문항 ${acc === null ? '–' : acc + '%'}</span></div>
         <div class="kpi"><b>${t.total ? Math.round(t.mastered / t.total * 100) : 0}%</b><span>mastered (2회 연속 정답)</span></div>
-        <div class="kpi"><b>${acc === null ? '–' : acc + '%'}</b><span>최근 ${recent.length}문항 정답률</span></div>
+        <div class="kpi"><b>${t.weak}</b><span>약점 (마지막에 틀림)</span></div>
       </div>
+      ${resumeHTML()}
       <div class="ctl" style="margin:16px 0 4px">
-        <button class="primary" id="goWeak">복습 시작 (복습 ${dueN}개 + 새 문제)</button>
+        <button class="${savedSession() ? '' : 'primary'}" id="goWeak">복습 시작 (복습 ${dueN}개 + 새 문제)</button>
+        <button id="onlyWeak"${t.weak ? '' : ' disabled'}>약점만 (${t.weak})</button>
         <button id="goPractice">연습 설정</button>
         <button id="goExam">모의고사</button>
       </div>
       <div class="small">문제 유형: 빈칸 ${nBy('cloze')} · T/F ${nBy('tf')} · 복수선택 ${nBy('mcq')} · 계산 ${nBy('calc')} · 순서 ${nBy('order')} · 매칭 ${nBy('match')} · 시뮬레이션 ${nBy('sim')} (서술형은 모의고사 전용 ${QZ.bank.filter(q => q.t === 'short' && !P.archive[q.id]).length}문항). 강의를 누르면 해당 강의만 연습합니다.</div>
-      <div class="sec">강의별 진행</div>${rows}
+      <div class="sec">강의별 진행</div><div class="lrow lhead"><span>강의</span><span></span><span class="n">풀이</span><span class="acc">정답률</span></div>${rows}
       <div class="row small" style="margin-top:6px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--ok);border-radius:2px"></i> mastered</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--warn);border-radius:2px"></i> learning</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--bad);border-radius:2px"></i> weak</span></div>
       <div class="sec">시험 형식 (공식 샘플)</div>
       <div class="card small" style="color:var(--ink)">공식 샘플 PDF 기준: <b>A. True/False</b>(해설 없이 T/F) · <b>B. Select-all 객관식</b>(정답 여러 개) · <b>C. Short answer</b>(1–2줄 + 간단한 계산). 샘플은 "실제 시험보다 쉽고 출제 분포를 나타내지 않는다"고 명시돼 있으니, 개념을 <i>이유까지</i> 설명하고 숫자를 직접 계산할 수 있어야 합니다. 모의고사 모드가 이 형식을 그대로 따릅니다.</div>
       <div class="sec">데이터</div>
       <div class="ctl" style="margin-top:0"><button id="exp">진행 상황 내보내기</button><button id="imp">가져오기</button><button id="arch">제외한 문제 (${nArch})</button><button id="rst">초기화</button><button id="thm">테마 전환</button></div>
       <div class="small" style="margin-top:8px">진행 상황은 이 브라우저의 localStorage에만 저장됩니다. 기기를 바꾸려면 내보내기/가져오기를 쓰세요.</div>`;
-    $('#goWeak').onclick = () => { F.types.clear(); F.scope.clear(); F.status = 'due'; F.smart = true; startPractice(); };
+    const quick = status => () => { F.types.clear(); F.scope.clear(); F.status = status; F.smart = true; startPractice(); };
+    $('#goWeak').onclick = quick('due'); $('#onlyWeak').onclick = quick('weak'); bindResume(home);
     $('#goPractice').onclick = practiceSetup; $('#goExam').onclick = examSetup;
-    $$('.lrow').forEach(r => { const go = () => { F.scope = new Set([+r.dataset.l]); F.status = 'all'; practiceSetup(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+    $$('.lrow[data-l]').forEach(r => { const go = () => { F.scope = new Set([+r.dataset.l]); F.status = 'all'; practiceSetup(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
     $('#exp').onclick = () => { const b = new Blob([JSON.stringify(P)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cs330-quiz-progress.json'; a.click(); };
     $('#imp').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json'; i.onchange = () => { const f = i.files[0]; if (!f) return; f.text().then(txt => { try { const o = JSON.parse(txt); if (!o.items) throw 0; P = Object.assign({ v: 1, items: {}, hist: [], archive: {} }, o); P.archive = P.archive || {}; saveP(); home(); } catch (e) { alert('올바른 진행 상황 파일이 아닙니다.'); } }); }; i.click(); };
     $('#arch').onclick = archiveView;
@@ -386,13 +513,13 @@
     });
   }
   function practiceSetup() {
-    stopTimer(); setNav('practice');
-    const pool = filteredPool();
+    stopTimer(); S = null; setNav('practice');
     app.innerHTML = `
+      ${resumeHTML()}
       <div id="f"></div>
       <div class="card" style="margin-top:14px"><div class="small" id="info"></div>
         <div class="ctl"><button class="primary" id="start">시작</button></div></div>
-      <div class="small">한 번에 한 문제 · 틀린 문제는 세션 끝에 한 번 더 · 힌트를 쓰면 약점 기록 · <b>Enter</b> 확인/다음 · <b>T / F</b> 또는 <b>1–9</b> 선택</div>`;
+      <div class="small">한 번에 한 문제 · 틀린 문제는 세션 끝에 한 번 더 · 힌트를 쓰면 약점 기록 · <b>Enter</b> 확인/다음 · <b>T / F</b>, <b>1–9 / a–i</b> 선택</div>`;
     const draw = () => {
       const p = filteredPool(), t = tally(p);
       $('#f').innerHTML =
@@ -408,31 +535,61 @@
       bind(0, v => tog(F.scope, /^\d+$/.test(v) ? +v : v));
       bind(1, v => { F.status = v; }); bind(2, v => { F.count = +v; }); bind(3, v => { F.smart = v === 'smart'; });
     };
-    draw(); $('#start').onclick = startPractice;
+    draw(); $('#start').onclick = startPractice; bindResume(practiceSetup);
   }
 
   /* ----- practice session ----- */
   const WEIGHT = { weak: 0, new: 1, learning: 2, mastered: 3 };
+  /* the running session lives in the progress record, so reloads and nav clicks do not lose it */
+  function persist() {
+    if (!S) return;
+    const c = S.cur, skip = c && c.answered && S.queue[S.i] === c.it ? 1 : 0;
+    P.session = { q: S.queue.map(it => [it.q.id, it.retry ? 1 : 0]), i: S.i + skip, res: S.res.map(r => [r.q.id, r.res, r.retry ? 1 : 0]) };
+    saveP();
+  }
+  function savedSession() {
+    const s = P.session; if (!s || !Array.isArray(s.q) || !s.res.length) return null;
+    const live = new Map(active().map(q => [q.id, q])), any = new Map(QZ.bank.map(q => [q.id, q]));
+    const queue = []; let i = 0;
+    s.q.forEach(([id, retry], k) => { const q = live.get(id); if (!q) return; queue.push({ q, retry: !!retry }); if (k < s.i) i++; });
+    if (i >= queue.length) return null;
+    const res = s.res.filter(([id]) => any.has(id)).map(([id, r, retry]) => ({ q: any.get(id), res: r, retry: !!retry, ans: null }));
+    return { queue, i, res, total: queue.filter(it => !it.retry).length };
+  }
+  function resumePractice() { const s = savedSession(); if (!s) return home(); S = s; setNav('practice'); nextCard(); }
   function startPractice() {
     let pool = filteredPool();
     if (!pool.length) { F.status = 'all'; pool = filteredPool(); }
+    if (savedSession() && !confirm('풀던 세션이 있습니다. 버리고 새로 시작할까요?')) return;
     // each question appears once per session (generators get a fresh instance; wrong ones return via retry)
     let list = shuffle(pool.slice());
     if (F.smart) list.sort((a, b) => WEIGHT[statusOf(a.id)] - WEIGHT[statusOf(b.id)]);
     list = list.slice(0, F.count);
+    delete P.session;
     S = { queue: list.map(q => ({ q, retry: false })), i: 0, res: [], total: list.length };
     setNav('practice'); nextCard();
+  }
+  function statHTML() {
+    const it = S.queue[S.i], total = S.queue.filter(x => !x.retry).length;
+    const first = S.res.filter(r => !r.retry), ok = first.filter(r => r.res === 'ok').length;
+    return `<span>${it.retry ? `재도전 · 남은 ${S.queue.length - S.i}` : `${S.i + 1} / ${total}`}</span><span>✓ ${ok} · ✗ ${first.length - ok} · 정답률 ${pct(ok, first.length)}</span>`;
   }
   function nextCard() {
     if (S.i >= S.queue.length) return summary();
     const it = S.queue[S.i], q = instOf(it.q), h = hOf(q);
     S.cur = { q, it, answered: false, hinted: false, ans: null, hintLv: [] };
+    persist();
     app.innerHTML = `
-      <div class="stat"><span>${S.i + 1} / ${S.queue.length}${it.retry ? ' · 재도전' : ''}</span><span>정답 ${S.res.filter(r => r.res === 'ok').length}</span></div>
+      <div class="stat" id="stat">${statHTML()}</div>
       <div class="prog"><div style="width:${S.i / S.queue.length * 100}%"></div></div>
       <div class="card" id="card">${metaHTML(q)}<div id="body">${h.render(q)}</div><div id="fb"></div><div class="ctl" id="ctl"></div></div>
-      <div class="ctl"><button id="quit">⟵ 세션 종료</button></div>`;
-    $('#quit').onclick = () => { if (S.i > 0 && !confirm('세션을 끝낼까요?')) return; summary(); };
+      <div class="ctl"><button id="pause">⟵ 나가기 (이어 풀기 가능)</button><button id="quit">세션 끝내기</button></div>`;
+    $('#pause').onclick = home;
+    $('#quit').onclick = () => {
+      if (!S.res.length) { delete P.session; saveP(); return home(); }
+      if (confirm('세션을 끝내고 결과를 볼까요?')) summary();
+    };
+    window.scrollTo(0, 0);
     bindCard(q);
   }
   function setCtl(html) { $('#ctl').innerHTML = html; }
@@ -443,7 +600,7 @@
       $('#chk').onclick = checkNow; $('#hint').onclick = () => { c.hinted = true; $$('input.blank', body).forEach((inp, k) => { const alts = q._p.blanks[k]; if (!QZ.blankOK(inp.value, alts)) { c.hintLv[k] = (c.hintLv[k] || 0) + 1; inp.value = primary(alts).slice(0, c.hintLv[k]); } }); };
       $('#giv').onclick = () => { $$('input.blank', body).forEach((inp, k) => { inp.value = ''; }); checkNow(true); };
       $$('input.blank', body).forEach(i => i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const all = $$('input.blank', body), ix = all.indexOf(i); if (ix < all.length - 1 && !all[ix + 1].value) all[ix + 1].focus(); else checkNow(); } });
-      const f = $('input.blank', body); if (f) f.focus();
+      const f = $('input.blank', body); if (f) f.focus({ preventScroll: true });
     } else if (t === 'tf') {
       setCtl('');
       $$('.tfb', body).forEach(b => b.onclick = () => { $$('.tfb', body).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); checkNow(); });
@@ -453,7 +610,7 @@
     } else if (t === 'calc') {
       setCtl('<button class="primary" id="chk">확인</button><button id="giv">모르겠음</button>');
       $('#chk').onclick = checkNow; $('#giv').onclick = () => { $('input.line', body).value = ''; checkNow(true); };
-      const inp = $('input.line', body); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); checkNow(); } }; inp.focus();
+      const inp = $('input.line', body); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); checkNow(); } }; inp.focus({ preventScroll: true });
     } else if (t === 'order' || t === 'match' || t === 'sim') {
       const hh = H[t].hint && (t === 'order' || q.hint);
       setCtl('<button class="primary" id="chk">확인</button>' + (hh ? '<button id="hint">힌트</button>' : '') + '<button id="giv">모르겠음</button>');
@@ -491,21 +648,28 @@
     if (!keepFb) $('#fb').innerHTML = `<div class="fb ${cls}"><div class="h">${title}</div>${solHTML}${refHTML(q)}</div>`;
     else { const f = $('#fb .fb'); f.className = 'fb ' + cls; $('.h', f).textContent = title + ' — 모범 답안'; }
     const prev = record(q.id, res === 'partial' ? 'hint' : res);
-    const entry = { q, res, ans: c.ans }; S.res.push(entry);
+    const entry = { q, res, ans: c.ans, retry: c.it.retry }; S.res.push(entry);
     c.retryEntry = (res === 'wrong' || res === 'partial') && !c.it.retry ? { q: c.it.q, retry: true } : null; // partial (△) also comes back
     if (c.retryEntry) S.queue.push(c.retryEntry);
     setCtl('<button class="primary" id="next">다음 (Enter)</button>' + (res !== 'ok' ? '<button id="mark">맞음으로 처리</button>' : '') + `<button id="excl">${P.archive[q.id] ? '제외 취소' : '시험에 안 나옴 (제외)'}</button>`);
-    $('#next').onclick = () => { S.i++; nextCard(); }; $('#next').focus();
+    $('#next').onclick = () => { S.i++; nextCard(); }; $('#next').focus({ preventScroll: true });
+    const sync = () => { $('#stat').innerHTML = statHTML(); persist(); };
+    sync(); revealFeedback();
     const mark = $('#mark');
     if (mark) mark.onclick = () => { // typo / synonym: count it as correct
       undoRecord(q.id, prev); record(q.id, 'ok'); entry.res = 'ok';
       if (c.retryEntry) { const k = S.queue.indexOf(c.retryEntry); if (k >= 0) S.queue.splice(k, 1); c.retryEntry = null; } // not pop(): 제외 may have already removed it
-      const f = $('#fb .fb'); f.className = 'fb ok'; $('.h', f).textContent = '✓ 맞음으로 처리됨'; mark.remove();
+      const f = $('#fb .fb'); f.className = 'fb ok'; $('.h', f).textContent = '✓ 맞음으로 처리됨'; mark.remove(); sync();
     };
     $('#excl').onclick = () => { // not on the exam: drop from all pools
       const on = toggleArchive(q.id); $('#excl').textContent = on ? '제외 취소' : '시험에 안 나옴 (제외)';
       if (on) S.queue = S.queue.filter((it, k) => k <= S.i || it.q.id !== q.id);
+      sync();
     };
+  }
+  function revealFeedback() {
+    const r = $('#fb').getBoundingClientRect(), hidden = r.bottom + 70 - innerHeight, room = r.top - innerHeight * 0.4;
+    if (hidden > 0 && room > 0) window.scrollBy({ top: Math.min(hidden, room), behavior: 'smooth' });
   }
   function plain(q) {
     if (q.t === 'cloze') { QZ.parseCloze(q.text); H.cloze.prep(q); return q._p.parts.map(p => p.t !== undefined ? p.t : '____').join(''); }
@@ -523,10 +687,12 @@
     return '';
   }
   function summary() {
-    const ok = S.res.filter(r => r.res === 'ok').length, n = S.res.length;
+    const first = S.res.filter(r => !r.retry), ok = first.filter(r => r.res === 'ok').length, n = first.length;
+    const again = S.res.filter(r => r.retry), againOK = again.filter(r => r.res === 'ok').length;
     const bad = S.res.filter(r => r.res !== 'ok'), uniq = [...new Map(bad.map(r => [r.q.id, r])).values()];
+    delete P.session; saveP();
     app.innerHTML = `
-      <div class="card"><div class="score">${n ? Math.round(ok / n * 100) : 0}%</div><div class="small">${ok} / ${n} 정답 (첫 시도 기준 아님, 재도전 포함)</div></div>
+      <div class="card"><div class="score">${n ? Math.round(ok / n * 100) : 0}%</div><div class="small">첫 시도 ${ok} / ${n} 정답${again.length ? ` · 재도전 ${againOK} / ${again.length} 정답` : ''}</div></div>
       ${uniq.length ? `<div class="sec">다시 볼 문제 ${uniq.length}</div>` + uniq.map(r => `<div class="card"><div class="meta"><span class="pill">${esc(LEC[r.q.lec])}</span><span class="pill">${TYPE[typeOf(r.q)]}</span></div><div class="q">${fmt(plain(r.q))}</div>${r.q.t === 'gen' ? '' : `<div class="small">정답: ${fmt(ansPlain(r.q))}</div>`}</div>`).join('') : '<div class="card">전부 맞혔습니다 👏</div>'}
       <div class="ctl"><button class="primary" id="again">같은 설정으로 다시</button><button id="hm">Home</button></div>`;
     $('#again').onclick = startPractice; $('#hm').onclick = home; S = null;
@@ -537,10 +703,10 @@
       const c = S.cur, tag = (e.target.tagName || '').toLowerCase();
       if (e.key === 'Enter' && e.repeat) { e.preventDefault(); return; } // held key must not skip the result
       if (e.key === 'Enter' && c.answered && tag !== 'textarea' && tag !== 'button') { const n = $('#next'); if (n) { e.preventDefault(); n.click(); } return; }
-      if (c.answered || tag === 'input' || tag === 'textarea') return;
+      if (c.answered || tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = typeOf(c.q);
       if (t === 'tf' && /^[tf]$/i.test(e.key)) $(`.tfb[data-v="${e.key.toLowerCase() === 't' ? 1 : 0}"]`).click();
-      if (t === 'mcq' && /^[1-9]$/.test(e.key)) { const b = $(`.opt[data-k="${+e.key - 1}"]`); if (b) b.click(); }
+      if (t === 'mcq' && /^[1-9a-i]$/i.test(e.key)) { const k = /\d/.test(e.key) ? +e.key - 1 : e.key.toLowerCase().charCodeAt(0) - 97, b = $(`.opt[data-k="${k}"]`); if (b) b.click(); }
       // preventDefault: checkNow moves focus to #next, and the same Enter's default action would otherwise click it
       if ((t === 'mcq' || t === 'order' || t === 'match') && e.key === 'Enter') { e.preventDefault(); checkNow(); }
     }
