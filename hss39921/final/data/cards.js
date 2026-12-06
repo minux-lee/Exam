@@ -114,7 +114,7 @@ F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Versatile sing
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Range: {{wide::narrow;limited;one octave}}, allowing technical feats\n• Rhythm: {{bebop|bop}}-oriented phrasing");
 N("work",14,"Strange Fruit","Protest song against lynching that began as a poem by Abel Meeropol");
 F("work",14,"“Strange Fruit”","A {{protest}} song condemning the {{lynching}} of African Americans in the South");
-F("work",14,"“Strange Fruit” — symbolism","The fruit stands for the lynched {{bodies}} of Black people, contrasted with pastoral images of the {{South::North;West;Midwest}}");
+F("work",14,"“Strange Fruit” — symbolism","The fruit stands for the lynched {{bodies::voices;children;songs}} of Black people, contrasted with pastoral images of the {{South::North;West;Midwest}}");
 F("work",14,"“Strange Fruit” — origin","A poem by {{Abel Meeropol|Meeropol}}, inspired by a {{photograph|photo}} of two lynched teenagers");
 F("work",14,"“Strange Fruit” — impact","Holiday's recording reached a wider {{audience|public}}; one of the earliest and most powerful {{protest}} songs");
 
@@ -475,6 +475,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "work|“Strange Fruit” — symbolism|The fruit stands for the lynched {{bodies}} of Black people, contrasted with pas":"work|“Strange Fruit” — symbolism|The fruit stands for the lynched {{bodies::voices;children;songs}} of Black peop",
   "people|Sarah Vaughan (compared with Billie Holiday)|• Versatile singer with a powerful, {{flexible}} voice\n• Rich, controlled tone a":"people|Sarah Vaughan (compared with Billie Holiday)|• Versatile singer with a powerful, {{flexible::rigid;thin;narrow}} voice\n• Rich",
   "lineup|Modern Jazz Quartet — sound|• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light t":"lineup|Modern Jazz Quartet — sound|• Milt Jackson's graceful, relaxed style meshed with Lewis's light touch and {{u",
   "term|Consonant|Pitches sound {{pleasant}} together":"term|Consonant|Pitches sound {{pleasant::unpleasant}} together",
