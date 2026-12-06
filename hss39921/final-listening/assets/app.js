@@ -136,7 +136,7 @@ function startSession(list,label){if(!list.length)return;
   if(savedSession()&&!confirm("풀던 세션이 있습니다. 버리고 새로 시작할까요?"))return;
   S={queue:shuffle(list),i:0,first:{},retried:new Set(),total:list.length,label:label||"전체"};cur=null;show("vSession");nextCard();}
 function startStudy(){const m=matches();if(!m.length)return;
-  S={queue:m,i:0,first:{},retried:new Set(),total:m.length,label:"암기 · "+scopeLabel(),study:true};cur=null;show("vSession");nextCard();}
+  S={queue:shuffle(m),i:0,first:{},retried:new Set(),total:m.length,label:"암기 · "+scopeLabel(),study:true};cur=null;show("vSession");nextCard();}
 function resumeSession(){const r=restoreSession();if(!r)return;S=r;cur=null;show("vSession");nextCard();}
 function show(v){["vSetup","vSession","vSummary","vDash"].forEach(x=>$(x).hidden=x!==v);
   $("tabStudy").classList.toggle("on",v!=="vDash");$("tabDash").classList.toggle("on",v==="vDash");
@@ -152,7 +152,6 @@ function nextCard(){
   const s=S.queue[S.i];cur={s,answered:false,shown:false};
   persist();updateStat();
   const st=S.study?"":statusOf(s.id);
-  $("mLec").textContent=s.lecture?"LECTURE "+s.lecture:"PLAYLIST";
   $("mSt").className="pill "+st;$("mSt").textContent=st;$("mSt").hidden=!st;
   $("fbHost").innerHTML="";$("next").hidden=true;
   $("form").hidden=!!S.study;$("studyBox").hidden=!S.study;
