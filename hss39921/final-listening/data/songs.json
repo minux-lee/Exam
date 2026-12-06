@@ -21,21 +21,6 @@
   }
  },
  {
-  "id": "ncMmN90fYFY",
-  "artist": "John Lewis",
-  "title": "Django",
-  "lecture": 12,
-  "group": "Lectures 11–12",
-  "alt": [
-   "MlBaHeUYrE8"
-  ],
-  "note": "베를린 실황과 2000년 실황 두 영상",
-  "durs": {
-   "ncMmN90fYFY": 292,
-   "MlBaHeUYrE8": 270
-  }
- },
- {
   "id": "et6RjXvTE6Y",
   "artist": "Modern Jazz Quartet",
   "title": "Summertime",
@@ -86,16 +71,6 @@
   }
  },
  {
-  "id": "tCrrZ1NnCuM",
-  "artist": "Oscar Peterson",
-  "title": "Hymn to Freedom",
-  "lecture": 12,
-  "group": "Lectures 11–12",
-  "durs": {
-   "tCrrZ1NnCuM": 414
-  }
- },
- {
   "id": "e4Jge9jOPAU",
   "artist": "Sarah Vaughan",
   "title": "I Cried for You",
@@ -126,29 +101,6 @@
   }
  },
  {
-  "id": "uR1GYQzf8zY",
-  "artist": "Sarah Vaughan",
-  "title": "Somewhere Over the Rainbow",
-  "lecture": 13,
-  "group": "Lectures 13–14",
-  "tka": [
-   "Over the Rainbow"
-  ],
-  "durs": {
-   "uR1GYQzf8zY": 246
-  }
- },
- {
-  "id": "lJXLqAutql4",
-  "artist": "Sarah Vaughan",
-  "title": "Misty",
-  "lecture": 13,
-  "group": "Lectures 13–14",
-  "durs": {
-   "lJXLqAutql4": 346
-  }
- },
- {
   "id": "UHCREo9pVAE",
   "artist": "Sarah Vaughan",
   "title": "Happy Talk",
@@ -172,57 +124,6 @@
   }
  },
  {
-  "id": "w8llIYf5tVk",
-  "artist": "Billie Holiday",
-  "title": "What a Little Moonlight Can Do",
-  "lecture": 14,
-  "group": "Lectures 13–14",
-  "durs": {
-   "w8llIYf5tVk": 178
-  }
- },
- {
-  "id": "x6RwSsHSIfs",
-  "artist": "Billie Holiday",
-  "title": "The Blues Are Brewin'",
-  "lecture": 14,
-  "group": "Lectures 13–14",
-  "aka": [
-   "Louis Armstrong"
-  ],
-  "tka": [
-   "The Blues Are Brewing"
-  ],
-  "note": "Billie Holiday & Louis Armstrong",
-  "durs": {
-   "x6RwSsHSIfs": 129
-  }
- },
- {
-  "id": "m4jU8IQK5b0",
-  "artist": "Billie Holiday",
-  "title": "New Orleans",
-  "lecture": 14,
-  "group": "Lectures 13–14",
-  "aka": [
-   "Louis Armstrong"
-  ],
-  "note": "Billie Holiday & Louis Armstrong",
-  "durs": {
-   "m4jU8IQK5b0": 120
-  }
- },
- {
-  "id": "0MWRheQtvmA",
-  "artist": "Billie Holiday",
-  "title": "Don't Explain",
-  "lecture": 14,
-  "group": "Lectures 13–14",
-  "durs": {
-   "0MWRheQtvmA": 171
-  }
- },
- {
   "id": "LZ-T04tl4yg",
   "artist": "Billie Holiday",
   "title": "Blue Moon",
@@ -240,16 +141,6 @@
   "group": "Lectures 13–14",
   "durs": {
    "qA4BXkF8Dfo": 205
-  }
- },
- {
-  "id": "-DGY9HvChXk",
-  "artist": "Billie Holiday",
-  "title": "Strange Fruit",
-  "lecture": 14,
-  "group": "Lectures 13–14",
-  "durs": {
-   "-DGY9HvChXk": 199
   }
  },
  {
@@ -294,12 +185,8 @@
   "title": "The Maids of Cadiz",
   "lecture": 16,
   "group": "Lectures 15–17",
-  "alt": [
-   "f3C3FvsiMfw"
-  ],
   "durs": {
-   "vuUwovvrF54": 216,
-   "f3C3FvsiMfw": 234
+   "vuUwovvrF54": 216
   }
  },
  {
@@ -312,12 +199,8 @@
    "Concierto de Aranjuez Part 1",
    "Concierto de Aranjuez Part One"
   ],
-  "alt": [
-   "VnKecZiA4HI"
-  ],
   "durs": {
-   "CsWidlDldVk": 500,
-   "VnKecZiA4HI": 726
+   "CsWidlDldVk": 500
   }
  },
  {
@@ -422,33 +305,6 @@
   }
  },
  {
-  "id": "bcrEqIpi6sg",
-  "artist": "Joni Mitchell",
-  "title": "Both Sides Now",
-  "lecture": 17,
-  "group": "Lectures 15–17",
-  "alt": [
-   "yXr2EFomFkU"
-  ],
-  "durs": {
-   "bcrEqIpi6sg": 218,
-   "yXr2EFomFkU": 275
-  }
- },
- {
-  "id": "wBZYkWQTEzY",
-  "artist": "The Singers Unlimited",
-  "title": "Both Sides Now",
-  "lecture": 17,
-  "group": "Lectures 15–17",
-  "aka": [
-   "Singers Unlimited"
-  ],
-  "durs": {
-   "wBZYkWQTEzY": 184
-  }
- },
- {
   "id": "Ses_IarHeJ0",
   "artist": "Horace Silver",
   "title": "The Preacher",
@@ -456,48 +312,6 @@
   "group": "Lectures 18",
   "durs": {
    "Ses_IarHeJ0": 260
-  }
- },
- {
-  "id": "yKWphXfIsxs",
-  "artist": "Horace Silver",
-  "title": "Senor Blues",
-  "lecture": 18,
-  "group": "Lectures 18",
-  "durs": {
-   "yKWphXfIsxs": 422
-  }
- },
- {
-  "id": "-C90bDODGOA",
-  "artist": "Sonny Rollins",
-  "title": "Kiss and Run",
-  "lecture": 18,
-  "group": "Lectures 18",
-  "aka": [
-   "Clifford Brown",
-   "Sonny Rollins and Clifford Brown"
-  ],
-  "note": "Sonny Rollins & Clifford Brown",
-  "durs": {
-   "-C90bDODGOA": 432
-  }
- },
- {
-  "id": "Cv9NSR-2DwM",
-  "artist": "Art Blakey",
-  "title": "Moanin'",
-  "lecture": 18,
-  "group": "Lectures 18",
-  "aka": [
-   "Art Blakey and the Jazz Messengers",
-   "Jazz Messengers"
-  ],
-  "tka": [
-   "Moaning"
-  ],
-  "durs": {
-   "Cv9NSR-2DwM": 582
   }
  },
  {
@@ -557,20 +371,6 @@
   }
  },
  {
-  "id": "mD-XMA7ysiM",
-  "artist": "Charlie Parker",
-  "title": "52nd Street Theme",
-  "lecture": 19,
-  "group": "Lectures 19",
-  "aka": [
-   "Charlie Parker Quintet"
-  ],
-  "note": "feat. Miles Davis",
-  "durs": {
-   "mD-XMA7ysiM": 323
-  }
- },
- {
   "id": "KV2lNHfSXBQ",
   "artist": "Miles Davis",
   "title": "Bye Bye Blackbird",
@@ -579,12 +379,8 @@
   "aka": [
    "Miles Davis Quintet"
   ],
-  "alt": [
-   "hnV29LznOFs"
-  ],
   "durs": {
-   "KV2lNHfSXBQ": 478,
-   "hnV29LznOFs": 474
+   "KV2lNHfSXBQ": 478
   }
  },
  {
@@ -628,16 +424,6 @@
   }
  },
  {
-  "id": "O4nD4cVSLgc",
-  "artist": "Miles Davis",
-  "title": "Call It Anything",
-  "lecture": 19,
-  "group": "Lectures 19",
-  "durs": {
-   "O4nD4cVSLgc": 2104
-  }
- },
- {
   "id": "YtycjA-CUrQ",
   "artist": "Miles Davis",
   "title": "Something's On Your Mind",
@@ -668,29 +454,6 @@
   }
  },
  {
-  "id": "fh6J9dyl6oI",
-  "artist": "Miles Davis",
-  "title": "Jo-Jo",
-  "lecture": 19,
-  "group": "Lectures 19",
-  "tka": [
-   "JoJo"
-  ],
-  "durs": {
-   "fh6J9dyl6oI": 292
-  }
- },
- {
-  "id": "zH3JpqhpkXg",
-  "artist": "John Coltrane",
-  "title": "My Favorite Things",
-  "lecture": 20,
-  "group": "Lectures 20",
-  "durs": {
-   "zH3JpqhpkXg": 645
-  }
- },
- {
   "id": "2kotK9FNEYU",
   "artist": "John Coltrane",
   "title": "Giant Steps",
@@ -698,48 +461,6 @@
   "group": "Lectures 20",
   "durs": {
    "2kotK9FNEYU": 292
-  }
- },
- {
-  "id": "cT1YTkl0-NY",
-  "artist": "John Coltrane",
-  "title": "My One and Only Love",
-  "lecture": 20,
-  "group": "Lectures 20",
-  "aka": [
-   "Johnny Hartman",
-   "John Coltrane and Johnny Hartman"
-  ],
-  "note": "John Coltrane & Johnny Hartman",
-  "durs": {
-   "cT1YTkl0-NY": 309
-  }
- },
- {
-  "id": "bPAC6zt_1ZM",
-  "artist": "John Coltrane",
-  "title": "Naima",
-  "lecture": 20,
-  "group": "Lectures 20",
-  "durs": {
-   "bPAC6zt_1ZM": 266
-  }
- },
- {
-  "id": "DTDytLBwHb8",
-  "artist": "Cannonball & Coltrane",
-  "title": "Flamenco Sketches",
-  "lecture": 20,
-  "group": "Lectures 20",
-  "aka": [
-   "Cannonball",
-   "Cannonball Adderley",
-   "Coltrane",
-   "John Coltrane"
-  ],
-  "note": "Miles Davis 곡의 솔로 발췌. 원곡(Miles Davis)과 구분",
-  "durs": {
-   "DTDytLBwHb8": 237
   }
  },
  {
