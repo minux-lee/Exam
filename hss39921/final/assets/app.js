@@ -52,6 +52,17 @@ function record(id,res){ // res: ok | hint | wrong ; returns snapshot for undo
   P.hist.push({ts:s.ts,id,r:res});if(P.hist.length>1500)P.hist.splice(0,P.hist.length-1500);save();return prev;}
 function undo(id,prev){if(prev)P.items[id]=prev;else delete P.items[id];P.hist.pop();save();}
 
+/* ============ progress migration (card id renames, see ALIAS in cards.js) ============ */
+function resolveId(id){let n=0;while(Object.prototype.hasOwnProperty.call(ALIAS,id)&&n++<50)id=ALIAS[id];return id;}
+function migrate(){let changed=false;const mv=id=>{const r=resolveId(id);if(r!==id)changed=true;return r;};
+  const items={};Object.keys(P.items||{}).forEach(id=>{const r=mv(id),s=P.items[id],t=items[r];
+    if(!t)items[r]=s;else{const newer=(s.ts||0)>(t.ts||0)?s:t;items[r]={...newer,n:(s.n||0)+(t.n||0),c:(s.c||0)+(t.c||0)};}});
+  P.items=items;P.hist=(P.hist||[]).map(h=>({...h,id:mv(h.id)}));
+  if(P.session&&Array.isArray(P.session.q)){const se=P.session,q=[],first={};let i=0;
+    se.q.forEach((id,k)=>{const r=mv(id);q.push(r);if(k<se.i)i++;});
+    Object.keys(se.first||{}).forEach(id=>first[mv(id)]=se.first[id]);
+    P.session={...se,q,i,first,retried:(se.retried||[]).map(mv)};}
+  if(changed)save();}
 /* ============ text helpers ============ */
 function plain(it,fill){return it.parts.map(p=>p.t!==undefined?p.t:(fill?it.blanks[p.b].alts[0]:"____")).join("");}
 const answerOf=it=>it.blanks.map(b=>b.alts[0]).join(" · ");
@@ -263,7 +274,7 @@ function renderDash(){
   $("vDash").innerHTML=h;
   $("dWeak").onclick=()=>startSession(shuffle(weak).slice(0,LEN()),"약점");
   $("dExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:"application/json"}));a.download="jazz-final-progress.json";a.click();};
-  $("dImp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.items)throw 0;P=j;P.hist=P.hist||[];P.settings=P.settings||{};S=null;save();renderDash();}catch(e){$("dMsg").textContent="올바른 파일이 아닙니다.";}};i.click();};
+  $("dImp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.items)throw 0;P=j;P.hist=P.hist||[];P.settings=P.settings||{};migrate();S=null;save();renderDash();}catch(e){$("dMsg").textContent="올바른 파일이 아닙니다.";}};i.click();};
   $("dReset").onclick=()=>{if(confirm("모든 기록을 지울까요?")){P={v:1,items:{},hist:[],settings:P.settings};S=null;save();renderDash();}};
 }
 
@@ -280,4 +291,4 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Enter"){e.preventDefault();if(cur.answered){S.i++;nextCard();}else if(!isMC(cur.it))check();}
   else if(/^[1-4]$/.test(e.key)&&!cur.answered&&cur.options&&document.activeElement.tagName!=="INPUT")choose(+e.key-1);
 });
-load().then(renderSetup);
+load().then(()=>{migrate();renderSetup();});

@@ -473,3 +473,10 @@ F("tech",20,"Cecil Taylor — feel","• No modern jazz {{swing}} feeling\n• E
 F("tech",20,"Cecil Taylor — note groups","Layered note groups form sound {{shapes|shape}}, not {{singable}} phrases");
 F("tech",20,"Cecil Taylor — figures","• Textures rich in internal {{movement}}\n• Quick, tightly packed {{staccato}} figures");
 return CARDS;})();
+
+// ALIAS: old card id -> new card id. Add an entry whenever a card's id changes (its category, title,
+// first 80 chars of the text / answer + first clue line), so study progress follows the card.
+// Never delete entries: users who skipped a version are migrated through the whole chain.
+// Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
+const ALIAS={
+};
