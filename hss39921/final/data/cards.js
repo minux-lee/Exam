@@ -377,7 +377,7 @@ N("people",20,"Cecil Taylor|Taylor","Pianist whose style is a major alternative 
 F("people",20,"Cecil Taylor — position","Pianist; a major {{alternative::imitation;continuation;simplification}} to mainstream modern jazz");
 F("tech",20,"Cecil Taylor — feel","• No modern jazz {{swing}} feeling\n• Emphasizes {{textures|texture}} rather than lines");
 F("tech",20,"Cecil Taylor — note groups","Layered note groups form sound {{shapes|shape}}, not {{singable}} phrases");
-F("tech",20,"Cecil Taylor — figures","• Textures rich in internal {{movement}}\n• Quick, tightly packed {{staccato}} figures");
+N("people",20,"Cecil Taylor|Taylor","Textures rich in internal movement","Quick, tightly packed staccato figures");
 
 
 
