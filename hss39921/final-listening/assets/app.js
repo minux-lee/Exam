@@ -171,10 +171,10 @@ function reveal(a,t,skipped){
   const s=cur.s,aOk=!skipped&&artistOk(a,s.artist),tOk=!skipped&&titleOk(t,s.title),full=aOk&&tOk,res=full?"ok":"wrong";
   record(s.id,res);
   if(!(s.id in S.first))S.first[s.id]=res;
-  if(!full&&!S.retried.has(s.id)){S.retried.add(s.id);S.queue.push(s);}
+  if(!full&&!S.retried.has(s.id)){S.retried.add(s.id);S.queue.splice(S.total+Math.floor(Math.random()*(S.queue.length-S.total+1)),0,s);} // retries land in random order after the first pass
   $("fbHost").innerHTML=`<div class="fb ${full?"ok":"bad"}">${full?"✓ 정답!":(aOk||tOk)?"△ 절반 정답":skipped?"⏭ 건너뜀":"✗ 오답"}
     <span class="small">&nbsp;Artist ${aOk?"✓":"✗"} · Title ${tOk?"✓":"✗"}</span><br><span class="ans">${esc(s.artist)} — ${esc(s.title)}</span>${noteHTML(s)}
-    ${!full&&S.queue[S.queue.length-1]===s&&S.queue.length-1>S.i?'<br><span class="small">이 곡은 세션 끝에 한 번 더 나옵니다.</span>':""}</div>`;
+    ${!full&&S.retried.has(s.id)&&S.queue.indexOf(s,S.i+1)>0?'<br><span class="small">이 곡은 세션 끝에 한 번 더 나옵니다.</span>':""}</div>`;
   pause();
   $("artist").disabled=$("title").disabled=$("submit").disabled=$("skip").disabled=true;
   $("next").hidden=false;$("next").focus();persist();updateStat();}
