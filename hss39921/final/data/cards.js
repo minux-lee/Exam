@@ -169,7 +169,6 @@ F("genre",16,"Cool jazz — added instruments","{{~flute}}, {{~French horn|horn}
 F("genre",16,"Cool jazz — added instruments","flute, French horn and {{tuba}} alongside jazz instruments");
 F("genre",16,"Cool jazz — a mistaken impression","Not all {{West Coast}} Jazz of that period is cool jazz");
 F("genre",16,"Cool jazz — the label","It is not limited to musicians of any particular {{~race}} or geographic {{~region}}");
-N("work",16,"Birth of the Cool","Miles Davis's landmark cool jazz album");
 N("people",16,"Dave Brubeck|Brubeck","Pianist and composer of cool jazz famous for innovative time signatures");
 F("people",16,"Dave Brubeck","• Pianist and composer of {{cool}} jazz\n• Famous for innovative {{time signatures|time signature|meters}}");
 N("people",16,"Chet Baker|Baker","Key figure of cool jazz with smooth trumpet playing and vocal stylings");
