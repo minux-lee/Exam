@@ -44,9 +44,9 @@ F("term",12,"Interval","Two notes sounded at once and the {{distance}} between t
 N("term",12,"Triad|Triads","The chord behind the harmony of most classical and popular music");
 F("term",12,"Triad","A chord of {{three|3::two;four;five}} notes, used by most classical and popular music");
 N("term",12,"Consonant|Consonance","Pitches that sound pleasant together");
-F("term",12,"Consonant","Pitches sound {{pleasant}} together");
+F("term",12,"Consonant","Pitches sound {{pleasant::unpleasant}} together");
 N("term",12,"Dissonant|Dissonance","Pitches that sound unpleasant together");
-F("term",12,"Dissonant","Pitches sound {{unpleasant}} together");
+F("term",12,"Dissonant","Pitches sound {{unpleasant::pleasant}} together");
 N("term",12,"Chord progression|Chord progressions","Groupings of chords paired with meter");
 F("term",12,"Chord progression","Groupings of chords paired with {{meter|metre}}");
 N("term",12,"Riff","Short repeated phrase of melody or harmony");
@@ -448,6 +448,8 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "term|Consonant|Pitches sound {{pleasant}} together":"term|Consonant|Pitches sound {{pleasant::unpleasant}} together",
+  "term|Dissonant|Pitches sound {{unpleasant}} together":"term|Dissonant|Pitches sound {{unpleasant::pleasant}} together",
   "people|Thelonious Monk — influences|• {{Stride}} piano technique suggests Fats {{Waller}}":"people|Thelonious Monk — influences|• {{Stride}} piano technique suggests Fats Waller",
   "people|Miles Davis — trumpet style|• First evident in {{Charlie Parker|Parker}}'s band\n• Influenced {{cool}} jazz a":"people|Miles Davis — trumpet style|• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop",
 };
