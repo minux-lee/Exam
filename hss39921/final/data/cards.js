@@ -296,7 +296,6 @@ F("genre",19,"Modal jazz — departure","From {{bebop|bop}}'s rapid harmonic cha
 /* ===================== Lecture 20 — Coltrane, avant-garde, free jazz ===================== */
 N("people",20,"John Coltrane|Coltrane","Tenor and soprano saxophonist famous for “sheets of sound”");
 N("people",20,"John Coltrane|Coltrane","Created A Love Supreme and laid the foundation of Spiritual Jazz");
-N("people",20,"John Coltrane|Coltrane","Ballad lead-ins resembling Johnny Hodges's long smears");
 F("lineup",20,"John Coltrane Quartet — leader","Played {{~tenor}} and {{~soprano}} saxophone");
 F("tech",20,"John Coltrane — virtuosity","• Rapid, complex lines and mastery of many {{scales|scale}}\n• Fast fluid runs and wide {{intervallic|interval}} leaps");
 F("tech",20,"John Coltrane — sound","• Cathedral-like {{overtones|overtone}}");
