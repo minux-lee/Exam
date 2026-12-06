@@ -316,7 +316,6 @@ N("work",20,"Giant Steps","John Coltrane recording that showcases rapid chord ch
 N("work",20,"Blue Train","John Coltrane recording that exemplifies hard bop improvising with intricate lines");
 N("work",20,"A Love Supreme","John Coltrane work demonstrating spiritual improvisation and modal development");
 F("work",20,"Coltrane — rapid chord changes","“{{Giant Steps}}”");
-F("work",20,"Coltrane — hard bop improvising","“{{Blue Train}}”");
 F("work",20,"Coltrane — spiritual album","{{A Love Supreme}}");
 N("genre",20,"Spiritual Jazz","Music as prayer, meditation and spiritual discovery");
 F("genre",20,"Spiritual Jazz — foundation","Laid from the album {{A Love Supreme}} on");
