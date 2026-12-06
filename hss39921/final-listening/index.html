@@ -7,37 +7,34 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<main>
-<h1>🎷 Jazz Final Listening Quiz</h1>
-<div class="sub">듣고 아티스트와 곡명을 맞혀보세요. 영상은 화면에 표시되지 않습니다.</div>
+<div class="wrap">
+<header>
+  <div class="disc"></div><h1>Jazz Final Listening</h1>
+  <nav class="tabs"><button id="tabStudy" class="on">메인</button><button id="tabDash">기록</button></nav>
+</header>
 
-<div id="start" class="card">
-  <div class="row">
-    <label style="margin:0">그룹
-      <select id="group"></select>
-    </label>
-    <label style="margin:0">문항 수
-      <select id="count"></select>
-    </label>
-    <label style="margin:0">재생 구간
-      <select id="clip">
-        <option value="0" selected>처음부터 끝까지</option>
-        <option value="20">20초 (랜덤 구간)</option>
-        <option value="40">40초 (랜덤 구간)</option>
-      </select>
-    </label>
-  </div>
-  <p class="small">타이핑한 답은 철자가 조금 틀려도, 그리고 성(Armstrong)만 써도 인정됩니다. 곡명의 The/'A' 같은 관사나 구두점은 무시해요.</p>
-  <label style="margin:12px 0"><input type="checkbox" id="studyShuffle"> 암기 모드에서도 순서 섞기</label>
-  <button class="primary" id="go">퀴즈 시작</button>
-  <button id="study">암기 모드</button>
-  <button id="retryWrong" class="hidden">지난 오답만 다시</button>
-</div>
+<section id="vSetup">
+  <div id="hStats"></div>
+  <div id="hResume"></div>
+  <h2>무엇을 풀까</h2>
+  <div class="picks" id="fStatus"></div>
+  <div class="h-head"><h2>강의<small>눌러서 선택 · 선택이 없으면 전체</small></h2><button class="link" id="clrLec" hidden>선택 해제</button></div>
+  <div class="rows" id="fLec"></div>
+  <div class="h-head"><h2>아티스트</h2><button class="link" id="clrArt" hidden>선택 해제</button></div>
+  <div class="rows" id="fArt"></div>
+  <details class="more"><summary id="optSum">옵션</summary>
+      <div class="h-opt"><b>문제 수</b><span id="fLen" class="picks"></span></div>
+      <div class="h-opt"><b>재생 구간</b><span id="fClip" class="picks"></span></div>
+  </details>
+  <p class="keys-help">Artist와 Title은 대소문자만 무시하고 철자·띄어쓰기·특수문자까지 정확히 같아야 정답 · 틀린 곡은 세션 끝에 한 번 더 · Enter 확인/다음 · 암기 모드는 기록에 반영되지 않습니다</p>
+  <div class="startbar"><div id="matchInfo"></div><div class="acts"><button id="btnStudy">암기 모드</button><button id="btnStart" class="go">시작</button></div></div>
+</section>
 
-<div id="quiz" class="hidden">
-  <div class="meta"><span id="qn"></span><span><span id="score"></span> <button id="exit" style="padding:2px 10px;margin-left:8px">나가기</button></span></div>
-  <div class="progress"><div id="bar"></div></div>
+<section id="vSession" hidden>
+  <div class="stat"><span id="sCount"></span><span id="sScore"></span></div>
+  <div class="prog"><div id="sBar" style="width:0"></div></div>
   <div class="card">
+    <div class="meta"><span id="mLec"></span><span class="pill" id="mSt"></span></div>
     <div class="stage" id="stage">
       <div id="ytwrap"><div id="yt"></div></div>
       <div class="cover" id="cover">
@@ -51,30 +48,21 @@
       <input type="text" id="artist" autocapitalize="off" spellcheck="false">
       <label for="title">Title</label>
       <input type="text" id="title" autocapitalize="off" spellcheck="false">
-      <div class="row" style="margin-top:16px">
-        <button class="primary" id="submit" type="submit">정답 확인</button>
-        <button type="button" id="skip">모르겠어요</button>
-      </div>
+      <div class="ctl"><button class="primary" id="submit" type="submit">정답 확인</button><button type="button" id="skip">모르겠어요</button></div>
     </form>
-    <div id="studyBox" class="hidden">
-      <div class="small" id="genreTag" style="margin-bottom:10px"></div>
-      <div class="row"><button id="prev">← 이전</button><button class="primary" id="showAns">정답 보기</button><button id="snext">다음 →</button></div>
-      <div id="studyAns" class="result ok hidden"></div>
+    <div id="studyBox" hidden>
+      <div class="ctl" style="margin-top:0"><button id="prev">← 이전</button><button class="primary" id="showAns">정답 보기</button><button id="snext">다음 →</button></div>
     </div>
-    <div id="result" class="result hidden"></div>
-    <div class="row" style="margin-top:12px"><button class="primary hidden" id="next">다음 →</button></div>
+    <div id="fbHost"></div>
+    <div class="ctl"><button class="primary" id="next" hidden>다음 → (Enter)</button></div>
   </div>
-</div>
+  <div class="ctl"><button id="btnHome">⟵ 메인 (이어 풀기 가능)</button><button id="btnQuit">세션 끝내기</button></div>
+</section>
 
-<div id="end" class="card hidden">
-  <h2 id="final" style="margin-top:0"></h2>
-  <ul class="list" id="wrongList"></ul>
-  <div class="row">
-    <button class="primary" id="again">처음으로</button>
-    <button id="retryWrong2">틀린 곡만 다시</button>
-  </div>
+<section id="vSummary" hidden></section>
+<section id="vDash" hidden></section>
+<div class="small" id="badge" style="margin-top:28px"></div>
 </div>
-</main>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="assets/app.js"></script>
