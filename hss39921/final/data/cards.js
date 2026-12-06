@@ -88,7 +88,6 @@ N("people",13,"Sarah Vaughan|Vaughan","Quick, prominent vibrato like an opera si
 N("people",13,"Sarah Vaughan|Vaughan","Hired as singer and second pianist by the Earl Hines Orchestra","Then joined Billy Eckstine's band");
 N("people",13,"Sarah Vaughan|Vaughan","Known songs: “Broken-Hearted Melody”, “Misty”, “Send in the Clowns”");
 F("people",13,"Sarah Vaughan","• Best known singer to emerge from the {{bop|bebop}} era\n• Voice type: {{contralto|alto}}");
-F("people",13,"Sarah Vaughan — tone","• Darker and more richly textured than {{~Billie Holiday|Holiday}} and {{~Ella Fitzgerald|Fitzgerald}}");
 F("people",13,"Sarah Vaughan — range","• Range deepened over the years into {{tenor}} and almost {{baritone}} range");
 F("people",13,"Sarah Vaughan — range","• Deep low notes to brilliant high notes\n• Smooth moves between vocal {{registers|register}}");
 F("tech",13,"Sarah Vaughan — delivery","• Quick, prominent {{vibrato}}, like {{opera}} singers");
@@ -104,7 +103,6 @@ F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied
 N("people",14,"Billie Holiday|Holiday","Narrow vocal range used masterfully","Conversational, behind-the-beat delivery","Muted timbre");
 N("people",14,"Billie Holiday|Holiday","Heard and praised by producer John Hammond","Hit with Teddy Wilson");
 N("people",14,"Billie Holiday|Holiday","Recorded the protest song “Strange Fruit”");
-N("work",14,"What a Little Moonlight Can Do","Billie Holiday's hit with Teddy Wilson that became a jazz standard");
 F("tech",14,"Billie Holiday — phrasing","• Stretched words and phrases to create {{swing}} and off-beat timing");
 F("tech",14,"Billie Holiday — delivery","• {{Syllable-by-syllable|syllable by syllable}} articulation\n• Conversational, {{behind}}-the-beat delivery");
 F("tech",14,"Billie Holiday — tone","• {{Muted}} timbre\n• A lighter {{upper::lower;chest;middle}} range used for contrast");
