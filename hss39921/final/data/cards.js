@@ -262,7 +262,6 @@ N("people",19,"Miles Davis|Davis","Trumpeter and bandleader who pioneered modal 
 N("people",19,"Miles Davis|Davis","Defined jazz for three generations of listeners","Never limited to one band style");
 N("people",19,"Miles Davis|Davis","Created an original trumpet style and later changed it significantly","The changed style became a basis for Wynton Marsalis and others");
 N("people",19,"Miles Davis|Davis","Trumpeter of the septet with John Scofield and Darryl Jones");
-N("people",19,"Miles Davis|Davis","Trumpeter of the group with guitarists Carlos Santana and Robben Ford");
 F("people",19,"Miles Davis — role","• Recorded and promoted several styles before they became {{trends|trend::standards;records;classics}}");
 F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
 F("people",19,"Miles Davis — trumpet style","• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop trumpeters");
