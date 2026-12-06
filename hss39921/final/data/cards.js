@@ -268,7 +268,7 @@ N("people",19,"Miles Davis|Davis","Trumpeter of the group with guitarists Carlos
 F("people",19,"Miles Davis — role","• Recorded and promoted several styles before they became {{trends|trend::standards;records;classics}}");
 F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
 F("people",19,"Miles Davis — trumpet style","• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop trumpeters");
-F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong::Duke Ellington;Count Basie;Bix Beiderbecke}} and Lester Young had");
+F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook::warm-ups;souvenirs;background music}} for modern musicians, as those of {{Louis Armstrong|Armstrong::Duke Ellington;Count Basie;Bix Beiderbecke}} and Lester Young had");
 F("people",19,"Miles Davis — changed trumpet style","• The changed style became the basis for {{Wynton Marsalis|Marsalis::Dizzy Gillespie;Chet Baker;Roy Eldridge}} and others");
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
 N("work",19,"Kind of Blue","Miles Davis album that pioneered modal jazz");
@@ -398,6 +398,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "people|Miles Davis — recordings|• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Arm":"people|Miles Davis — recordings|• Served as {{textbooks|textbook::warm-ups;souvenirs;background music}} for mode",
   "work|Miles Davis — fusion albums|{{~In a Silent Way}} and {{~Bitches Brew}}":"work|Miles Davis — fusion albums|{{~In a Silent Way::Kind of Blue;Birth of the Cool;A Love Supreme;Giant Steps}} ",
   "genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodie":"genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm::harmonic;tonal;visual}} structures and",
   "genre|Soul jazz — gospel|“Soul” suggests the {{church}}; gospel elements such as {{triadic}} harmonies ap":"genre|Soul jazz — gospel|“Soul” suggests the {{church::street;theater;school}}; gospel elements such as {",
