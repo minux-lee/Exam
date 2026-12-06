@@ -67,7 +67,6 @@ N("genre",12,"Third Stream|Third Stream music","Idiom combining classical music 
 F("genre",12,"Third Stream","Mixes the instrumentation and forms of {{classical}} music with jazz {{improvisation}} and swing feeling");
 F("genre",12,"Third Stream","Mixes classical instrumentation and forms with jazz improvisation and jazz {{swing}} feeling");
 
-N("lineup",12,"Modern Jazz Quartet|MJQ","Milt Jackson (vibraphone), John Lewis (piano), Percy Heath (bass), Connie Kay (drums)");
 N("lineup",12,"Modern Jazz Quartet|MJQ","Delicate, dignified sound likened to classical chamber music","A cool kind of bebop");
 F("lineup",12,"Modern Jazz Quartet — sound","• Delicate, polished sound likened to classical {{chamber}} music\n• Created a {{cool}} kind of bebop");
 F("lineup",12,"Modern Jazz Quartet — sound","• Milt Jackson's graceful, relaxed style meshed with Lewis's light touch and {{understated::explosive;percussive;dense}} melody");
@@ -294,15 +293,11 @@ F("genre",19,"Modal jazz — harmony","Changes {{less::more;faster;constantly}} 
 F("genre",19,"Modal jazz — focus","{{Melody}} and atmosphere: tone color and {{mood}} without fast chord changes");
 F("genre",19,"Modal jazz — departure","From {{bebop|bop}}'s rapid harmonic changes toward a relaxed, {{spacious::crowded;percussive;frantic}} sound");
 
-N("lineup",19,"Kind of Blue sessions|Kind of Blue","Davis, Cannonball Adderley, John Coltrane, Bill Evans, Wynton Kelly, Paul Chambers, Jimmy Cobb");
-N("lineup",19,"Miles Davis Septet|Davis Septet","John Scofield (electric guitar), Darryl Jones (bass guitar), Robert Irving III (keyboards), Steve Thornton (percussion)");
-N("lineup",19,"Miles Davis Group|Davis Group","Carlos Santana and Robben Ford (guitars), Adam Holzman (synthesizer), Felton Crews (bass)");
 
 /* ===================== Lecture 20 — Coltrane, avant-garde, free jazz ===================== */
 N("people",20,"John Coltrane|Coltrane","Tenor and soprano saxophonist famous for “sheets of sound”");
 N("people",20,"John Coltrane|Coltrane","Created A Love Supreme and laid the foundation of Spiritual Jazz");
 N("people",20,"John Coltrane|Coltrane","Ballad lead-ins resembling Johnny Hodges's long smears");
-N("lineup",20,"John Coltrane Quartet|Coltrane Quartet","McCoy Tyner (piano), Jimmy Garrison (double bass), Elvin Jones (drums)");
 F("lineup",20,"John Coltrane Quartet — leader","Played {{~tenor}} and {{~soprano}} saxophone");
 F("tech",20,"John Coltrane — virtuosity","• Rapid, complex lines and mastery of many {{scales|scale}}\n• Fast fluid runs and wide {{intervallic|interval}} leaps");
 F("tech",20,"John Coltrane — sound","• Cathedral-like {{overtones|overtone}}");
@@ -373,7 +368,6 @@ F("people",20,"Ornette Coleman — instruments","Saxophone, {{~violin|violinist}
 F("people",20,"Ornette Coleman — status","Principal founder of {{free}} jazz");
 N("work",20,"Free Jazz: A Collective Improvisation|Free Jazz","The Ornette Coleman album that gave the genre its name");
 F("work",20,"Ornette Coleman — album behind a genre name","{{Free Jazz: A Collective Improvisation|Free Jazz}}");
-N("lineup",20,"Ornette Coleman's group|Coleman group|Ornette Coleman","Ed Blackwell, Don Cherry, Charlie Haden, Billy Higgins");
 F("work",20,"Ornette Coleman — controversial album","{{The Shape of Jazz to Come|Shape of Jazz to Come}}");
 F("people",20,"Ornette Coleman — playing","Often dispensed with chord and harmony based playing for a jarring, {{free::formal;written;restrained}} approach");
 F("lineup",20,"Ornette Coleman — later group","{{Prime Time}}, which explored {{funk}}");
