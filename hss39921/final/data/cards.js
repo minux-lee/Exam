@@ -13,24 +13,6 @@ const F=(cat,lec,title,text,extra)=>CARDS.push({type:"fill",cat,lec,title,text,e
 N("people",11,"Thelonious Monk|Monk","Pianist and composer with unorthodox, angular melodies","Revolutionary use of dissonance and note clusters","Silence is an active part of the musical statement");
 N("people",11,"Thelonious Monk|Monk","Comping that sets up spaces framed by resounding punches","Often stopped comping, leaving the soloist with only bass and drums","Percussive touch; notes left ringing");
 N("people",11,"Thelonious Monk|Monk","Composed the jazz standards “Straight, No Chaser”, “Well, You Needn't” and “Round Midnight”");
-F("people",11,"Thelonious Monk — melody","• Chord progressions severely challenged improvisers\n• Melodies were {{unorthodox::conventional;simple;borrowed}}, {{angular::smooth;stepwise;flowing}} and sometimes disjointed");
-F("people",11,"Thelonious Monk — melody","• Melodies are angular, memorable, sometimes {{disjointed::symmetrical;flowing;stepwise}}\n• Phrasing is {{unusual::symmetrical;predictable;conventional}}");
-F("people",11,"Thelonious Monk — composition","• Compositions have a logic and {{symmetry::swing;volume;speed}} all their own\n• So concise that they cannot withstand {{tampering::rehearsal;recording;dancing}}");
-F("tech",11,"Thelonious Monk — rhythmic placement","• Expert at placing {{accents|accent}} in {{irregular::regular;predictable;downbeat}} order");
-F("tech",11,"Thelonious Monk — harmony","• Revolutionary use of {{dissonance}}\n• Tension from seconds, {{tritones|tritone}}, chromatic notes and unexpected voicings");
-F("tech",11,"Thelonious Monk — harmony","• Tension from {{~seconds|2nds}}, tritones, {{~chromatic|chromaticism}} notes and unexpected chord voicings");
-F("tech",11,"Thelonious Monk — harmony","• Uses unexpected chord {{voicings|voicing::tempos;meters;fingerings}}\n• Harmony brings unexpected {{resolutions|resolution}}");
-F("tech",11,"Thelonious Monk — dissonance","• Dissonance does not have to {{resolve|be resolved}} immediately; it is part of the music's character");
-F("tech",11,"Thelonious Monk — rhythm","• Melodies often begin in {{unexpected::predictable;identical;soft}} places\n• Accents {{interrupt::follow;reinforce;double}} the regular pulse");
-F("tech",11,"Thelonious Monk — rhythm","• A simple motif sounds surprising through rhythmic {{displacement}}, silence and {{repetition}}");
-F("tech",11,"Thelonious Monk — improvisation","• Develops short {{motifs|motif}} rather than only long streams of notes\n• Uses {{silence|space}} as an active part of the statement");
-F("tech",11,"Thelonious Monk — piano","• Sparse phrases, pauses and {{abrupt::gentle;delayed;slurred}} attacks\n• Uses note {{clusters|cluster}}");
-F("tech",11,"Thelonious Monk — space","• Deliberately {{sparse::dense;rapid;ornate}} phrases\n• Also uses {{pauses|pause::trills;runs;glissandos}}");
-F("tech",11,"Thelonious Monk — touch","• {{Percussive::Legato;Muted;Delicate}} touch, sometimes sharply articulated\n• Likes the {{lower|low}} register");
-F("tech",11,"Thelonious Monk — tone","• Dark and {{rough::bright;light;sweet}} tone quality\n• Lets notes {{ring::fade quickly;bend;slide}} long after the keys are struck");
-F("people",11,"Thelonious Monk — comparison","• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington}}\n• Monk's voicings convey more blunt {{starkness::sweetness;lightness;warmth}}");
-F("tech",11,"Thelonious Monk — comping","• Unlike conventional {{bop|bebop}} comping\n• Sets up spaces framed by resounding {{punches::trills;runs;smears}}");
-F("tech",11,"Thelonious Monk — comping","• Often {{stopped::doubled;sped up;softened}} comping for long passages\n• The soloist then had only {{bass and drums|drums and bass::piano and guitar;horns and piano;guitar and vibraphone}}");
 N("work",11,"Straight, No Chaser|Straight No Chaser","Tune made of basically one idea repeated, each time in a different part of the measure with a different ending","Shifting accents over a 12-bar blues");
 F("work",11,"“Straight, No Chaser”","• Basically {{one|1::three;four;twelve}} idea played again and again, each time in a different part of the {{measure|bar}} with a different ending");
 F("work",11,"“Straight, No Chaser”","• Shifting {{accents|accent}} create depth in simplicity\n• Melody is set on the {{12-bar blues|12 bar blues|twelve bar blues}} progression");
@@ -83,8 +65,6 @@ F("lineup",12,"Modern Jazz Quartet — sound","• Delicate, polished sound like
 F("lineup",12,"Modern Jazz Quartet — sound","• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light touch and {{understated::explosive;percussive;dense}} melody");
 
 N("people",12,"Bud Powell|Powell","The most imitated of all bop pianists","One of the first modern jazz piano styles");
-F("people",12,"Bud Powell","• The most {{imitated}} of all bop pianists\n• Served as the {{model::rival;accompanist;critic}} for other pianists");
-F("people",12,"Bud Powell — playing","• {{Speed::Volume;Silence;Humor}} and dexterity: solos almost matched the inventions of Parker and Gillespie");
 
 N("people",12,"Oscar Peterson|Peterson","Tempos so fast that bassists and drummers can barely keep up","Full, orchestral ballad style");
 
@@ -96,14 +76,8 @@ N("people",13,"Sarah Vaughan|Vaughan","Hired as singer and second pianist by the
 N("people",13,"Sarah Vaughan|Vaughan","Known songs: “Broken-Hearted Melody”, “Misty”, “Send in the Clowns”");
 F("people",13,"Sarah Vaughan","• Best known singer to emerge from the {{bop|bebop}} era\n• Voice type: {{contralto|alto}}");
 F("people",13,"Sarah Vaughan — tone","• Darker and more richly textured than {{~Billie Holiday|Holiday}} and {{~Ella Fitzgerald|Fitzgerald}}");
-F("tech",13,"Sarah Vaughan — delivery","• Quick, prominent {{vibrato}}, like {{opera}} singers");
-F("tech",13,"Sarah Vaughan — delivery","• Milked every note for its last {{vibration::breath;syllable;beat}}\n• Drew the maximum {{drama::silence;speed;volume}} from each phrase");
-F("tech",13,"Sarah Vaughan — vibrato control","• Adds warmth, depth and {{emotional::rhythmic;harmonic;technical}} intensity to long notes");
 N("tech",13,"Vibrato","A slight, regular fluctuation in pitch around a central note");
 F("tech",13,"Vibrato","A slight, regular fluctuation in {{pitch}} around a central note");
-F("people",13,"Sarah Vaughan — voice color","• Rich, flexible {{timbre|tone}}: soft and intimate, powerful and dramatic, or playful");
-F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chromatic}} notes and unexpected {{intervals|interval}}");
-F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
 F("work",13,"Sarah Vaughan — early hits","“{{~Nature Boy}}” and “{{~It's Magic}}”");
 F("work",13,"Sarah Vaughan — hits","Later big hit: “{{Broken-Hearted Melody|Broken Hearted Melody}}”");
 F("work",13,"Sarah Vaughan — best-known songs","“It's Magic”, “Broken-Hearted Melody”, “{{~Make Yourself Comfortable}}” and “{{~Send in the Clowns}}”");
@@ -117,10 +91,6 @@ N("people",14,"Billie Holiday|Holiday","Recorded the protest song “Strange Fru
 N("work",14,"What a Little Moonlight Can Do","Billie Holiday's hit with Teddy Wilson that became a jazz standard");
 F("work",14,"Billie Holiday — hit with Teddy Wilson","The hit that became a jazz standard: “{{What a Little Moonlight Can Do}}”");
 F("tech",14,"Billie Holiday — phrasing","• Stretched words and phrases to create {{swing}} and off-beat timing");
-F("tech",14,"Billie Holiday — delivery","• {{Syllable-by-syllable|syllable by syllable}} articulation\n• Conversational, {{behind}}-the-beat delivery");
-F("tech",14,"Billie Holiday — tone","• {{Muted}} timbre\n• A lighter {{upper::lower;chest;middle}} range used for contrast");
-F("tech",14,"Billie Holiday — tone","• Mid-range {{nasality}} softened by {{breathy}} tones or sliding off notes");
-F("people",14,"Billie Holiday — approach","• Highly personal, {{emotionally|emotional|emotion|emotive}}-driven style\n• Turned songs into personal {{stories::exercises;dances;arrangements}}");
 F("people",14,"Billie Holiday (compared with Sarah Vaughan)","Rhythm: {{behind-the-beat|behind the beat::on top of the beat;bebop-oriented;double-time}}, stretching the melody to emphasize words");
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Versatile singer with a powerful, {{flexible}} voice\n• Rich, controlled tone and {{vibrato}}");
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Range: {{wide::narrow;limited;one octave}}, allowing technical feats\n• Rhythm: {{bebop|bop}}-oriented phrasing");
@@ -169,8 +139,6 @@ N("genre",16,"Cool Jazz|Cool","Softer and easier to follow than bebop","Formal a
 N("genre",16,"Cool Jazz|Cool","Relaxed tempos and lighter tone","Often adds flute, French horn and tuba");
 F("genre",16,"Cool jazz","Softer and easier to follow than {{bebop|bop}}; phrases and improvisation are more obviously {{melodic::rhythmic;complex;aggressive}}");
 F("genre",16,"Cool jazz","{{Relaxed::Frantic;Irregular;Double}} tempos and a {{lighter::darker;heavier;rawer}} tone");
-F("genre",16,"Cool jazz — improvisation","Less {{frenetic::melodic;relaxed;soft}} and more focused on melodic {{development}}");
-F("genre",16,"Cool jazz — tone","Softer tones and a more {{subtle::aggressive;complex;explosive}} approach to dynamics and rhythm");
 F("genre",16,"Cool jazz — arrangements","{{Formal::Collective;Spontaneous;Riff-only}} arrangements borrowing from {{classical}} music");
 F("genre",16,"Cool jazz — arrangements","Arrangements are more complex and {{sophisticated::primitive;improvised;spontaneous}}");
 F("genre",16,"Cool jazz — added instruments","{{~flute}}, {{~French horn|horn}} and tuba alongside jazz instruments");
@@ -183,6 +151,12 @@ N("people",16,"Chet Baker|Baker","Key figure of cool jazz with smooth trumpet pl
 N("people",16,"Miles Davis|Davis","Key cool jazz figure whose landmark record is “Birth of the Cool”");
 
 N("term",16,"Cool","A relaxed, smooth and laid-back style of playing or attitude");
+N("term",16,"Gig","A jazz performance or job");
+N("term",16,"Chops","A musician's technical skill or ability, especially on an instrument");
+N("term",16,"Cat","Slang for a musician");
+N("term",16,"Hip","Being fashionable");
+N("term",16,"Jazzed","Excited or enthusiastic");
+N("term",16,"Hot","An energetic, intense style of playing");
 N("term",16,"Bop","Short name for the fast-paced, complex modern jazz style");
 N("term",16,"Standards|Standard|Jazz standards","Classic tunes that are widely played and recognized");
 N("term",16,"Walk|Walking|Walking bass","Bass playing that keeps the rhythmic and harmonic foundation");
@@ -198,18 +172,7 @@ N("term",16,"Lick","A musical phrase, or a piece of impressive playing");
 /* ===================== Lecture 17 — Chet Baker ===================== */
 N("people",17,"Chet Baker|Baker","Largest initial exposure with the Gerry Mulligan quartet","Played briefly with Charlie Parker");
 N("people",17,"Chet Baker|Baker","Signature sound from a Harmon mute","Lyrical, understated, “less is more”");
-F("people",17,"Chet Baker — core style","• Picks just the right few {{notes}}\n• A {{mellow::tense;fiery;festive}} mood");
-F("people",17,"Chet Baker — core style","• {{Soft::Harsh;Brassy;Piercing}} tone\n• Swings in an {{easy::aggressive;complex;frantic}} way");
-F("people",17,"Chet Baker — core style","• {{Melodic|lyrical::Percussive;Harsh;Abrupt}} ideas over long {{phrases|phrase}}");
-F("tech",17,"Chet Baker — lyricism","• Highly melodic, singing lines that flow smoothly\n• A {{voice|vocal}}-like quality");
 F("tech",17,"Chet Baker — muted tone","• Often used a {{Harmon}} mute\n• A soft, warm, {{introspective::aggressive;bright;piercing}} signature sound");
-F("tech",17,"Chet Baker — understatement","• Subtle {{dynamics}}, delicate rather than loud\n• Less is more: simplicity and {{restraint::volume;speed;flashiness}}");
-F("tech",17,"Chet Baker — poetic phrasing","• Focus on {{~mood}} and {{~melody}} over technical showmanship");
-F("genre",17,"Cool jazz — instead of explosive bebop lines","Focus on {{~space}}, {{~balance}}, mood and melodic beauty");
-F("genre",17,"Cool jazz — instead of explosive bebop lines","Focus on space, balance, {{~mood}} and {{~melodic beauty|beauty}}");
-F("genre",17,"Cool jazz — characteristics","{{Relaxed::Frantic;Heavy;Raw}} feeling, softer tone, {{lyrical}} melodies");
-F("genre",17,"Cool jazz — characteristics","Emotional {{subtlety::explosion;distance;complexity}}, less {{aggressive::melodic;relaxed;lyrical}} phrasing");
-F("genre",17,"Cool jazz vs bebop","Smooth improvisation, as opposed to the {{fiery::mellow;quiet;subtle}} intensity of bebop");
 
 /* ===================== Lecture 18 — Hard bop, Montgomery, Rollins ===================== */
 N("genre",18,"Hard Bop|Funky Jazz|Soul Jazz","Gradual continuation of bebop whose melodies draw on blues, R&B and gospel","Powerful, emotive sound");
@@ -222,9 +185,6 @@ F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm}}
 F("genre",18,"Hard bop — why “hard”","A hard-hitting, {{stronger|strong::softer;slower;lighter}} beat; the Jazz Messengers sound {{tougher::softer;lighter;quieter}} than bebop rhythm sections");
 N("genre",18,"Soul Jazz","Earthy, bluesy melodic concept with repetitive, dance-like rhythms");
 F("genre",18,"Soul jazz","An {{earthy}}, bluesy melodic concept and repetitive, {{dance}}-like rhythms");
-F("genre",18,"Soul jazz — relation","Some listeners equate it with funky {{hard bop}}; many musicians do not see the two as {{continuous::opposed;popular;melodic}}");
-F("genre",18,"Soul jazz — sound","{{Wider::Softer;Thinner;Lighter}} and harsher tones with more basic, {{simplified::complex;dense;ornate}} piano chords");
-F("genre",18,"Soul jazz — gospel","“Soul” suggests the {{church}}; gospel elements such as {{triadic}} harmonies appeared in jazz");
 F("theory",18,"Gospel cadence","“{{Amen}} chords” are the {{plagal}} cadence");
 N("theory",18,"Plagal cadence|Plagal","The gospel “amen chords”");
 F("genre",18,"Cool vs Hard bop — tone color","Cool: {{light}}\nHard bop: {{dark}}");
@@ -238,19 +198,10 @@ N("people",18,"Wes Montgomery|Montgomery","Plucked with the thumb instead of a p
 N("tech",18,"Thumb Picking|Thumb picking technique","Plucking without a pick for a warm, mellow tone with a softer attack");
 N("tech",18,"Octave Playing|Octaves","Melodies and solos played with the index and middle fingers at once for a full, rich sound");
 F("tech",18,"Wes Montgomery — signature","• Plucked with the {{thumb}} instead of a pick\n• Extensive use of {{octaves|octave}}");
-F("tech",18,"Wes Montgomery — strokes","• {{Down::Up;Rest;Sweep}} strokes for single notes\n• Strokes in both directions for {{chords}} and octaves");
-F("tech",18,"Wes Montgomery — thumb picking","• Warm, {{mellow}} tone\n• Softer {{attack}} and greater control");
-F("tech",18,"Wes Montgomery — octave playing","• Uses the {{~index}} and {{~middle}} fingers simultaneously");
-F("tech",18,"Wes Montgomery — harmony and solos","• Innovative chord {{voicings|voicing}} and complex harmonies\n• Integrated melodic {{bass}} lines into solos");
-F("people",18,"Wes Montgomery — roots","• Drew on {{~blues}} and {{~gospel}} traditions for a soulful quality");
-F("people",18,"Wes Montgomery — phrasing","• Smooth, melodic solos with a strong sense of {{swing}}");
 
 N("people",18,"Sonny Rollins|Rollins","Tenor saxophonist known for motivic development and silence");
 N("people",18,"Sonny Rollins|Rollins","Composer of “St. Thomas”, “Oleo”, “Doxy” and “Airegin”");
-F("people",18,"Sonny Rollins — tone","• American {{tenor}} saxophonist\n• Warm, full tone, {{gritty::airy;thin;detached}} and soulful");
-F("tech",18,"Sonny Rollins — solos","• Combine melodic development, {{rhythmic|rhythm::visual;vocal;formal}} vitality and {{harmonic|harmony::theatrical;lyrical;electronic}} sophistication");
 F("tech",18,"Sonny Rollins — building solos","• Builds solos from short, memorable {{motifs|motif}}\n• Master of {{silence|space}}");
-F("tech",18,"Sonny Rollins — repetition","• Revisits and {{varies::abandons;doubles;slows}} motifs: logical and engaging");
 F("work",18,"Sonny Rollins — standards","“{{~St. Thomas|Saint Thomas}}”, “{{~Oleo}}”, “Doxy”, “Airegin”");
 F("work",18,"Sonny Rollins — standards","“St. Thomas”, “Oleo”, “{{~Doxy}}”, “{{~Airegin}}”");
 
@@ -270,22 +221,13 @@ F("work",19,"Miles Davis — fusion albums","{{~In a Silent Way}} and {{~Bitches
 N("genre",19,"Jazz Fusion|Fusion|Jazz-Rock Fusion|Jazz Rock","Blends jazz with rock, funk and electronic music");
 F("genre",19,"Davis's fusion — ingredients","Modal jazz + {{~rock}} + {{~funk}} music");
 F("genre",19,"Fusion — blend","Jazz with rock, funk and {{electronic}} music");
-F("tech",19,"Miles Davis — tone","• Smooth, mellow, muted sound, often through a {{Harmon}} mute");
-F("tech",19,"Miles Davis — phrasing","• Mastered {{~silence}} and {{~space}}");
-F("tech",19,"Miles Davis — melody","• {{Sparse::Dense;Rapid;Loud}} yet melodic lines: simplicity over technical complexity");
 F("people",19,"Miles Davis — evolution of style","{{bebop|bop}} → modal jazz → avant-garde and {{fusion|jazz fusion}}");
-F("tech",19,"Miles Davis — interaction","• Improvisations featured {{call-and-response|call and response}} with the {{rhythm}} section");
-F("people",19,"Miles Davis — genres","• Played a vital role in {{cool}} jazz\n• Also contributed to {{hard bop}}");
 F("genre",19,"The style Davis also contributed to","Hard bop: a {{~bluesy::cool;classical;orchestral}} and {{~soulful::restrained;atonal;notated}} extension of bebop");
 F("genre",19,"Cool jazz (Davis)","Relaxed tempos, lighter sound and emphasis on {{arrangement|arrangements}}");
 N("genre",19,"Modal Jazz|Modal","Modes rather than chord progressions as the basis for improvisation and composition");
 F("genre",19,"Modal jazz — basis","Musical {{modes|mode}} rather than chord {{progressions|progression|changes}}");
-F("genre",19,"Modal jazz — time on a mode","Stays on one scale or mode {{longer::briefly;rarely;never}}, giving more melodic {{freedom}}");
 F("genre",19,"Modal jazz — modes","{{~Dorian}}, {{~Phrygian}}, Lydian");
 F("genre",19,"Modal jazz — modes","Dorian, Phrygian, {{Lydian}}");
-F("genre",19,"Modal jazz — harmony","Changes {{less::more;faster;constantly}} often, staying {{static::dense;chromatic;unstable}} for several measures");
-F("genre",19,"Modal jazz — focus","{{Melody}} and atmosphere: tone color and {{mood}} without fast chord changes");
-F("genre",19,"Modal jazz — departure","From {{bebop|bop}}'s rapid harmonic changes toward a relaxed, {{spacious::crowded;percussive;frantic}} sound");
 
 N("lineup",19,"Kind of Blue sessions|Kind of Blue","Davis, Cannonball Adderley, John Coltrane, Bill Evans, Wynton Kelly, Paul Chambers, Jimmy Cobb");
 F("lineup",19,"Kind of Blue sessions","Trumpet and leader: {{Miles Davis|Davis}}");
@@ -300,18 +242,10 @@ N("people",20,"John Coltrane|Coltrane","Ballad lead-ins resembling Johnny Hodges
 N("lineup",20,"John Coltrane Quartet|Coltrane Quartet","McCoy Tyner (piano), Jimmy Garrison (double bass), Elvin Jones (drums)");
 F("lineup",20,"John Coltrane Quartet","Piano: {{McCoy Tyner|Tyner}}\nDrums: {{Elvin Jones|Jones}}");
 F("lineup",20,"John Coltrane Quartet — leader","Played {{~tenor}} and {{~soprano}} saxophone");
-F("tech",20,"John Coltrane — virtuosity","• Rapid, complex lines and mastery of many {{scales|scale}}\n• Fast fluid runs and wide {{intervallic|interval}} leaps");
-F("tech",20,"John Coltrane — sound","• Cathedral-like {{overtones|overtone}}");
-F("tech",20,"John Coltrane — approach","• Inspired by Miles Davis's {{modal}} jazz\n• Modes allowed longer {{melodic}} lines");
 N("tech",20,"Sheets of Sound|Sheet of Sound","Layering rapid, overlapping notes into a dense, textured sound");
 F("tech",20,"John Coltrane — famous technique","“{{Sheets of Sound|Sheet of Sound}}”: rapid, overlapping notes");
 F("tech",20,"John Coltrane — techniques","• Sheets of sound and sheets of {{melodic}} lines\n• {{Multiphonics|Multi phonics|Multi-phonics}}");
-F("tech",20,"John Coltrane — harmony","• Chord {{substitutions|substitution}} and complex {{modulations|modulation}}");
-F("tech",20,"John Coltrane — tonality","• Moved through multiple {{tonal}} centers");
-F("tech",20,"John Coltrane — timbre","• Used {{circular}} breathing and the {{soprano}} saxophone");
 F("people",20,"John Coltrane — later work","• Embraced {{free}} jazz\n• More open, experimental and {{collective}} improvisation");
-F("tech",20,"John Coltrane — ballads","• An outstanding player of {{slow::fast;atonal;march-like}}, pretty melodies\n• A few deep, full tones that seemed to {{glow::clash;fade;bend}}");
-F("tech",20,"John Coltrane — ballads","• Scalewise lead-ins to dramatically timed {{high}} notes, like {{Johnny Hodges|Hodges}}'s smears");
 N("work",20,"Giant Steps","John Coltrane recording that showcases rapid chord changes and technical mastery");
 N("work",20,"Blue Train","John Coltrane recording that exemplifies hard bop improvising with intricate lines");
 N("work",20,"A Love Supreme","John Coltrane work demonstrating spiritual improvisation and modal development");
@@ -363,7 +297,6 @@ N("work",20,"Free Jazz: A Collective Improvisation|Free Jazz","The Ornette Colem
 F("work",20,"Ornette Coleman — album behind a genre name","{{Free Jazz: A Collective Improvisation|Free Jazz}}");
 N("lineup",20,"Ornette Coleman's group|Coleman group|Ornette Coleman","Ed Blackwell, Don Cherry, Charlie Haden, Billy Higgins");
 F("work",20,"Ornette Coleman — controversial album","{{The Shape of Jazz to Come|Shape of Jazz to Come}}");
-F("people",20,"Ornette Coleman — playing","Often dispensed with chord and harmony based playing for a jarring, {{free::formal;written;restrained}} approach");
 F("lineup",20,"Ornette Coleman — later group","{{Prime Time}}, which explored {{funk}}");
 F("tech",20,"Ornette Coleman — concept","{{Harmolodic|Harmolodics}} music: one's own logic expressed in sound, producing a sensation of {{unison}}");
 N("tech",20,"Harmolodics|Harmolodic|Harmolodic music","Ornette Coleman's concept: one's own logic expressed in sound, producing a sensation of unison");
@@ -373,6 +306,4 @@ N("people",20,"Cecil Taylor|Taylor","Emphasizes textures rather than musical lin
 N("people",20,"Cecil Taylor|Taylor","Pianist whose style is a major alternative to mainstream modern jazz");
 F("people",20,"Cecil Taylor — position","Pianist; a major {{alternative::imitation;continuation;simplification}} to mainstream modern jazz");
 F("tech",20,"Cecil Taylor — feel","• No modern jazz {{swing}} feeling\n• Emphasizes {{textures|texture}} rather than lines");
-F("tech",20,"Cecil Taylor — note groups","Layered note groups form sound {{shapes|shape}}, not {{singable}} phrases");
-F("tech",20,"Cecil Taylor — figures","• Textures rich in internal {{movement}}\n• Quick, tightly packed {{staccato}} figures");
 return CARDS;})();
