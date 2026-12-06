@@ -110,7 +110,7 @@ F("tech",14,"Billie Holiday — tone","• Mid-range {{nasality}} softened by {{
 F("people",14,"Billie Holiday — approach","• Highly personal, {{emotionally|emotional|emotion|emotive}}-driven style\n• Turned songs into personal {{stories::exercises;dances;arrangements}}");
 F("people",14,"Billie Holiday — range","• {{Narrow::Wide;Huge;Operatic}} vocal range, about an {{octave}} and a half, used masterfully");
 F("people",14,"Billie Holiday (compared with Sarah Vaughan)","Rhythm: {{behind-the-beat|behind the beat::on top of the beat;bebop-oriented;double-time}}, stretching the melody to emphasize words");
-F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Versatile singer with a powerful, {{flexible}} voice\n• Rich, controlled tone and {{vibrato}}");
+F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Versatile singer with a powerful, {{flexible::rigid;thin;narrow}} voice\n• Rich, controlled tone and {{vibrato::falsetto;scat;growl}}");
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Range: {{wide::narrow;limited;one octave}}, allowing technical feats\n• Rhythm: {{bebop|bop}}-oriented phrasing");
 N("work",14,"Strange Fruit","Protest song against lynching that began as a poem by Abel Meeropol");
 F("work",14,"“Strange Fruit”","A {{protest}} song condemning the {{lynching}} of African Americans in the South");
@@ -475,6 +475,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "people|Sarah Vaughan (compared with Billie Holiday)|• Versatile singer with a powerful, {{flexible}} voice\n• Rich, controlled tone a":"people|Sarah Vaughan (compared with Billie Holiday)|• Versatile singer with a powerful, {{flexible::rigid;thin;narrow}} voice\n• Rich",
   "lineup|Modern Jazz Quartet — sound|• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light t":"lineup|Modern Jazz Quartet — sound|• Milt Jackson's graceful, relaxed style meshed with Lewis's light touch and {{u",
   "term|Consonant|Pitches sound {{pleasant}} together":"term|Consonant|Pitches sound {{pleasant::unpleasant}} together",
   "term|Dissonant|Pitches sound {{unpleasant}} together":"term|Dissonant|Pitches sound {{unpleasant::pleasant}} together",
