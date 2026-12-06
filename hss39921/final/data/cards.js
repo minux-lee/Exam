@@ -70,7 +70,6 @@ F("theory",12,"Strongly dissonant intervals","{{~minor 2nd|minor second}} and {{
 
 N("people",12,"John Lewis|Lewis","Pianist of the Dizzy Gillespie big band and the Modern Jazz Quartet","Special interest: combining classical music with jazz");
 F("people",12,"John Lewis","• Pianist of the {{Dizzy Gillespie|Gillespie}} big band\n• Pianist of the {{Modern Jazz Quartet|MJQ}}");
-F("people",12,"John Lewis — composer","• Wrote hundreds of pieces, from {{ballet}} music to film scores\n• Instrumentations from jazz combos to {{symphony|symphonic}} orchestras");
 F("people",12,"John Lewis","• Special interest: {{Third Stream}} music\n• Light touch and a gift for {{understated::explosive;complex;percussive}} melody");
 N("genre",12,"Third Stream|Third Stream music","Idiom combining classical music with jazz","Classical instrumentation and forms + jazz improvisation and swing feeling");
 F("genre",12,"Third Stream","Mixes the instrumentation and forms of {{classical}} music with jazz {{improvisation}} and swing feeling");
@@ -88,10 +87,7 @@ F("people",12,"Bud Powell","• The most {{imitated}} of all bop pianists\n• S
 F("people",12,"Bud Powell — playing","• {{Speed::Volume;Silence;Humor}} and dexterity: solos almost matched the inventions of Parker and Gillespie");
 
 N("people",12,"Oscar Peterson|Peterson","Tempos so fast that bassists and drummers can barely keep up","Full, orchestral ballad style");
-F("people",12,"Oscar Peterson","• Extraordinary facility and {{endurance::restraint;sight-reading;patience}}\n• {{Ballad}} style is full and orchestral");
-F("people",12,"Oscar Peterson","• Ballad style is full and {{orchestral}}\n• More {{swing}} feeling than any other bop-era pianist");
 
-F("genre",12,"Bebop-era rhythm section","The {{~clarinet}} and {{~guitar}} became unimportant and disappeared as rhythm section members");
 
 /* ===================== Lecture 13 — Sarah Vaughan ===================== */
 N("people",13,"Sarah Vaughan|Vaughan","Best known singer to emerge from the bop era","Contralto with a tone darker and richer than Billie Holiday's");
@@ -100,8 +96,6 @@ N("people",13,"Sarah Vaughan|Vaughan","Hired as singer and second pianist by the
 N("people",13,"Sarah Vaughan|Vaughan","Known songs: “Broken-Hearted Melody”, “Misty”, “Send in the Clowns”");
 F("people",13,"Sarah Vaughan","• Best known singer to emerge from the {{bop|bebop}} era\n• Voice type: {{contralto|alto}}");
 F("people",13,"Sarah Vaughan — tone","• Darker and more richly textured than {{~Billie Holiday|Holiday}} and {{~Ella Fitzgerald|Fitzgerald}}");
-F("people",13,"Sarah Vaughan — range","• Range deepened over the years into {{tenor}} and almost {{baritone}} range");
-F("people",13,"Sarah Vaughan — range","• Deep low notes to brilliant high notes\n• Smooth moves between vocal {{registers|register}}");
 F("tech",13,"Sarah Vaughan — delivery","• Quick, prominent {{vibrato}}, like {{opera}} singers");
 F("tech",13,"Sarah Vaughan — delivery","• Milked every note for its last {{vibration::breath;syllable;beat}}\n• Drew the maximum {{drama::silence;speed;volume}} from each phrase");
 F("tech",13,"Sarah Vaughan — vibrato control","• Adds warmth, depth and {{emotional::rhythmic;harmonic;technical}} intensity to long notes");
@@ -110,7 +104,6 @@ F("tech",13,"Vibrato","A slight, regular fluctuation in {{pitch}} around a centr
 F("people",13,"Sarah Vaughan — voice color","• Rich, flexible {{timbre|tone}}: soft and intimate, powerful and dramatic, or playful");
 F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chromatic}} notes and unexpected {{intervals|interval}}");
 F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
-F("people",13,"Sarah Vaughan — training","• Studied {{~piano}} and {{~organ}}, and sang in a church choir");
 F("work",13,"Sarah Vaughan — early hits","“{{~Nature Boy}}” and “{{~It's Magic}}”");
 F("work",13,"Sarah Vaughan — hits","Later big hit: “{{Broken-Hearted Melody|Broken Hearted Melody}}”");
 F("work",13,"Sarah Vaughan — best-known songs","“It's Magic”, “Broken-Hearted Melody”, “{{~Make Yourself Comfortable}}” and “{{~Send in the Clowns}}”");
@@ -128,15 +121,11 @@ F("tech",14,"Billie Holiday — delivery","• {{Syllable-by-syllable|syllable b
 F("tech",14,"Billie Holiday — tone","• {{Muted}} timbre\n• A lighter {{upper::lower;chest;middle}} range used for contrast");
 F("tech",14,"Billie Holiday — tone","• Mid-range {{nasality}} softened by {{breathy}} tones or sliding off notes");
 F("people",14,"Billie Holiday — approach","• Highly personal, {{emotionally|emotional|emotion|emotive}}-driven style\n• Turned songs into personal {{stories::exercises;dances;arrangements}}");
-F("people",14,"Billie Holiday — range","• {{Narrow::Wide;Huge;Operatic}} vocal range, about an {{octave}} and a half, used masterfully");
 F("people",14,"Billie Holiday (compared with Sarah Vaughan)","Rhythm: {{behind-the-beat|behind the beat::on top of the beat;bebop-oriented;double-time}}, stretching the melody to emphasize words");
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Versatile singer with a powerful, {{flexible}} voice\n• Rich, controlled tone and {{vibrato}}");
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Range: {{wide::narrow;limited;one octave}}, allowing technical feats\n• Rhythm: {{bebop|bop}}-oriented phrasing");
 N("work",14,"Strange Fruit","Protest song against lynching that began as a poem by Abel Meeropol");
 F("work",14,"“Strange Fruit”","A {{protest}} song condemning the {{lynching}} of African Americans in the South");
-F("work",14,"“Strange Fruit” — symbolism","The fruit stands for the lynched {{bodies}} of Black people, contrasted with pastoral images of the {{South::North;West;Midwest}}");
-F("work",14,"“Strange Fruit” — origin","A poem by {{Abel Meeropol|Meeropol}}, inspired by a {{photograph|photo}} of two lynched teenagers");
-F("work",14,"“Strange Fruit” — impact","Holiday's recording reached a wider {{audience|public}}; one of the earliest and most powerful {{protest}} songs");
 
 /* ===================== Lecture 15 — Contrafact, blues form, scales, Alpert ===================== */
 N("tech",15,"Contrafact|Contrafact composition","A new melody laid over a familiar harmonic structure","The use of borrowed chord progressions");
@@ -174,11 +163,6 @@ F("theory",15,"Natural minor bebop scale","Natural minor + {{major 7|major 7th|m
 F("theory",15,"A natural minor bebop scale","Notes: {{A B C D E F G G#|A B C D E F G G♯}}");
 F("theory",15,"Dorian bebop scale","Dorian + {{major 7|major 7th|major seventh}}","jazz-15 기준. jazz-9 슬라이드의 minor bebop은 Dorian + major 3rd");
 F("theory",15,"A Dorian bebop scale","Notes: {{A B C D E F# G G#|A B C D E F♯ G G♯}}");
-N("people",15,"Herb Alpert|Alpert","The only musician with a Billboard Hot 100 No. 1 both as a vocalist and as an instrumentalist");
-F("people",15,"Herb Alpert","• Reached No. 1 both as a {{~vocalist|singer}} and as an {{~instrumentalist}}");
-F("work",15,"Herb Alpert — two No. 1 songs","Instrumental: “{{Rise}}”\nVocal: “{{This Guy's in Love with You|This Guy's in Love}}”");
-N("work",15,"Rise","Herb Alpert's No. 1 as an instrumentalist");
-N("work",15,"This Guy's in Love with You|This Guy's in Love","Herb Alpert's No. 1 as a vocalist");
 
 /* ===================== Lecture 16 — Cool jazz, jazz terms ===================== */
 N("genre",16,"Cool Jazz|Cool","Softer and easier to follow than bebop","Formal arrangements with elements of classical music");
@@ -191,8 +175,6 @@ F("genre",16,"Cool jazz — arrangements","{{Formal::Collective;Spontaneous;Riff
 F("genre",16,"Cool jazz — arrangements","Arrangements are more complex and {{sophisticated::primitive;improvised;spontaneous}}");
 F("genre",16,"Cool jazz — added instruments","{{~flute}}, {{~French horn|horn}} and tuba alongside jazz instruments");
 F("genre",16,"Cool jazz — added instruments","flute, French horn and {{tuba}} alongside jazz instruments");
-F("genre",16,"Cool jazz — a mistaken impression","Not all {{West Coast}} Jazz of that period is cool jazz");
-F("genre",16,"Cool jazz — the label","It is not limited to musicians of any particular {{~race}} or geographic {{~region}}");
 N("work",16,"Birth of the Cool","Miles Davis's landmark cool jazz album");
 F("work",16,"Miles Davis — landmark cool jazz album","{{Birth of the Cool}}");
 N("people",16,"Dave Brubeck|Brubeck","Pianist and composer of cool jazz famous for innovative time signatures");
@@ -202,8 +184,6 @@ N("people",16,"Miles Davis|Davis","Key cool jazz figure whose landmark record is
 
 N("term",16,"Cool","A relaxed, smooth and laid-back style of playing or attitude");
 N("term",16,"Bop","Short name for the fast-paced, complex modern jazz style");
-N("term",16,"Gig","A jazz performance or job");
-N("term",16,"Chops","A musician's technical skill or ability, especially on an instrument");
 N("term",16,"Standards|Standard|Jazz standards","Classic tunes that are widely played and recognized");
 N("term",16,"Walk|Walking|Walking bass","Bass playing that keeps the rhythmic and harmonic foundation");
 N("term",16,"Scoops|Scoop","Smooth or fast runs up or down the scale, often used in improvisation");
@@ -212,12 +192,8 @@ N("term",16,"Swing","A jazz rhythm with a lively, bouncing feeling");
 N("term",16,"Head","The main composed melody of a tune, usually played at the beginning and end");
 N("term",16,"Blue Notes|Blue note","Slightly flattened notes that add expressiveness and emotional tone");
 N("term",16,"Croon","To sing in a soft, mellow and expressive style");
-N("term",16,"Cat","Slang for a musician");
-N("term",16,"Hip","Being fashionable");
-N("term",16,"Jazzed","Excited or enthusiastic");
 N("term",16,"Blowing form","The chord progression used for improvisation");
 N("term",16,"Lick","A musical phrase, or a piece of impressive playing");
-N("term",16,"Hot","An energetic, intense style of playing");
 
 /* ===================== Lecture 17 — Chet Baker ===================== */
 N("people",17,"Chet Baker|Baker","Largest initial exposure with the Gerry Mulligan quartet","Played briefly with Charlie Parker");
@@ -243,9 +219,7 @@ F("genre",18,"Hard bop — other names","Also dubbed “{{~funky jazz|funky}}”
 F("genre",18,"Hard bop — melody sources","{{~blues}}, R&B and {{~gospel}}");
 F("genre",18,"Hard bop — melody sources","blues, {{rhythm and blues|R&B|r and b}} and gospel: a powerful, emotive sound");
 F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodies");
-F("genre",18,"Hard bop — who spread the label","{{~Journalists}} and record {{~companies}}");
 F("genre",18,"Hard bop — why “hard”","A hard-hitting, {{stronger|strong::softer;slower;lighter}} beat; the Jazz Messengers sound {{tougher::softer;lighter;quieter}} than bebop rhythm sections");
-F("genre",18,"Hard bop — who created it","{{African-American|African American|black}} musicians who grew up with bop and {{rhythm and blues|R&B|r and b}}");
 N("genre",18,"Soul Jazz","Earthy, bluesy melodic concept with repetitive, dance-like rhythms");
 F("genre",18,"Soul jazz","An {{earthy}}, bluesy melodic concept and repetitive, {{dance}}-like rhythms");
 F("genre",18,"Soul jazz — relation","Some listeners equate it with funky {{hard bop}}; many musicians do not see the two as {{continuous::opposed;popular;melodic}}");
@@ -265,7 +239,6 @@ N("tech",18,"Thumb Picking|Thumb picking technique","Plucking without a pick for
 N("tech",18,"Octave Playing|Octaves","Melodies and solos played with the index and middle fingers at once for a full, rich sound");
 F("tech",18,"Wes Montgomery — signature","• Plucked with the {{thumb}} instead of a pick\n• Extensive use of {{octaves|octave}}");
 F("tech",18,"Wes Montgomery — strokes","• {{Down::Up;Rest;Sweep}} strokes for single notes\n• Strokes in both directions for {{chords}} and octaves");
-F("people",18,"Wes Montgomery — origin of the technique","• Developed it for the benefit of the {{neighbors|neighbours}}, not for technical reasons");
 F("tech",18,"Wes Montgomery — thumb picking","• Warm, {{mellow}} tone\n• Softer {{attack}} and greater control");
 F("tech",18,"Wes Montgomery — octave playing","• Uses the {{~index}} and {{~middle}} fingers simultaneously");
 F("tech",18,"Wes Montgomery — harmony and solos","• Innovative chord {{voicings|voicing}} and complex harmonies\n• Integrated melodic {{bass}} lines into solos");
@@ -289,12 +262,7 @@ N("term",18,"Groove","The rhythmic feel created by the interaction of the instru
 
 /* ===================== Lecture 19 — Miles Davis ===================== */
 N("people",19,"Miles Davis|Davis","Trumpeter and bandleader who pioneered modal jazz and jazz-rock fusion","Signature Harmon mute");
-N("people",19,"Miles Davis|Davis","Defined jazz for three generations of listeners","Never limited to one band style");
 N("people",19,"Miles Davis|Davis","Created an original trumpet style and later changed it significantly","The changed style became a basis for Wynton Marsalis and others");
-N("people",19,"Miles Davis|Davis","Trumpeter of the septet with John Scofield and Darryl Jones");
-N("people",19,"Miles Davis|Davis","Trumpeter of the group with guitarists Carlos Santana and Robben Ford");
-F("people",19,"Miles Davis — role","• Recorded and promoted several styles before they became {{trends|trend::standards;records;classics}}");
-F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
 N("work",19,"Kind of Blue","Miles Davis album that pioneered modal jazz");
 F("work",19,"Miles Davis — modal jazz album","{{Kind of Blue}}");
@@ -324,15 +292,6 @@ F("lineup",19,"Kind of Blue sessions","Trumpet and leader: {{Miles Davis|Davis}}
 F("lineup",19,"Kind of Blue sessions","Alto saxophone: {{Cannonball Adderley|Julian Cannonball Adderley|Adderley|Cannonball}}\nTenor saxophone: {{John Coltrane|Coltrane}}");
 F("lineup",19,"Kind of Blue sessions","Pianos: {{~Bill Evans|Evans}} and {{~Wynton Kelly|Kelly}}");
 F("lineup",19,"Kind of Blue sessions","Double bass: {{Paul Chambers|Chambers}}\nDrums: {{Jimmy Cobb|Cobb}}");
-N("lineup",19,"Miles Davis Septet|Davis Septet","John Scofield (electric guitar), Darryl Jones (bass guitar), Robert Irving III (keyboards), Steve Thornton (percussion)");
-F("lineup",19,"Miles Davis Septet","Electric guitar: {{John Scofield|Scofield}}\nBass guitar: {{Darryl Jones|Jones}}");
-F("lineup",19,"Miles Davis Septet","Keyboards: {{Robert Irving III|Robert Irving|Irving}}\nSaxophones: {{Bob Berg|Berg}}");
-F("lineup",19,"Miles Davis Septet","Percussion: {{Steve Thornton|Thornton}}\nDrums: {{Vincent Wilburn Jr.|Vincent Wilburn|Wilburn}}");
-N("lineup",19,"Miles Davis Group|Davis Group","Carlos Santana and Robben Ford (guitars), Adam Holzman (synthesizer), Felton Crews (bass)");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Guitars: {{~Carlos Santana|Santana}} and {{~Robben Ford|Ford}}");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Tenor saxophone: {{Bob Berg|Berg}}\nBass: {{Felton Crews|Crews}}");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Synthesizers: {{~Robert Irving III|Robert Irving|Irving}} and {{~Adam Holzman|Holzman}}");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Drums: {{Vincent Wilburn Jr.|Vincent Wilburn|Wilburn}}\nPercussion: {{Steve Thornton|Thornton}}");
 
 /* ===================== Lecture 20 — Coltrane, avant-garde, free jazz ===================== */
 N("people",20,"John Coltrane|Coltrane","Tenor and soprano saxophonist famous for “sheets of sound”");
@@ -340,7 +299,6 @@ N("people",20,"John Coltrane|Coltrane","Created A Love Supreme and laid the foun
 N("people",20,"John Coltrane|Coltrane","Ballad lead-ins resembling Johnny Hodges's long smears");
 N("lineup",20,"John Coltrane Quartet|Coltrane Quartet","McCoy Tyner (piano), Jimmy Garrison (double bass), Elvin Jones (drums)");
 F("lineup",20,"John Coltrane Quartet","Piano: {{McCoy Tyner|Tyner}}\nDrums: {{Elvin Jones|Jones}}");
-F("lineup",20,"John Coltrane Quartet","Double bass: {{~Jimmy Garrison|Garrison}}, joined on some tracks by {{~Art Davis|Davis}}");
 F("lineup",20,"John Coltrane Quartet — leader","Played {{~tenor}} and {{~soprano}} saxophone");
 F("tech",20,"John Coltrane — virtuosity","• Rapid, complex lines and mastery of many {{scales|scale}}\n• Fast fluid runs and wide {{intervallic|interval}} leaps");
 F("tech",20,"John Coltrane — sound","• Cathedral-like {{overtones|overtone}}");
@@ -365,11 +323,7 @@ F("genre",20,"Spiritual Jazz — foundation","Laid from the album {{A Love Supre
 F("genre",20,"Music and spirituality","Music as {{prayer}}: expressing devotion and gratitude to God");
 F("genre",20,"Music and spirituality","Music as {{meditation}}: awareness through repetition and concentration");
 F("genre",20,"Music and spirituality","Music as spiritual {{awakening}}: seeking enlightenment through exploration");
-F("genre",20,"Music and spirituality","Music as universal {{love::order;silence;memory}}: compassion and human unity");
-F("genre",20,"Music and spirituality","Music as {{transcendence}}: moving beyond musical boundaries and human limits");
-F("genre",20,"Music and spirituality","Music as a divine {{connection::performance;contest;tradition}} between humanity and God");
 F("genre",20,"Coltrane's free jazz period","Beyond conventional harmonic, rhythmic and {{structural}} boundaries\nSound itself instead of preset {{chord progressions|chord progression|chords}}");
-F("genre",20,"Coltrane's free jazz period","Freedom of expression, {{collective}} improvisation, experimental sounds and spiritual {{transcendence}}");
 N("tech",20,"Overblowing","Producing intense, distorted, expressive saxophone sounds");
 N("tech",20,"Multiphonics|Multi phonics|Multi-phonics","Producing multiple pitches simultaneously");
 N("tech",20,"Altissimo|Altissimo register","Range beyond the saxophone's conventional upper register");
@@ -398,15 +352,12 @@ F("genre",20,"Free jazz — motive","Bebop, hard bop and {{modal}} jazz felt too
 F("genre",20,"Free jazz — related term","Often combined with or substituted for “{{avant-garde|avant garde}} jazz”");
 F("genre",20,"Free jazz — European name","“Free {{improvisation}}”");
 F("genre",20,"Free jazz — other names","“{{~creative}} music” and “{{~art}} music”");
-F("genre",20,"Free jazz — group size","Usually small groups or individuals, though free jazz {{big bands|big band}} have existed");
-F("genre",20,"Free jazz — roots","Described as a return to primitive, often {{religious::commercial;military;courtly}}, roots");
 F("genre",20,"Free jazz — sources","{{~world}} music and {{~ethnic}} music traditions");
 F("genre",20,"Free jazz — instruments","{{~African}} or {{~Asian}} instruments, unusual ones, or invented ones");
 F("genre",20,"Free jazz — emphasis","Emotional intensity and {{sound}} for its own sake, exploring {{timbres|timbre}}");
 
 N("people",20,"Ornette Coleman|Coleman","Principal founder of free jazz","Concept of harmolodic music");
 N("people",20,"Ornette Coleman|Coleman","Album “The Shape of Jazz to Come”","Later group Prime Time explored funk");
-F("people",20,"Ornette Coleman — instruments","Saxophone, {{~violin|violinist}} and {{~trumpet|trumpeter}}; also a composer");
 F("people",20,"Ornette Coleman — status","Principal founder of {{free}} jazz");
 N("work",20,"Free Jazz: A Collective Improvisation|Free Jazz","The Ornette Coleman album that gave the genre its name");
 F("work",20,"Ornette Coleman — album behind a genre name","{{Free Jazz: A Collective Improvisation|Free Jazz}}");
