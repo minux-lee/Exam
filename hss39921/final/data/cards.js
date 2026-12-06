@@ -62,7 +62,6 @@ F("theory",12,"Strongly dissonant intervals","{{~minor 2nd|minor second}} and {{
 
 N("people",12,"John Lewis|Lewis","Pianist of the Dizzy Gillespie big band and the Modern Jazz Quartet","Special interest: combining classical music with jazz");
 F("people",12,"John Lewis","• Pianist of the {{Dizzy Gillespie|Gillespie}} big band\n• Pianist of the {{Modern Jazz Quartet|MJQ}}");
-F("people",12,"John Lewis — composer","• Wrote hundreds of pieces, from {{ballet}} music to film scores\n• Instrumentations from jazz combos to {{symphony|symphonic}} orchestras");
 F("people",12,"John Lewis","• Special interest: {{Third Stream}} music\n• Light touch and a gift for {{understated::explosive;complex;percussive}} melody");
 N("genre",12,"Third Stream|Third Stream music","Idiom combining classical music with jazz","Classical instrumentation and forms + jazz improvisation and swing feeling");
 F("genre",12,"Third Stream","Mixes the instrumentation and forms of {{classical}} music with jazz {{improvisation}} and swing feeling");
