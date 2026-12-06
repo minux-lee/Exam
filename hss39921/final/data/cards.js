@@ -271,7 +271,6 @@ F("people",19,"Miles Davis — trumpet style","• First evident in Charlie Park
 F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong::Duke Ellington;Count Basie;Bix Beiderbecke}} and Lester Young had");
 F("people",19,"Miles Davis — changed trumpet style","• The changed style became the basis for {{Wynton Marsalis|Marsalis::Dizzy Gillespie;Chet Baker;Roy Eldridge}} and others");
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
-F("work",19,"“Birth of the Cool” sessions","• Combined {{Gil Evans|Evans}}'s orchestration style with cool instrumental styles");
 N("work",19,"Kind of Blue","Miles Davis album that pioneered modal jazz");
 F("work",19,"Miles Davis — modal jazz album","{{Kind of Blue}}");
 F("work",19,"Miles Davis — fusion albums","{{~In a Silent Way}} and {{~Bitches Brew}}");
