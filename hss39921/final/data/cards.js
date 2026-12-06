@@ -304,7 +304,7 @@ F("tech",20,"John Coltrane — sound","• Cathedral-like {{overtones|overtone}}
 F("tech",20,"John Coltrane — approach","• Inspired by Miles Davis's {{modal}} jazz\n• Modes allowed longer {{melodic}} lines");
 N("tech",20,"Sheets of Sound|Sheet of Sound","Layering rapid, overlapping notes into a dense, textured sound");
 F("tech",20,"John Coltrane — famous technique","“{{Sheets of Sound|Sheet of Sound}}”: rapid, overlapping notes");
-F("tech",20,"John Coltrane — techniques","• Sheets of sound and sheets of {{melodic}} lines\n• {{Multiphonics|Multi phonics|Multi-phonics}}");
+F("tech",20,"John Coltrane — techniques","• Sheets of sound and sheets of {{melodic}} lines\n• {{Multiphonics|Multi phonics|Multi-phonics}}: playing several pitches at once on a horn");
 F("tech",20,"John Coltrane — harmony","• Chord {{substitutions|substitution}} and complex {{modulations|modulation}}");
 F("tech",20,"John Coltrane — tonality","• Moved through multiple {{tonal}} centers");
 F("tech",20,"John Coltrane — timbre","• Used {{circular}} breathing and the {{soprano}} saxophone");
