@@ -269,7 +269,6 @@ F("people",19,"Miles Davis — role","• Recorded and promoted several styles b
 F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
 F("people",19,"Miles Davis — trumpet style","• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop trumpeters");
 F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong::Duke Ellington;Count Basie;Bix Beiderbecke}} and Lester Young had");
-F("people",19,"Miles Davis — recordings as models","• Like the recordings of Louis Armstrong and {{Lester Young|Young::Coleman Hawkins;Charlie Parker;Roy Eldridge}} for earlier players");
 F("people",19,"Miles Davis — changed trumpet style","• The changed style became the basis for {{Wynton Marsalis|Marsalis::Dizzy Gillespie;Chet Baker;Roy Eldridge}} and others");
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
 F("work",19,"“Birth of the Cool” sessions","• Combined {{Gil Evans|Evans}}'s orchestration style with cool instrumental styles");
