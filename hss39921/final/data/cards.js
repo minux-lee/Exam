@@ -217,7 +217,6 @@ F("genre",18,"Hard bop — other names","Also dubbed “{{~funky jazz|funky}}”
 F("genre",18,"Hard bop — melody sources","{{~blues}}, R&B and {{~gospel}}");
 F("genre",18,"Hard bop — melody sources","blues, {{rhythm and blues|R&B|r and b}} and gospel: a powerful, emotive sound");
 F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodies");
-F("genre",18,"Hard bop — who spread the label","{{~Journalists}} and record {{~companies}}");
 F("genre",18,"Hard bop — why “hard”","A hard-hitting, {{stronger|strong::softer;slower;lighter}} beat; the Jazz Messengers sound {{tougher::softer;lighter;quieter}} than bebop rhythm sections");
 F("genre",18,"Hard bop — who created it","{{African-American|African American|black}} musicians who grew up with bop and {{rhythm and blues|R&B|r and b}}");
 F("people",18,"Hard bop musicians","{{~Clifford Brown|Brown::Max Roach;Dave Brubeck;Chet Baker}}, {{~Max Roach|Roach::Clifford Brown;Dave Brubeck;Chet Baker}}, Sonny Rollins, Art Blakey, Horace Silver, Jackie McLean, J.J. Johnson");
