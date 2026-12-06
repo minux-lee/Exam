@@ -390,6 +390,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "tech|Miles Davis — phrasing|• Mastered {{~silence}} and {{~space}}":"tech|Miles Davis — phrasing|• Mastered {{~silence::speed;volume;vibrato}} and {{~space::speed;volume;vibrato}}",
   "genre|Free jazz — group size|Usually small groups or individuals, though free jazz {{big bands|big band}} hav":"genre|Free jazz — group size|Usually {{small::large;mixed;amateur}} groups or individuals, though free jazz b",
   "people|Miles Davis — recordings|• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Arm":"people|Miles Davis — recordings|• Served as {{textbooks|textbook::warm-ups;souvenirs;background music}} for mode",
   "work|Miles Davis — fusion albums|{{~In a Silent Way}} and {{~Bitches Brew}}":"work|Miles Davis — fusion albums|{{~In a Silent Way::Kind of Blue;Birth of the Cool;A Love Supreme;Giant Steps}} ",
