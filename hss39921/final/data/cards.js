@@ -136,7 +136,7 @@ F("theory",15,"C minor blues scale","Notes: {{C Eb F Gb G Bb|C E♭ F G♭ G B�
 F("theory",15,"Bebop scale","A regular 7-note scale plus one chromatic {{passing}} note, making {{8|eight}} notes");
 F("theory",15,"Bebop scale — use","A jazz scale used mainly for {{improvisation}}");
 F("theory",15,"Bebop scale — why it works","The notes fit {{4/4|four four}} swing, so strong chord tones land on strong {{beats|beat}}");
-F("theory",15,"Bebop scale — players","Used by {{~Dizzy Gillespie|Gillespie}} and {{~Charlie Parker|Parker}}");
+F("theory",15,"Bebop scale — players","Used by {{~Dizzy Gillespie|Gillespie::Chet Baker;Gerry Mulligan;Dave Brubeck}} and {{~Charlie Parker|Parker::Chet Baker;Gerry Mulligan;Dave Brubeck}}");
 F("theory",15,"Major bebop scale — recipe","Major scale + {{b6|♭6|#5|♯5|flat 6|sharp 5}}");
 F("theory",15,"Major bebop scale — formula","{{1 2 3 4 5 #5 6 7|1 2 3 4 5 b6 6 7|1 2 3 4 5 #5/b6 6 7}}");
 F("theory",15,"Bebop scale with an added b6 — chords","Used over all {{major::minor;dominant;diminished}} chords");
@@ -390,6 +390,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "theory|Bebop scale — players|Used by {{~Dizzy Gillespie|Gillespie}} and {{~Charlie Parker|Parker}}":"theory|Bebop scale — players|Used by {{~Dizzy Gillespie|Gillespie::Chet Baker;Gerry Mulligan;Dave Brubeck}} a",
   "work|“Straight, No Chaser”|• Shifting {{accents|accent}} create depth in simplicity\n• Melody is set on the ":"work|“Straight, No Chaser”|• Shifting {{accents|accent::melodies;tempos;keys}} create depth in simplicity\n•",
   "tech|Miles Davis — phrasing|• Mastered {{~silence}} and {{~space}}":"tech|Miles Davis — phrasing|• Mastered {{~silence::speed;volume;vibrato}} and {{~space::speed;volume;vibrato}}",
   "genre|Free jazz — group size|Usually small groups or individuals, though free jazz {{big bands|big band}} hav":"genre|Free jazz — group size|Usually {{small::large;mixed;amateur}} groups or individuals, though free jazz b",
