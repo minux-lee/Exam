@@ -80,7 +80,6 @@ F("people",12,"Bud Powell — playing","• {{Speed::Volume;Silence;Humor}} and 
 N("people",12,"Oscar Peterson|Peterson","Tempos so fast that bassists and drummers can barely keep up","Full, orchestral ballad style");
 F("people",12,"Oscar Peterson","• Extraordinary facility and {{endurance::restraint;sight-reading;patience}}\n• {{Ballad}} style is full and orchestral");
 F("people",12,"Oscar Peterson","• Ballad style is full and {{orchestral}}\n• More {{swing}} feeling than any other bop-era pianist");
-F("people",12,"Oscar Peterson — trios","• Trios, particularly with bassist {{Ray Brown|Brown}}");
 
 F("genre",12,"Bebop-era rhythm section","The {{~clarinet}} and {{~guitar}} became unimportant and disappeared as rhythm section members");
 
