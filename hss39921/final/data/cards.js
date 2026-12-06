@@ -356,7 +356,7 @@ F("genre",20,"Free jazz — motive","Bebop, hard bop and {{modal}} jazz felt too
 F("genre",20,"Free jazz — related term","Often combined with or substituted for “{{avant-garde|avant garde}} jazz”");
 F("genre",20,"Free jazz — European name","“Free {{improvisation}}”");
 F("genre",20,"Free jazz — other names","“{{~creative}} music” and “{{~art}} music”");
-F("genre",20,"Free jazz — group size","Usually small groups or individuals, though free jazz {{big bands|big band}} have existed");
+F("genre",20,"Free jazz — group size","Usually {{small::large;mixed;amateur}} groups or individuals, though free jazz big bands have existed");
 F("genre",20,"Free jazz — roots","Described as a return to primitive, often {{religious::commercial;military;courtly}}, roots");
 F("genre",20,"Free jazz — sources","{{~world}} music and {{~ethnic}} music traditions");
 F("genre",20,"Free jazz — instruments","{{~African}} or {{~Asian}} instruments, unusual ones, or invented ones");
@@ -392,6 +392,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "genre|Free jazz — group size|Usually small groups or individuals, though free jazz {{big bands|big band}} hav":"genre|Free jazz — group size|Usually {{small::large;mixed;amateur}} groups or individuals, though free jazz b",
   "people|Miles Davis — recordings|• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Arm":"people|Miles Davis — recordings|• Served as {{textbooks|textbook::warm-ups;souvenirs;background music}} for mode",
   "work|Miles Davis — fusion albums|{{~In a Silent Way}} and {{~Bitches Brew}}":"work|Miles Davis — fusion albums|{{~In a Silent Way::Kind of Blue;Birth of the Cool;A Love Supreme;Giant Steps}} ",
   "genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodie":"genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm::harmonic;tonal;visual}} structures and",
