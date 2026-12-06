@@ -216,21 +216,21 @@ N("genre",18,"Hard Bop","Art Blakey, Horace Silver, Clifford Brown, Sonny Rollin
 F("genre",18,"Hard bop — other names","Also dubbed “{{~funky jazz|funky}}” and “{{~soul jazz|soul}}”");
 F("genre",18,"Hard bop — melody sources","{{~blues}}, R&B and {{~gospel}}");
 F("genre",18,"Hard bop — melody sources","blues, {{rhythm and blues|R&B|r and b}} and gospel: a powerful, emotive sound");
-F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodies");
+F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm::harmonic;tonal;visual}} structures and {{repetitive::sparse;fragmented;unrepeated}} melodies");
 F("genre",18,"Hard bop — why “hard”","A hard-hitting, {{stronger|strong::softer;slower;lighter}} beat; the Jazz Messengers sound {{tougher::softer;lighter;quieter}} than bebop rhythm sections");
 F("genre",18,"Hard bop — who created it","{{African-American|African American|black}} musicians who grew up with bop and {{rhythm and blues|R&B|r and b}}");
 N("genre",18,"Soul Jazz","Earthy, bluesy melodic concept with repetitive, dance-like rhythms");
 F("genre",18,"Soul jazz","An {{earthy::polished;delicate;sterile}}, bluesy melodic concept and repetitive, {{dance::march;chant;lullaby}}-like rhythms");
 F("genre",18,"Soul jazz — relation","Some listeners equate it with funky {{hard bop}}; many musicians do not see the two as {{continuous::opposed;popular;melodic}}");
 F("genre",18,"Soul jazz — sound","{{Wider::Softer;Thinner;Lighter}} and harsher tones with more basic, {{simplified::complex;dense;ornate}} piano chords");
-F("genre",18,"Soul jazz — gospel","“Soul” suggests the {{church}}; gospel elements such as {{triadic}} harmonies appeared in jazz");
+F("genre",18,"Soul jazz — gospel","“Soul” suggests the {{church::street;theater;school}}; gospel elements such as {{triadic}} harmonies appeared in jazz");
 F("theory",18,"Gospel cadence","“{{Amen}} chords” are the {{plagal}} cadence");
 N("theory",18,"Plagal cadence|Plagal","The gospel “amen chords”");
-F("genre",18,"Cool vs Hard bop — tone color","Cool: {{light}}\nHard bop: {{dark}}");
-F("genre",18,"Cool vs Hard bop — tone weight","Cool: {{light}}\nHard bop: {{heavy}}");
-F("genre",18,"Cool vs Hard bop — tone texture","Cool: {{soft}}\nHard bop: {{raw}}");
-F("genre",18,"Cool vs Hard bop — melodic conception","Cool: {{simple}}\nHard bop: {{complex}}");
-F("genre",18,"Cool vs Hard bop — overall character","Cool: {{relaxed}}, cool\nHard bop: hard-driving, {{fiery}}");
+F("genre",18,"Cool vs Hard bop — tone color","Cool: {{light::heavy;dark;harsh}}\nHard bop: {{dark::light;bright;thin}}");
+F("genre",18,"Cool vs Hard bop — tone weight","Cool: {{light::heavy;thick;dense}}\nHard bop: {{heavy::light;thin;airy}}");
+F("genre",18,"Cool vs Hard bop — tone texture","Cool: {{soft::raw;rough;gritty}}\nHard bop: {{raw::soft;smooth;polished}}");
+F("genre",18,"Cool vs Hard bop — melodic conception","Cool: {{simple::complex;dense;ornate}}\nHard bop: {{complex::simple;plain;sparse}}");
+F("genre",18,"Cool vs Hard bop — overall character","Cool: {{relaxed::tense;fiery;aggressive}}, cool\nHard bop: hard-driving, {{fiery::relaxed;calm;laid-back}}");
 F("genre",18,"Cool vs Hard bop — overall character","The darker style is {{hard-driving|hard driving::relaxed;understated;laid-back}} and fiery");
 F("people",18,"Trumpet styles","Cool: {{Miles Davis|Davis::Dizzy Gillespie;Fats Navarro;Clifford Brown}}");
 F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis::Chet Baker;Louis Armstrong;Roy Eldridge}}");
@@ -238,19 +238,19 @@ F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles 
 N("people",18,"Wes Montgomery|Montgomery","Plucked with the thumb instead of a pick","Extensive use of octaves");
 N("tech",18,"Thumb Picking|Thumb picking technique","Plucking without a pick for a warm, mellow tone with a softer attack");
 N("tech",18,"Octave Playing|Octaves","Melodies and solos played with the index and middle fingers at once for a full, rich sound");
-F("tech",18,"Wes Montgomery — signature","• Plucked with the {{thumb}} instead of a pick\n• Extensive use of {{octaves|octave}}");
-F("tech",18,"Wes Montgomery — strokes","• {{Down::Up;Rest;Sweep}} strokes for single notes\n• Strokes in both directions for {{chords}} and octaves");
-F("tech",18,"Wes Montgomery — thumb picking","• Warm, {{mellow}} tone\n• Softer {{attack}} and greater control");
-F("tech",18,"Wes Montgomery — octave playing","• Uses the {{~index}} and {{~middle}} fingers simultaneously");
-F("tech",18,"Wes Montgomery — harmony and solos","• Innovative chord {{voicings|voicing}} and complex harmonies\n• Integrated melodic {{bass}} lines into solos");
+F("tech",18,"Wes Montgomery — signature","• Plucked with the {{thumb::index finger;pinky;palm}} instead of a pick\n• Extensive use of {{octaves|octave}}");
+F("tech",18,"Wes Montgomery — strokes","• {{Down::Up;Rest;Sweep}} strokes for single notes\n• Strokes in both directions for {{chords::scales;rests;melodies}} and octaves");
+F("tech",18,"Wes Montgomery — thumb picking","• Warm, {{mellow::harsh;bright;thin}} tone\n• Softer {{attack}} and greater control");
+F("tech",18,"Wes Montgomery — octave playing","• Uses the {{~index::ring;pinky;palm}} and {{~middle::ring;pinky;palm}} fingers simultaneously");
+F("tech",18,"Wes Montgomery — harmony and solos","• Innovative chord {{voicings|voicing}} and complex harmonies\n• Integrated melodic {{bass::vocal;horn;drum}} lines into solos");
 F("people",18,"Wes Montgomery — roots","• Drew on {{~blues}} and {{~gospel}} traditions for a soulful quality");
-F("people",18,"Wes Montgomery — phrasing","• Smooth, melodic solos with a strong sense of {{swing}}");
+F("people",18,"Wes Montgomery — phrasing","• Smooth, melodic solos with a strong sense of {{swing::dissonance;vibrato;rubato}}");
 
 N("people",18,"Sonny Rollins|Rollins","Tenor saxophonist known for motivic development and silence");
 N("people",18,"Sonny Rollins|Rollins","Composer of “St. Thomas”, “Oleo”, “Doxy” and “Airegin”");
 F("people",18,"Sonny Rollins — tone","• American {{tenor}} saxophonist\n• Warm, full tone, {{gritty::airy;thin;detached}} and soulful");
 F("tech",18,"Sonny Rollins — solos","• Combine melodic development, {{rhythmic|rhythm::visual;vocal;formal}} vitality and {{harmonic|harmony::theatrical;lyrical;electronic}} sophistication");
-F("tech",18,"Sonny Rollins — building solos","• Builds solos from short, memorable {{motifs|motif}}\n• Master of {{silence|space}}");
+F("tech",18,"Sonny Rollins — building solos","• Builds solos from short, memorable {{motifs|motif}}\n• Master of {{silence|space::volume;speed;noise}}");
 F("tech",18,"Sonny Rollins — repetition","• Revisits and {{varies::abandons;doubles;slows}} motifs: logical and engaging");
 
 N("term",18,"Funky","A groove-based style within hard bop, influenced by gospel and soul");
@@ -400,6 +400,17 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodie":"genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm::harmonic;tonal;visual}} structures and",
+  "genre|Soul jazz — gospel|“Soul” suggests the {{church}}; gospel elements such as {{triadic}} harmonies ap":"genre|Soul jazz — gospel|“Soul” suggests the {{church::street;theater;school}}; gospel elements such as {",
+  "genre|Cool vs Hard bop — tone color|Cool: {{light}}\nHard bop: {{dark}}":"genre|Cool vs Hard bop — tone color|Cool: {{light::heavy;dark;harsh}}\nHard bop: {{dark::light;bright;thin}}",
+  "genre|Cool vs Hard bop — tone weight|Cool: {{light}}\nHard bop: {{heavy}}":"genre|Cool vs Hard bop — tone weight|Cool: {{light::heavy;thick;dense}}\nHard bop: {{heavy::light;thin;airy}}",
+  "genre|Cool vs Hard bop — tone texture|Cool: {{soft}}\nHard bop: {{raw}}":"genre|Cool vs Hard bop — tone texture|Cool: {{soft::raw;rough;gritty}}\nHard bop: {{raw::soft;smooth;polished}}",
+  "genre|Cool vs Hard bop — melodic conception|Cool: {{simple}}\nHard bop: {{complex}}":"genre|Cool vs Hard bop — melodic conception|Cool: {{simple::complex;dense;ornate}}\nHard bop: {{complex::simple;plain;sparse}",
+  "genre|Cool vs Hard bop — overall character|Cool: {{relaxed}}, cool\nHard bop: hard-driving, {{fiery}}":"genre|Cool vs Hard bop — overall character|Cool: {{relaxed::tense;fiery;aggressive}}, cool\nHard bop: hard-driving, {{fiery:",
+  "tech|Wes Montgomery — signature|• Plucked with the {{thumb}} instead of a pick\n• Extensive use of {{octaves|octa":"tech|Wes Montgomery — signature|• Plucked with the {{thumb::index finger;pinky;palm}} instead of a pick\n• Extens",
+  "tech|Wes Montgomery — thumb picking|• Warm, {{mellow}} tone\n• Softer {{attack}} and greater control":"tech|Wes Montgomery — thumb picking|• Warm, {{mellow::harsh;bright;thin}} tone\n• Softer {{attack}} and greater contr",
+  "tech|Wes Montgomery — octave playing|• Uses the {{~index}} and {{~middle}} fingers simultaneously":"tech|Wes Montgomery — octave playing|• Uses the {{~index::ring;pinky;palm}} and {{~middle::ring;pinky;palm}} fingers ",
+  "people|Wes Montgomery — phrasing|• Smooth, melodic solos with a strong sense of {{swing}}":"people|Wes Montgomery — phrasing|• Smooth, melodic solos with a strong sense of {{swing::dissonance;vibrato;rubat",
   "genre|Soul jazz|An {{earthy}}, bluesy melodic concept and repetitive, {{dance}}-like rhythms":"genre|Soul jazz|An {{earthy::polished;delicate;sterile}}, bluesy melodic concept and repetitive,",
   "people|Hard bop musicians|{{~Clifford Brown|Brown::Max Roach;Dave Brubeck;Chet Baker}}, {{~Max Roach|Roach":"people|Hard bop musicians|{{~Clifford Brown|Brown::Max Roach;Dave Brubeck;Chet Baker;Gerry Mulligan;Stan G",
   "people|Hard bop musicians|Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins::Art Blakey;Gerry Mulligan;S":"people|Hard bop musicians|Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins::Art Blakey;Chet Baker;Gerry",
