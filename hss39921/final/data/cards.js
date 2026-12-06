@@ -273,7 +273,7 @@ F("people",19,"Miles Davis — changed trumpet style","• The changed style bec
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
 N("work",19,"Kind of Blue","Miles Davis album that pioneered modal jazz");
 F("work",19,"Miles Davis — modal jazz album","{{Kind of Blue}}");
-F("work",19,"Miles Davis — fusion albums","{{~In a Silent Way}} and {{~Bitches Brew}}");
+F("work",19,"Miles Davis — fusion albums","{{~In a Silent Way::Kind of Blue;Birth of the Cool;A Love Supreme;Giant Steps}} and {{~Bitches Brew::Kind of Blue;Birth of the Cool;A Love Supreme;Giant Steps}}");
 N("genre",19,"Jazz Fusion|Fusion|Jazz-Rock Fusion|Jazz Rock","Blends jazz with rock, funk and electronic music");
 F("genre",19,"Davis's fusion — ingredients","Modal jazz + {{~rock}} + {{~funk}} music");
 F("genre",19,"Fusion — blend","Jazz with rock, funk and {{electronic}} music");
@@ -398,6 +398,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "work|Miles Davis — fusion albums|{{~In a Silent Way}} and {{~Bitches Brew}}":"work|Miles Davis — fusion albums|{{~In a Silent Way::Kind of Blue;Birth of the Cool;A Love Supreme;Giant Steps}} ",
   "genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm}} structures and {{repetitive}} melodie":"genre|Hard bop — features|Improvisation, complex {{rhythmic|rhythm::harmonic;tonal;visual}} structures and",
   "genre|Soul jazz — gospel|“Soul” suggests the {{church}}; gospel elements such as {{triadic}} harmonies ap":"genre|Soul jazz — gospel|“Soul” suggests the {{church::street;theater;school}}; gospel elements such as {",
   "genre|Cool vs Hard bop — tone color|Cool: {{light}}\nHard bop: {{dark}}":"genre|Cool vs Hard bop — tone color|Cool: {{light::heavy;dark;harsh}}\nHard bop: {{dark::light;bright;thin}}",
