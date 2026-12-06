@@ -99,7 +99,6 @@ F("tech",13,"Vibrato","A slight, regular fluctuation in {{pitch}} around a centr
 F("people",13,"Sarah Vaughan — voice color","• Rich, flexible {{timbre|tone}}: soft and intimate, powerful and dramatic, or playful");
 F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chromatic}} notes and unexpected {{intervals|interval}}");
 F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
-F("work",13,"Sarah Vaughan — with Gillespie and Parker","Recorded the song “{{Lover Man}}” together");
 
 /* ===================== Lecture 14 — Billie Holiday ===================== */
 N("people",14,"Billie Holiday|Holiday","Narrow vocal range used masterfully","Conversational, behind-the-beat delivery","Muted timbre");
