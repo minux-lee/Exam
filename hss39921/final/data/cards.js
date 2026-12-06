@@ -100,7 +100,6 @@ F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied
 
 /* ===================== Lecture 14 — Billie Holiday ===================== */
 N("people",14,"Billie Holiday|Holiday","Narrow vocal range used masterfully","Conversational, behind-the-beat delivery","Muted timbre");
-N("people",14,"Billie Holiday|Holiday","Heard and praised by producer John Hammond","Hit with Teddy Wilson");
 N("people",14,"Billie Holiday|Holiday","Recorded the protest song “Strange Fruit”");
 F("tech",14,"Billie Holiday — phrasing","• Stretched words and phrases to create {{swing}} and off-beat timing");
 F("tech",14,"Billie Holiday — delivery","• {{Syllable-by-syllable|syllable by syllable}} articulation\n• Conversational, {{behind}}-the-beat delivery");
