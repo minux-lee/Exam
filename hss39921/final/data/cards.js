@@ -24,7 +24,7 @@ F("tech",11,"Thelonious Monk — dissonance","• Dissonance does not have to {{
 F("tech",11,"Thelonious Monk — rhythm","• Melodies often begin in {{unexpected::predictable;identical;soft}} places\n• Accents {{interrupt::follow;reinforce;double}} the regular pulse");
 F("tech",11,"Thelonious Monk — rhythm","• A simple motif sounds surprising through rhythmic {{displacement}}, silence and {{repetition}}");
 F("tech",11,"Thelonious Monk — improvisation","• Develops short {{motifs|motif}} rather than only long streams of notes\n• Uses {{silence|space}} as an active part of the statement");
-F("tech",11,"Thelonious Monk — piano","• Sparse phrases, pauses and {{abrupt::gentle;delayed;slurred}} attacks\n• Uses note {{clusters|cluster}}");
+F("tech",11,"Thelonious Monk — piano","• Sparse phrases, pauses and {{abrupt::gentle;delayed;slurred}} attacks\n• Uses note {{clusters|cluster::scales;arpeggios;trills}}");
 F("tech",11,"Thelonious Monk — space","• Deliberately {{sparse::dense;rapid;ornate}} phrases\n• Also uses {{pauses|pause::trills;runs;glissandos}}");
 F("tech",11,"Thelonious Monk — touch","• {{Percussive::Legato;Muted;Delicate}} touch, sometimes sharply articulated\n• Likes the {{lower|low}} register");
 F("tech",11,"Thelonious Monk — tone","• Dark and {{rough::bright;light;sweet}} tone quality\n• Lets notes {{ring::fade quickly;bend;slide}} long after the keys are struck");
