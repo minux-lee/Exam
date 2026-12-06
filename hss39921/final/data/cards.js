@@ -239,8 +239,6 @@ F("genre",18,"Cool vs Hard bop — tone texture","Cool: {{soft}}\nHard bop: {{ra
 F("genre",18,"Cool vs Hard bop — melodic conception","Cool: {{simple}}\nHard bop: {{complex}}");
 F("genre",18,"Cool vs Hard bop — overall character","Cool: {{relaxed}}, cool\nHard bop: hard-driving, {{fiery}}");
 F("genre",18,"Cool vs Hard bop — overall character","The darker style is {{hard-driving|hard driving::relaxed;understated;laid-back}} and fiery");
-F("genre",18,"Cool — principal influences","{{~swing}} and {{~bebop|bop}}");
-F("genre",18,"Dark, heavy, raw style — principal influence","Its single entry in the comparison table is {{bebop::swing;ragtime;stride}}");
 F("people",18,"Trumpet styles","Cool: {{Miles Davis|Davis::Dizzy Gillespie;Fats Navarro;Clifford Brown}}");
 F("people",18,"Hard bop trumpet styles","{{~Dizzy Gillespie|Gillespie::Fats Navarro;Chet Baker;Louis Armstrong;Roy Eldridge;Bix Beiderbecke;Herb Alpert}}, {{~Fats Navarro|Navarro::Dizzy Gillespie;Chet Baker;Louis Armstrong;Roy Eldridge;Bix Beiderbecke;Herb Alpert}}, Miles Davis");
 F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis::Chet Baker;Louis Armstrong;Roy Eldridge}}");
