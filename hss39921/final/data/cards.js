@@ -414,6 +414,66 @@ F("people",20,"Cecil Taylor — position","Pianist; a major {{alternative::imita
 F("tech",20,"Cecil Taylor — feel","• No modern jazz {{swing}} feeling\n• Emphasizes {{textures|texture}} rather than lines");
 F("tech",20,"Cecil Taylor — note groups","Layered note groups form sound {{shapes|shape}}, not {{singable}} phrases");
 F("tech",20,"Cecil Taylor — figures","• Textures rich in internal {{movement}}\n• Quick, tightly packed {{staccato}} figures");
+
+/* ===================== Lecture 21 — Guitar Heroes, Scales, Post-Bop, Acid Jazz ===================== */
+N("people",21,"Jimi Hendrix|Hendrix","Electric guitarist: creative use of feedback, distortion, the wah-wah pedal and the fuzz box","Fondness for aggressive dissonance and incredibly loud volume");
+F("people",21,"Jimi Hendrix — sound manipulation","• Creative use of {{~feedback}} and {{~distortion}}");
+F("people",21,"Jimi Hendrix — devices","• Sound-manipulating devices: the {{~wah-wah|wah wah|wah}} pedal and the {{~fuzz box|fuzz|fuzzbox}}");
+F("people",21,"Jimi Hendrix — style","• Fondness for aggressive {{dissonance}} and incredibly loud {{volume}}");
+
+N("tech",21,"Arpeggio","Type of broken chord: the notes of a chord are played or sung one after another, rising or descending");
+N("tech",21,"Strum","Sweeping action of a finger or pick over several strings simultaneously");
+N("tech",21,"Hammer-on","Fretting-hand finger brought down sharply onto the fingerboard behind a fret, causing a note to sound","Opposite of the pull-off");
+N("tech",21,"Pull-off","Pulling the finger that is holding the sounding part of a string off the fingerboard","Opposite of the hammer-on");
+N("tech",21,"Palm mute","Side of the picking hand rests across the strings very close to the bridge while plucking, so the sound is damped");
+N("tech",21,"Power chord","Root note and the fifth (plus octaves of them)","Played on amplified, distorted guitar; key element of many styles of rock");
+N("tech",21,"Legato","Notes played smoothly and connected, with no silence between notes","Needed for slurred performance");
+N("tech",21,"Vibrato","A regular, pulsating change of pitch");
+N("tech",21,"Slide","An object is placed against the strings while playing","Creates glissando effects and deep vibrato");
+N("tech",21,"Bending","Fretted string is pushed sideways by the fretting fingers, perpendicular to its vibrating length","Raises the pitch of the note");
+N("tech",21,"Alternate picking","Alternating downward and upward strokes in a continuous fashion","At high speed on one note it is called tremolo picking");
+N("tech",21,"Sweep picking","Single notes on consecutive strings with one sweeping motion of the pick","Fast, fluid sound; both hands work in unison");
+N("tech",21,"Hybrid picking","Picking with a pick and one or more fingers, alternately or simultaneously");
+N("tech",21,"Tapping","A string is fretted and set into vibration in one motion by striking it onto the fretboard, with either hand");
+N("tech",21,"Volume swell","Volume knob (or pedal) starts at zero and is raised as the note is played","Sometimes called violining because it sounds like a bowed violin");
+N("tech",21,"Shred guitar","Virtuoso lead guitar solo style based on advanced, complex techniques, especially rapid passages and effects","Whammy-bar abuse, finger-tapping, diminished and harmonic scales");
+N("tech",21,"Harmonics|Overtones|Harmonic","String touched lightly (not fully pressed) at an exact point while it sounds","Pitch is always higher than the fundamental frequency of the string");
+F("tech",21,"Power chord","• Consists of the {{~root}} note and the {{~fifth|5th}}");
+F("tech",21,"Alternate picking — high speed","• Performed at high speed on a single note, it may be called {{tremolo picking|tremolo}}");
+F("tech",21,"Volume swell — nickname","• Sometimes called “{{violining}}” because the sound resembles a bowed violin");
+F("tech",21,"Harmonics — other name","• Harmonics may also be called “{{overtones|overtone}}”");
+F("tech",21,"Hybrid picking","• Picking with a {{~pick}} and one or more {{~fingers|finger}}");
+F("tech",21,"Palm mute","• The side of the picking hand rests across the strings very close to the {{bridge}}");
+F("tech",21,"Bending","• Fretted strings are pushed sideways, which {{increases|raises}} the {{pitch}} of the note");
+F("tech",21,"Slide","• An object against the strings creates {{glissando}} effects and deep {{vibrato}}");
+F("tech",21,"Shred guitar","• Associated with fast {{~alternate picking}}, sweep-picked {{~arpeggios|arpeggio}} and finger-tapping");
+F("tech",21,"Fretting-hand finger actions","• Bringing a finger down sharply behind a fret so a note sounds: {{hammer-on|hammer on}}\n• Pulling the finger off the string: {{pull-off|pull off}}");
+
+N("theory",21,"Major pentatonic scale|Major pentatonic","Formula 1, 2, 3, 5, 6","In C major: C, D, E, G, A");
+N("theory",21,"Minor pentatonic scale|Minor pentatonic","Formula 1, b3, 4, 5, b7","In A minor: A, C, D, E, G");
+F("theory",21,"Pentatonic scale — smoother sound","• The absence of {{half steps|half step|semitones}} removes some dissonant intervals, giving a smoother, more {{consonant}} sound");
+N("theory",21,"Yo scale|Yo","Japanese pentatonic with intervals 1, 2, 4, 5, 6","Described as bright, similar to a major pentatonic; folk songs and early popular music");
+N("theory",21,"In Sen scale|In Sen|Insen","Japanese pentatonic with intervals 1, b2, 4, 5, b7","Dark, dramatic sound; creates an exotic and mysterious atmosphere");
+N("theory",21,"Hirajoshi scale|Hirajoshi","Japanese pentatonic with intervals 1, 2, b3, 5, b6","Haunting, melancholic sound that evokes nostalgia");
+F("theory",21,"The three Japanese pentatonic scales","{{~Yo}}, {{~In Sen|Insen}} and {{~Hirajoshi}}");
+F("theory",21,"Yo scale — sound","• Described as {{bright::dark;melancholic;mysterious}}, similar to a major pentatonic scale");
+F("theory",21,"In Sen scale — sound","• Described as {{dark::bright;cheerful;warm}} or dramatic because of its minor intervals");
+F("theory",21,"Hirajoshi scale — sound","• Haunting and {{melancholic::bright;cheerful;energetic}}; often used to evoke {{nostalgia}}");
+N("theory",21,"Minor blues scale","Formula 1, b3, 4, b5, 5, b7","In C: C, Eb, F, Gb, G, Bb");
+N("theory",21,"Major blues scale","Formula 1, 2, b3, natural 3, 5, 6","In C: C, D, Eb, E, G, A");
+F("theory",21,"Blue notes","• The blues scale uses the flattened {{~third|3rd}}, {{~fifth|5th}} and {{~seventh|7th}}, giving tension and expressiveness");
+F("theory",21,"Blues scale — combining","• Often combined with the {{major}} scale or the {{Mixolydian}} scale for more complex melodies");
+
+N("genre",21,"Post-bop|Post bop|Postbop","Combines principles of bebop, hard bop, modal jazz and avant-garde jazz, yet departs from earlier jazz traditions","Small combo jazz pioneered by Miles Davis");
+F("genre",21,"Post-bop — combined principles","• Combined principles of {{~bebop|bop}}, {{~hard bop}}, {{~modal jazz|modal}} and {{~avant-garde jazz|avant-garde}}");
+F("genre",21,"Post-bop — pioneer","• Small combo jazz pioneered by {{Miles Davis|Davis}}");
+F("genre",21,"Post-bop — freer elements","• {{Forms|Form}}, tempos and meters are freer; band members are featured {{composers|composer}}");
+F("genre",21,"Post-bop — harmony","• Incorporates {{~modal}} and {{~chordal}} harmonies, flexible form, melodic variation and free improvisation");
+N("genre",21,"Acid jazz","Blends jazz, funk, hip-hop, disco and soul","Jazz instrumentation, upbeat rhythms and samples of classic jazz recordings mixed with electronic elements","Groovy basslines; popular in dance clubs");
+F("genre",21,"Acid jazz — ingredients","• Jazz, {{~funk}}, {{~hip-hop|hip hop}}, {{~disco}} and {{~soul}}");
+F("genre",21,"Acid jazz — building material","• Uses {{samples|sample}} from classic jazz, funk and soul tracks, which are {{looped|loop}} to create new compositions");
+F("genre",21,"Acid jazz — sound","• Jazz instrumentation, {{upbeat|up beat}} rhythms and groovy {{basslines|bassline}}");
+
 return CARDS;})();
 
 // ALIAS: old card id -> new card id. Add an entry whenever a card's id changes (its category, title,
