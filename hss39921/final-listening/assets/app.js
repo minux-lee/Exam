@@ -9,23 +9,9 @@ const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'')
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const close=(a,b)=>a===b||lev(a,b)<=Math.floor(Math.max(a.length,b.length)*0.2);
-function artistOk(inp,canon,aka){
-  const a=norm(inp);if(!a)return false;
-  const full=norm(canon);
-  if(close(a,full))return true;
-  // drop "and his ..." / "and creole jazz band" style suffixes, accept last name alone
-  const toks=full.split(' ');
-  const last=toks[toks.length-1];
-  const cands=[full.replace(/ (jr)$/,'')];
-  if(last.length>2&&!GENERIC.has(last))cands.push(last);
-  if(/ trio$| quartet$/.test(full))cands.push(full.replace(/ (trio|quartet)$/,''));
-  if(/ creole jazz band$| orchestra$/.test(full))cands.push(full.replace(/ (creole jazz band|orchestra)$/,''));
-  if(canon.startsWith('Original Dixieland'))cands.push('odjb','dixieland jass band');
-  if(canon.startsWith("King Oliver"))cands.push('king oliver','joe oliver');
-  (aka||[]).forEach(x=>cands.push(norm(x)));
-  return cands.some(c=>c&&close(a,c));
-}
-function titleOk(inp,canon,tka){const a=norm(inp);return !!a&&[canon,...(tka||[])].some(t=>close(a,norm(t)))}
+const exact=(inp,canon)=>inp.trim().toLowerCase()===canon.toLowerCase(); // strict: only letter case is ignored
+function artistOk(inp,canon){return exact(inp,canon)}
+function titleOk(inp,canon){return exact(inp,canon)}
 
 // ---------- player ----------
 window.onYouTubeIframeAPIReady=()=>{
