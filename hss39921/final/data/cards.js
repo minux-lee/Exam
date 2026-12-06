@@ -74,7 +74,6 @@ F("lineup",12,"Modern Jazz Quartet — sound","• Milt Jackson's graceful, rela
 
 N("people",12,"Bud Powell|Powell","The most imitated of all bop pianists","One of the first modern jazz piano styles");
 F("people",12,"Bud Powell","• The most {{imitated}} of all bop pianists\n• Served as the {{model::rival;accompanist;critic}} for other pianists");
-F("people",12,"Bud Powell — playing","• Horn-like lines of {{Earl Hines|Hines}} and Nat Cole\n• Plus the florid ideas of {{Art Tatum|Tatum}}");
 F("people",12,"Bud Powell — playing","• {{Speed::Volume;Silence;Humor}} and dexterity: solos almost matched the inventions of Parker and Gillespie");
 
 N("people",12,"Oscar Peterson|Peterson","Tempos so fast that bassists and drummers can barely keep up","Full, orchestral ballad style");
