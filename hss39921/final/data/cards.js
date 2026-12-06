@@ -311,7 +311,6 @@ F("tech",20,"John Coltrane — timbre","• Used {{circular}} breathing and the 
 F("people",20,"John Coltrane — early influences","{{~bebop|bop}} and {{~hard bop}}");
 F("people",20,"John Coltrane — later work","• Embraced {{free}} jazz\n• More open, experimental and {{collective}} improvisation");
 F("tech",20,"John Coltrane — ballads","• An outstanding player of {{slow::fast;atonal;march-like}}, pretty melodies\n• A few deep, full tones that seemed to {{glow::clash;fade;bend}}");
-F("tech",20,"John Coltrane — ballads","• Scalewise lead-ins to dramatically timed {{high}} notes, like {{Johnny Hodges|Hodges}}'s smears");
 N("work",20,"Giant Steps","John Coltrane recording that showcases rapid chord changes and technical mastery");
 N("work",20,"Blue Train","John Coltrane recording that exemplifies hard bop improvising with intricate lines");
 N("work",20,"A Love Supreme","John Coltrane work demonstrating spiritual improvisation and modal development");
