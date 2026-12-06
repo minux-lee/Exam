@@ -114,7 +114,7 @@ F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Versatile sing
 F("people",14,"Sarah Vaughan (compared with Billie Holiday)","• Range: {{wide::narrow;limited;one octave}}, allowing technical feats\n• Rhythm: {{bebop|bop}}-oriented phrasing");
 N("work",14,"Strange Fruit","Protest song against lynching that began as a poem by Abel Meeropol");
 F("work",14,"“Strange Fruit”","A {{protest}} song condemning the {{lynching}} of African Americans in the South");
-F("work",14,"“Strange Fruit” — symbolism","The fruit stands for the lynched {{bodies::voices;children;songs}} of Black people, contrasted with pastoral images of the {{South::North;West;Midwest}}");
+F("work",14,"“Strange Fruit” — symbolism","The fruit stands for the lynched {{bodies::voices;children;songs}} of Black people, contrasted with pastoral images of the South");
 F("work",14,"“Strange Fruit” — impact","Holiday's recording reached a wider {{audience|public}}; one of the earliest and most powerful {{protest}} songs");
 
 /* ===================== Lecture 15 — Contrafact, blues form, scales, Alpert ===================== */
