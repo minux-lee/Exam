@@ -31,10 +31,6 @@ F("tech",11,"Thelonious Monk — tone","• Dark and {{rough::bright;light;sweet
 F("people",11,"Thelonious Monk — comparison","• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington}}\n• Monk's voicings convey more blunt {{starkness::sweetness;lightness;warmth}}");
 F("tech",11,"Thelonious Monk — comping","• Unlike conventional {{bop|bebop}} comping\n• Sets up spaces framed by resounding {{punches::trills;runs;smears}}");
 F("tech",11,"Thelonious Monk — comping","• Often {{stopped::doubled;sped up;softened}} comping for long passages\n• The soloist then had only {{bass and drums|drums and bass::piano and guitar;horns and piano;guitar and vibraphone}}");
-F("people",11,"Thelonious Monk — influences","• {{Stride}} piano technique suggests Fats {{Waller}}");
-F("people",11,"Thelonious Monk — influences","• Horn-like lines recall {{Earl Hines|Hines}}\n• Some voicings suggest {{Ellington|Duke Ellington}}");
-F("people",11,"Thelonious Monk — influenced pianists","• Influenced {{~Cecil Taylor|Taylor}}, {{~Bud Powell|Powell}}, Anthony Davis, Chick Corea and more");
-F("people",11,"Thelonious Monk — influenced pianists","• Influenced Cecil Taylor, Bud Powell, {{~Anthony Davis}}, {{~Chick Corea|Corea}} and more");
 N("work",11,"Straight, No Chaser|Straight No Chaser","Tune made of basically one idea repeated, each time in a different part of the measure with a different ending","Shifting accents over a 12-bar blues");
 F("work",11,"“Straight, No Chaser”","• Basically {{one|1::three;four;twelve}} idea played again and again, each time in a different part of the {{measure|bar}} with a different ending");
 F("work",11,"“Straight, No Chaser”","• Shifting {{accents|accent}} create depth in simplicity\n• Melody is set on the {{12-bar blues|12 bar blues|twelve bar blues}} progression");
@@ -84,32 +80,17 @@ N("lineup",12,"Modern Jazz Quartet|MJQ","Milt Jackson (vibraphone), John Lewis (
 N("lineup",12,"Modern Jazz Quartet|MJQ","Delicate, dignified sound likened to classical chamber music","A cool kind of bebop");
 F("lineup",12,"Modern Jazz Quartet","Vibraphone: {{Milt Jackson|Jackson}}\nPiano: {{John Lewis|Lewis}}");
 F("lineup",12,"Modern Jazz Quartet","Bass: {{Percy Heath|Heath}}\nDrums: {{Connie Kay|Kay}}");
-F("lineup",12,"Modern Jazz Quartet","• Formed by Lewis and three other musicians from {{Dizzy Gillespie|Gillespie}}'s bands\n• First formed as The {{Milt Jackson}} Quartet");
 F("lineup",12,"Modern Jazz Quartet — sound","• Delicate, polished sound likened to classical {{chamber}} music\n• Created a {{cool}} kind of bebop");
 F("lineup",12,"Modern Jazz Quartet — sound","• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light touch and {{understated::explosive;percussive;dense}} melody");
 
 N("people",12,"Bud Powell|Powell","The most imitated of all bop pianists","One of the first modern jazz piano styles");
 F("people",12,"Bud Powell","• The most {{imitated}} of all bop pianists\n• Served as the {{model::rival;accompanist;critic}} for other pianists");
-F("people",12,"Bud Powell — sources","• Crafted the approach from {{Art Tatum|Tatum}}'s");
-F("people",12,"Bud Powell — sources","• Borrowed from {{~Billy Kyle|Kyle}}, Thelonious Monk and {{~Nat Cole|Cole|Nat King Cole}}");
-F("people",12,"Bud Powell — sources","• Borrowed from Billy Kyle, {{Thelonious Monk|Monk}} and Nat Cole");
-F("people",12,"Bud Powell — sources","• Took style and phrases from {{~Charlie Parker|Parker}} and {{~Dizzy Gillespie|Gillespie}}");
-F("people",12,"Bud Powell — playing","• Horn-like lines of {{Earl Hines|Hines}} and Nat Cole\n• Plus the florid ideas of {{Art Tatum|Tatum}}");
 F("people",12,"Bud Powell — playing","• {{Speed::Volume;Silence;Humor}} and dexterity: solos almost matched the inventions of Parker and Gillespie");
 
 N("people",12,"Oscar Peterson|Peterson","Tempos so fast that bassists and drummers can barely keep up","Full, orchestral ballad style");
 F("people",12,"Oscar Peterson","• Extraordinary facility and {{endurance::restraint;sight-reading;patience}}\n• {{Ballad}} style is full and orchestral");
 F("people",12,"Oscar Peterson","• Ballad style is full and {{orchestral}}\n• More {{swing}} feeling than any other bop-era pianist");
-F("people",12,"Oscar Peterson — sources","• Style originates from {{~Nat Cole|Cole}}, {{~Bud Powell|Powell}} and Art Tatum");
-F("people",12,"Oscar Peterson — sources","• Style originates from Nat Cole, Bud Powell and {{Art Tatum|Tatum}}\n• Funky, gospel-flavored figures popularized by {{Horace Silver|Silver}}");
-F("people",12,"Oscar Peterson — trios","• Trios, particularly with bassist {{Ray Brown|Brown}}");
 
-F("people",12,"Bebop-era players","Trombone: {{J.J. Johnson|JJ Johnson|J J Johnson}}\nTenor saxophone: {{Dexter Gordon|Gordon}}, Sonny Stitt, Stan Getz");
-F("people",12,"Bebop-era players","Tenor saxophone: Dexter Gordon, {{~Sonny Stitt|Stitt}}, {{~Stan Getz|Getz}}");
-F("people",12,"Bebop-era players","Big band: {{Woody Herman|Herman}} Band\nSinger: {{Sarah Vaughan|Vaughan}}");
-F("people",12,"Bebop-era bassists","Bass: {{~Oscar Pettiford|Pettiford}}, {{~Charles Mingus|Mingus}}, Ray Brown");
-F("people",12,"Bebop-era bassists","Bass: Oscar Pettiford, Charles Mingus, {{Ray Brown|Brown}}");
-F("people",12,"Bebop-era drummers","Drums: {{~Kenny Clarke|Clarke}}, {{~Max Roach|Roach}}");
 F("genre",12,"Bebop-era rhythm section","The {{~clarinet}} and {{~guitar}} became unimportant and disappeared as rhythm section members");
 
 /* ===================== Lecture 13 — Sarah Vaughan ===================== */
@@ -130,10 +111,6 @@ F("people",13,"Sarah Vaughan — voice color","• Rich, flexible {{timbre|tone}
 F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chromatic}} notes and unexpected {{intervals|interval}}");
 F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
 F("people",13,"Sarah Vaughan — training","• Studied {{~piano}} and {{~organ}}, and sang in a church choir");
-F("people",13,"Sarah Vaughan — career","• Hired as singer and second pianist by the {{Earl Hines|Hines}} Orchestra\n• Then joined singer {{Billy Eckstine|Eckstine}}'s band");
-F("people",13,"Sarah Vaughan — career","• In Eckstine's band met {{~Dizzy Gillespie|Gillespie}} and {{~Charlie Parker|Parker}}, who influenced the singing style");
-F("people",13,"Sarah Vaughan — collaborators","• Sang with {{John Kirby|Kirby}}\n• Recorded with Dizzy Gillespie, {{Tadd Dameron|Dameron}} and Clifford Brown");
-F("people",13,"Sarah Vaughan — collaborators","• Recorded with Dizzy Gillespie, Tadd Dameron and {{Clifford Brown|Brown}}");
 F("work",13,"Sarah Vaughan — early hits","“{{~Nature Boy}}” and “{{~It's Magic}}”");
 F("work",13,"Sarah Vaughan — hits","Later big hit: “{{Broken-Hearted Melody|Broken Hearted Melody}}”");
 F("work",13,"Sarah Vaughan — best-known songs","“It's Magic”, “Broken-Hearted Melody”, “{{~Make Yourself Comfortable}}” and “{{~Send in the Clowns}}”");
@@ -144,7 +121,6 @@ F("work",13,"Sarah Vaughan — with Gillespie and Parker","Recorded the song “
 N("people",14,"Billie Holiday|Holiday","Narrow vocal range used masterfully","Conversational, behind-the-beat delivery","Muted timbre");
 N("people",14,"Billie Holiday|Holiday","Heard and praised by producer John Hammond","Hit with Teddy Wilson");
 N("people",14,"Billie Holiday|Holiday","Recorded the protest song “Strange Fruit”");
-F("people",14,"Billie Holiday — career","• Producer {{John Hammond|Hammond}} heard and praised the voice\n• Collaborations with {{Teddy Wilson|Wilson}} produced a hit");
 N("work",14,"What a Little Moonlight Can Do","Billie Holiday's hit with Teddy Wilson that became a jazz standard");
 F("work",14,"Billie Holiday — hit with Teddy Wilson","The hit that became a jazz standard: “{{What a Little Moonlight Can Do}}”");
 F("tech",14,"Billie Holiday — phrasing","• Stretched words and phrases to create {{swing}} and off-beat timing");
@@ -246,7 +222,6 @@ N("term",16,"Hot","An energetic, intense style of playing");
 /* ===================== Lecture 17 — Chet Baker ===================== */
 N("people",17,"Chet Baker|Baker","Largest initial exposure with the Gerry Mulligan quartet","Played briefly with Charlie Parker");
 N("people",17,"Chet Baker|Baker","Signature sound from a Harmon mute","Lyrical, understated, “less is more”");
-F("people",17,"Chet Baker — exposure","• Played briefly with {{Charlie Parker|Parker}}\n• Largest initial exposure: the {{Gerry Mulligan|Mulligan}} quartet");
 F("people",17,"Chet Baker — core style","• Picks just the right few {{notes}}\n• A {{mellow::tense;fiery;festive}} mood");
 F("people",17,"Chet Baker — core style","• {{Soft::Harsh;Brassy;Piercing}} tone\n• Swings in an {{easy::aggressive;complex;frantic}} way");
 F("people",17,"Chet Baker — core style","• {{Melodic|lyrical::Percussive;Harsh;Abrupt}} ideas over long {{phrases|phrase}}");
@@ -271,13 +246,6 @@ F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm}}
 F("genre",18,"Hard bop — who spread the label","{{~Journalists}} and record {{~companies}}");
 F("genre",18,"Hard bop — why “hard”","A hard-hitting, {{stronger|strong::softer;slower;lighter}} beat; the Jazz Messengers sound {{tougher::softer;lighter;quieter}} than bebop rhythm sections");
 F("genre",18,"Hard bop — who created it","{{African-American|African American|black}} musicians who grew up with bop and {{rhythm and blues|R&B|r and b}}");
-F("people",18,"Hard bop musicians","{{~Clifford Brown|Brown}}, {{~Max Roach|Roach}}, Sonny Rollins, Art Blakey, Horace Silver, Jackie McLean, J.J. Johnson");
-F("people",18,"Hard bop musicians","Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins}}, {{~Art Blakey|Blakey}}, Horace Silver, Jackie McLean, J.J. Johnson");
-F("people",18,"Hard bop musicians","Clifford Brown, Max Roach, Sonny Rollins, Art Blakey, {{~Horace Silver|Silver}}, {{~Jackie McLean|McLean}}, J.J. Johnson");
-F("people",18,"Hard bop musicians","{{~J.J. Johnson|JJ Johnson|J J Johnson}}, {{~Benny Golson|Golson}}, Oliver Nelson, Wayne Shorter, Lee Morgan, Miles Davis, Jimmy Smith, Wes Montgomery");
-F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, {{~Oliver Nelson|Nelson}}, {{~Wayne Shorter|Shorter}}, Lee Morgan, Miles Davis, Jimmy Smith, Wes Montgomery");
-F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, {{~Lee Morgan|Morgan}}, {{~Miles Davis|Davis}}, Jimmy Smith, Wes Montgomery");
-F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, Lee Morgan, Miles Davis, {{~Jimmy Smith|Smith}}, {{~Wes Montgomery|Montgomery}}");
 N("genre",18,"Soul Jazz","Earthy, bluesy melodic concept with repetitive, dance-like rhythms");
 F("genre",18,"Soul jazz","An {{earthy}}, bluesy melodic concept and repetitive, {{dance}}-like rhythms");
 F("genre",18,"Soul jazz — relation","Some listeners equate it with funky {{hard bop}}; many musicians do not see the two as {{continuous::opposed;popular;melodic}}");
@@ -291,12 +259,6 @@ F("genre",18,"Cool vs Hard bop — tone texture","Cool: {{soft}}\nHard bop: {{ra
 F("genre",18,"Cool vs Hard bop — melodic conception","Cool: {{simple}}\nHard bop: {{complex}}");
 F("genre",18,"Cool vs Hard bop — overall character","Cool: {{relaxed}}, cool\nHard bop: hard-driving, {{fiery}}");
 F("genre",18,"Cool vs Hard bop — overall character","The darker style is {{hard-driving|hard driving::relaxed;understated;laid-back}} and fiery");
-F("genre",18,"Cool — principal influences","{{~swing}} and {{~bebop|bop}}");
-F("genre",18,"Dark, heavy, raw style — principal influence","Its single entry in the comparison table is {{bebop::swing;ragtime;stride}}");
-F("people",18,"Alto saxophone styles","Cool: {{Lee Konitz|Konitz}}\nHard bop: {{Charlie Parker|Parker}}");
-F("people",18,"Trumpet styles","Cool: {{Miles Davis|Davis}}");
-F("people",18,"Hard bop trumpet styles","{{~Dizzy Gillespie|Gillespie}}, {{~Fats Navarro|Navarro}}, Miles Davis");
-F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis}}");
 
 N("people",18,"Wes Montgomery|Montgomery","Plucked with the thumb instead of a pick","Extensive use of octaves");
 N("tech",18,"Thumb Picking|Thumb picking technique","Plucking without a pick for a warm, mellow tone with a softer attack");
@@ -333,14 +295,7 @@ N("people",19,"Miles Davis|Davis","Trumpeter of the septet with John Scofield an
 N("people",19,"Miles Davis|Davis","Trumpeter of the group with guitarists Carlos Santana and Robben Ford");
 F("people",19,"Miles Davis — role","• Recorded and promoted several styles before they became {{trends|trend::standards;records;classics}}");
 F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
-F("people",19,"Miles Davis — trumpet style","• First evident in {{Charlie Parker|Parker}}'s band\n• Influenced {{cool}} jazz and hard bop trumpeters");
-F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong}} and Lester Young had");
-F("people",19,"Miles Davis — recordings as models","• Like the recordings of Louis Armstrong and {{Lester Young|Young}} for earlier players");
-F("people",19,"Miles Davis — changed trumpet style","• Later basis for {{~Wynton Marsalis|Marsalis}}, {{~Terence Blanchard|Blanchard}} and Wallace Roney");
-F("people",19,"Miles Davis — changed trumpet style","• Later basis for Wynton Marsalis, Terence Blanchard and {{Wallace Roney|Roney}}");
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
-F("work",19,"“Birth of the Cool” sessions","• Combined {{Gil Evans|Evans}}'s orchestration style with cool instrumental styles");
-F("work",19,"“Birth of the Cool” sessions","• Cool styles of {{~Gerry Mulligan|Mulligan}}, {{~Lee Konitz|Konitz}} and Davis");
 N("work",19,"Kind of Blue","Miles Davis album that pioneered modal jazz");
 F("work",19,"Miles Davis — modal jazz album","{{Kind of Blue}}");
 F("work",19,"Miles Davis — fusion albums","{{~In a Silent Way}} and {{~Bitches Brew}}");
@@ -396,7 +351,6 @@ F("tech",20,"John Coltrane — techniques","• Sheets of sound and sheets of {{
 F("tech",20,"John Coltrane — harmony","• Chord {{substitutions|substitution}} and complex {{modulations|modulation}}");
 F("tech",20,"John Coltrane — tonality","• Moved through multiple {{tonal}} centers");
 F("tech",20,"John Coltrane — timbre","• Used {{circular}} breathing and the {{soprano}} saxophone");
-F("people",20,"John Coltrane — early influences","{{~bebop|bop}} and {{~hard bop}}");
 F("people",20,"John Coltrane — later work","• Embraced {{free}} jazz\n• More open, experimental and {{collective}} improvisation");
 F("tech",20,"John Coltrane — ballads","• An outstanding player of {{slow::fast;atonal;march-like}}, pretty melodies\n• A few deep, full tones that seemed to {{glow::clash;fade;bend}}");
 F("tech",20,"John Coltrane — ballads","• Scalewise lead-ins to dramatically timed {{high}} notes, like {{Johnny Hodges|Hodges}}'s smears");
@@ -456,8 +410,6 @@ F("people",20,"Ornette Coleman — instruments","Saxophone, {{~violin|violinist}
 F("people",20,"Ornette Coleman — status","Principal founder of {{free}} jazz");
 N("work",20,"Free Jazz: A Collective Improvisation|Free Jazz","The Ornette Coleman album that gave the genre its name");
 F("work",20,"Ornette Coleman — album behind a genre name","{{Free Jazz: A Collective Improvisation|Free Jazz}}");
-F("lineup",20,"Ornette Coleman's own group","{{~Ed Blackwell|Blackwell}}, {{~Don Cherry|Cherry}}, Charlie Haden, Billy Higgins");
-F("lineup",20,"Ornette Coleman's own group","Ed Blackwell, Don Cherry, {{~Charlie Haden|Haden}}, {{~Billy Higgins|Higgins}}");
 N("lineup",20,"Ornette Coleman's group|Coleman group|Ornette Coleman","Ed Blackwell, Don Cherry, Charlie Haden, Billy Higgins");
 F("work",20,"Ornette Coleman — controversial album","{{The Shape of Jazz to Come|Shape of Jazz to Come}}");
 F("people",20,"Ornette Coleman — playing","Often dispensed with chord and harmony based playing for a jarring, {{free::formal;written;restrained}} approach");
