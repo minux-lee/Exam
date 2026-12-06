@@ -34,7 +34,7 @@ F("tech",11,"Thelonious Monk — comping","• Often {{stopped::doubled;sped up;
 F("people",11,"Thelonious Monk — influences","• {{Stride}} piano technique suggests Fats Waller");
 N("work",11,"Straight, No Chaser|Straight No Chaser","Tune made of basically one idea repeated, each time in a different part of the measure with a different ending","Shifting accents over a 12-bar blues");
 F("work",11,"“Straight, No Chaser”","• Basically {{one|1::three;four;twelve}} idea played again and again, each time in a different part of the {{measure|bar}} with a different ending");
-F("work",11,"“Straight, No Chaser”","• Shifting {{accents|accent}} create depth in simplicity\n• Melody is set on the {{12-bar blues|12 bar blues|twelve bar blues}} progression");
+F("work",11,"“Straight, No Chaser”","• Shifting {{accents|accent::melodies;tempos;keys}} create depth in simplicity\n• Melody is set on the {{12-bar blues|12 bar blues|twelve bar blues::32-bar AABA form;16-bar blues;rhythm changes}} progression");
 
 /* ===================== Lecture 12 — Terms, bebop musicians ===================== */
 N("term",12,"Harmony","Two or more notes played together");
@@ -390,6 +390,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "work|“Straight, No Chaser”|• Shifting {{accents|accent}} create depth in simplicity\n• Melody is set on the ":"work|“Straight, No Chaser”|• Shifting {{accents|accent::melodies;tempos;keys}} create depth in simplicity\n•",
   "tech|Miles Davis — phrasing|• Mastered {{~silence}} and {{~space}}":"tech|Miles Davis — phrasing|• Mastered {{~silence::speed;volume;vibrato}} and {{~space::speed;volume;vibrato}}",
   "genre|Free jazz — group size|Usually small groups or individuals, though free jazz {{big bands|big band}} hav":"genre|Free jazz — group size|Usually {{small::large;mixed;amateur}} groups or individuals, though free jazz b",
   "people|Miles Davis — recordings|• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Arm":"people|Miles Davis — recordings|• Served as {{textbooks|textbook::warm-ups;souvenirs;background music}} for mode",
