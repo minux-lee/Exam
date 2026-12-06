@@ -278,7 +278,7 @@ N("genre",19,"Jazz Fusion|Fusion|Jazz-Rock Fusion|Jazz Rock","Blends jazz with r
 F("genre",19,"Davis's fusion — ingredients","Modal jazz + {{~rock}} + {{~funk}} music");
 F("genre",19,"Fusion — blend","Jazz with rock, funk and {{electronic}} music");
 F("tech",19,"Miles Davis — tone","• Smooth, mellow, muted sound, often through a {{Harmon}} mute");
-F("tech",19,"Miles Davis — phrasing","• Mastered {{~silence}} and {{~space}}");
+F("tech",19,"Miles Davis — phrasing","• Mastered {{~silence::speed;volume;vibrato}} and {{~space::speed;volume;vibrato}}");
 F("tech",19,"Miles Davis — melody","• {{Sparse::Dense;Rapid;Loud}} yet melodic lines: simplicity over technical complexity");
 F("people",19,"Miles Davis — evolution of style","{{bebop|bop}} → modal jazz → avant-garde and {{fusion|jazz fusion}}");
 F("tech",19,"Miles Davis — interaction","• Improvisations featured {{call-and-response|call and response}} with the {{rhythm}} section");
