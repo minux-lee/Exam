@@ -31,15 +31,10 @@ F("tech",11,"Thelonious Monk — tone","• Dark and {{rough::bright;light;sweet
 F("people",11,"Thelonious Monk — comparison","• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington}}\n• Monk's voicings convey more blunt {{starkness::sweetness;lightness;warmth}}");
 F("tech",11,"Thelonious Monk — comping","• Unlike conventional {{bop|bebop}} comping\n• Sets up spaces framed by resounding {{punches::trills;runs;smears}}");
 F("tech",11,"Thelonious Monk — comping","• Often {{stopped::doubled;sped up;softened}} comping for long passages\n• The soloist then had only {{bass and drums|drums and bass::piano and guitar;horns and piano;guitar and vibraphone}}");
-F("people",11,"Thelonious Monk — influences","• {{Stride}} piano technique suggests Fats {{Waller}}");
-F("people",11,"Thelonious Monk — influences","• Horn-like lines recall {{Earl Hines|Hines}}\n• Some voicings suggest {{Ellington|Duke Ellington}}");
-F("people",11,"Thelonious Monk — influenced pianists","• Influenced {{~Cecil Taylor|Taylor}}, {{~Bud Powell|Powell}}, Anthony Davis, Chick Corea and more");
-F("people",11,"Thelonious Monk — influenced pianists","• Influenced Cecil Taylor, Bud Powell, {{~Anthony Davis}}, {{~Chick Corea|Corea}} and more");
+F("people",11,"Thelonious Monk — influences","• {{Stride}} piano technique suggests Fats Waller");
 N("work",11,"Straight, No Chaser|Straight No Chaser","Tune made of basically one idea repeated, each time in a different part of the measure with a different ending","Shifting accents over a 12-bar blues");
 F("work",11,"“Straight, No Chaser”","• Basically {{one|1::three;four;twelve}} idea played again and again, each time in a different part of the {{measure|bar}} with a different ending");
 F("work",11,"“Straight, No Chaser”","• Shifting {{accents|accent}} create depth in simplicity\n• Melody is set on the {{12-bar blues|12 bar blues|twelve bar blues}} progression");
-F("work",11,"Jazz standards by the pianist-composer of Lecture 11","“Straight, No Chaser”, “Round Midnight”, “{{~Well, You Needn't|Well You Needn't}}” and “{{~Blue Monk}}”");
-F("work",11,"Jazz standards by Thelonious Monk","“{{~Straight, No Chaser|Straight No Chaser}}”, “{{~Round Midnight|'Round Midnight}}”, “Well, You Needn't”");
 
 /* ===================== Lecture 12 — Terms, bebop musicians ===================== */
 N("term",12,"Harmony","Two or more notes played together");
@@ -131,13 +126,9 @@ F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chr
 F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
 F("people",13,"Sarah Vaughan — training","• Studied {{~piano}} and {{~organ}}, and sang in a church choir");
 F("people",13,"Sarah Vaughan — career","• Hired as singer and second pianist by the {{Earl Hines|Hines}} Orchestra\n• Then joined singer {{Billy Eckstine|Eckstine}}'s band");
-F("people",13,"Sarah Vaughan — career","• In Eckstine's band met {{~Dizzy Gillespie|Gillespie}} and {{~Charlie Parker|Parker}}, who influenced the singing style");
 F("people",13,"Sarah Vaughan — collaborators","• Sang with {{John Kirby|Kirby}}\n• Recorded with Dizzy Gillespie, {{Tadd Dameron|Dameron}} and Clifford Brown");
 F("people",13,"Sarah Vaughan — collaborators","• Recorded with Dizzy Gillespie, Tadd Dameron and {{Clifford Brown|Brown}}");
-F("work",13,"Sarah Vaughan — early hits","“{{~Nature Boy}}” and “{{~It's Magic}}”");
 F("work",13,"Sarah Vaughan — hits","Later big hit: “{{Broken-Hearted Melody|Broken Hearted Melody}}”");
-F("work",13,"Sarah Vaughan — best-known songs","“It's Magic”, “Broken-Hearted Melody”, “{{~Make Yourself Comfortable}}” and “{{~Send in the Clowns}}”");
-F("work",13,"Sarah Vaughan — best-known songs","“It's Magic”, “Make Yourself Comfortable”, “Send in the Clowns”, “{{Misty}}”");
 F("work",13,"Sarah Vaughan — with Gillespie and Parker","Recorded the song “{{Lover Man}}” together");
 
 /* ===================== Lecture 14 — Billie Holiday ===================== */
@@ -200,7 +191,6 @@ F("theory",15,"Dorian bebop scale","Dorian + {{major 7|major 7th|major seventh}}
 F("theory",15,"A Dorian bebop scale","Notes: {{A B C D E F# G G#|A B C D E F♯ G G♯}}");
 N("people",15,"Herb Alpert|Alpert","The only musician with a Billboard Hot 100 No. 1 both as a vocalist and as an instrumentalist");
 F("people",15,"Herb Alpert","• Reached No. 1 both as a {{~vocalist|singer}} and as an {{~instrumentalist}}");
-F("work",15,"Herb Alpert — two No. 1 songs","Instrumental: “{{Rise}}”\nVocal: “{{This Guy's in Love with You|This Guy's in Love}}”");
 N("work",15,"Rise","Herb Alpert's No. 1 as an instrumentalist");
 N("work",15,"This Guy's in Love with You|This Guy's in Love","Herb Alpert's No. 1 as a vocalist");
 
@@ -316,8 +306,6 @@ F("people",18,"Sonny Rollins — tone","• American {{tenor}} saxophonist\n• 
 F("tech",18,"Sonny Rollins — solos","• Combine melodic development, {{rhythmic|rhythm::visual;vocal;formal}} vitality and {{harmonic|harmony::theatrical;lyrical;electronic}} sophistication");
 F("tech",18,"Sonny Rollins — building solos","• Builds solos from short, memorable {{motifs|motif}}\n• Master of {{silence|space}}");
 F("tech",18,"Sonny Rollins — repetition","• Revisits and {{varies::abandons;doubles;slows}} motifs: logical and engaging");
-F("work",18,"Sonny Rollins — standards","“{{~St. Thomas|Saint Thomas}}”, “{{~Oleo}}”, “Doxy”, “Airegin”");
-F("work",18,"Sonny Rollins — standards","“St. Thomas”, “Oleo”, “{{~Doxy}}”, “{{~Airegin}}”");
 
 N("term",18,"Funky","A groove-based style within hard bop, influenced by gospel and soul");
 N("term",18,"Solo","A section where a single musician improvises");
@@ -333,7 +321,7 @@ N("people",19,"Miles Davis|Davis","Trumpeter of the septet with John Scofield an
 N("people",19,"Miles Davis|Davis","Trumpeter of the group with guitarists Carlos Santana and Robben Ford");
 F("people",19,"Miles Davis — role","• Recorded and promoted several styles before they became {{trends|trend::standards;records;classics}}");
 F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
-F("people",19,"Miles Davis — trumpet style","• First evident in {{Charlie Parker|Parker}}'s band\n• Influenced {{cool}} jazz and hard bop trumpeters");
+F("people",19,"Miles Davis — trumpet style","• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop trumpeters");
 F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong}} and Lester Young had");
 F("people",19,"Miles Davis — recordings as models","• Like the recordings of Louis Armstrong and {{Lester Young|Young}} for earlier players");
 F("people",19,"Miles Davis — changed trumpet style","• Later basis for {{~Wynton Marsalis|Marsalis}}, {{~Terence Blanchard|Blanchard}} and Wallace Roney");
@@ -464,7 +452,6 @@ F("people",20,"Ornette Coleman — playing","Often dispensed with chord and harm
 F("lineup",20,"Ornette Coleman — later group","{{Prime Time}}, which explored {{funk}}");
 F("tech",20,"Ornette Coleman — concept","{{Harmolodic|Harmolodics}} music: one's own logic expressed in sound, producing a sensation of {{unison}}");
 N("tech",20,"Harmolodics|Harmolodic|Harmolodic music","Ornette Coleman's concept: one's own logic expressed in sound, producing a sensation of unison");
-F("work",20,"Ornette Coleman — genre standards","“{{~Broadway Blues}}” and “{{~Lonely Woman}}”");
 
 N("people",20,"Cecil Taylor|Taylor","Emphasizes textures rather than musical lines","No modern jazz swing feeling");
 N("people",20,"Cecil Taylor|Taylor","Pianist whose style is a major alternative to mainstream modern jazz");
@@ -479,4 +466,6 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "people|Thelonious Monk — influences|• {{Stride}} piano technique suggests Fats {{Waller}}":"people|Thelonious Monk — influences|• {{Stride}} piano technique suggests Fats Waller",
+  "people|Miles Davis — trumpet style|• First evident in {{Charlie Parker|Parker}}'s band\n• Influenced {{cool}} jazz a":"people|Miles Davis — trumpet style|• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop",
 };
