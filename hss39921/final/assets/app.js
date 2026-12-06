@@ -100,7 +100,7 @@ function rows(host,group,head,keys,set,keyOf,nameOf,listOf){
         `${bar(t)}<span class="num">${t.done}/${t.total}</span><span class="acc">${accText(t.c,t.n)}</span></button>`;}).join("");
   host.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=keys[+b.dataset.i];if(set.has(k))set.delete(k);else set.add(k);renderSetup();});}
 function scopeLabel(){const p=[];
-  if(F.must)p.push("필수 50제");
+  if(F.must)p.push("필수 "+MUSTSET.size+"제");
   if(F.lecs.size)p.push([...F.lecs].sort((a,b)=>a-b).map(LECNAME).join(", "));
   if(F.cats.size)p.push([...F.cats].map(c=>CAT[c].label).join(", "));
   if(F.status!=="all")p.push(STATUS.find(s=>s[0]===F.status)[1]);
