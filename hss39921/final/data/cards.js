@@ -242,7 +242,6 @@ F("genre",18,"Cool vs Hard bop — overall character","Cool: {{relaxed}}, cool\n
 F("genre",18,"Cool vs Hard bop — overall character","The darker style is {{hard-driving|hard driving::relaxed;understated;laid-back}} and fiery");
 F("genre",18,"Cool — principal influences","{{~swing}} and {{~bebop|bop}}");
 F("genre",18,"Dark, heavy, raw style — principal influence","Its single entry in the comparison table is {{bebop::swing;ragtime;stride}}");
-F("people",18,"Alto saxophone styles","Cool: {{Lee Konitz|Konitz}}\nHard bop: {{Charlie Parker|Parker}}");
 F("people",18,"Trumpet styles","Cool: {{Miles Davis|Davis}}");
 F("people",18,"Hard bop trumpet styles","{{~Dizzy Gillespie|Gillespie}}, {{~Fats Navarro|Navarro}}, Miles Davis");
 F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis}}");
