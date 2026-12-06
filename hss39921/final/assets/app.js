@@ -76,11 +76,12 @@ const LECTITLE={11:"Thelonious Monk",12:"Music Terms · Bebop Musicians",13:"Sar
   15:"Contrafact · Blues Form · Scales",16:"Cool Jazz · Jazz Slang",17:"Chet Baker",18:"Hard Bop · Montgomery · Rollins",
   19:"Miles Davis",20:"Coltrane · Avant-Garde · Free Jazz"};
 const lecKey=LECNAME;
-const F={cats:new Set(),lecs:new Set(),status:"all"};
+const F={cats:new Set(),lecs:new Set(),status:"all",must:false};
+const MUSTSET=new Set(MUST.map(resolveId)); // the 50 must-do cards (see MUST in cards.js)
 const $=id=>document.getElementById(id);
 const STATUS=[["all","전체"],["new","안 푼 것"],["weak","약점"],["notm","외움 제외"],["mastered","외운 것"]];
 const LEN=()=>P.settings.len||9999; // default: all
-const inScope=it=>(!F.cats.size||F.cats.has(it.cat))&&(!F.lecs.size||F.lecs.has(it.lec));
+const inScope=it=>(!F.must||MUSTSET.has(it.id))&&(!F.cats.size||F.cats.has(it.cat))&&(!F.lecs.size||F.lecs.has(it.lec));
 const inStatus=(it,v)=>v==="all"||(v==="notm"?statusOf(it.id)!=="mastered":statusOf(it.id)===v);
 const matches=()=>ITEMS.filter(it=>inScope(it)&&inStatus(it,F.status));
 function tally(list){const t={mastered:0,learning:0,weak:0,new:0,total:list.length,n:0,c:0};
@@ -99,6 +100,7 @@ function rows(host,group,head,keys,set,keyOf,nameOf,listOf){
         `${bar(t)}<span class="num">${t.done}/${t.total}</span><span class="acc">${accText(t.c,t.n)}</span></button>`;}).join("");
   host.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=keys[+b.dataset.i];if(set.has(k))set.delete(k);else set.add(k);renderSetup();});}
 function scopeLabel(){const p=[];
+  if(F.must)p.push("필수 50제");
   if(F.lecs.size)p.push([...F.lecs].sort((a,b)=>a-b).map(LECNAME).join(", "));
   if(F.cats.size)p.push([...F.cats].map(c=>CAT[c].label).join(", "));
   if(F.status!=="all")p.push(STATUS.find(s=>s[0]===F.status)[1]);
@@ -123,6 +125,10 @@ function renderResume(){
 function renderSetup(){
   const focused=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
   renderStats();renderResume();
+  {const mt=tally(ITEMS.filter(i=>MUSTSET.has(i.id))),b=document.createElement("button");b.type="button";b.dataset.f="set:must";
+    b.className="chip"+(F.must?" on":"");b.setAttribute("aria-pressed",F.must);
+    b.innerHTML=`⭐ 필수 ${mt.total}제<em>${mt.done}/${mt.total} 풀어봄 · 외움 ${mt.mastered}</em>`;
+    b.onclick=()=>{F.must=!F.must;renderSetup();};$("fSet").innerHTML="";$("fSet").appendChild(b);}
   const scoped=ITEMS.filter(inScope);
   chips($("fStatus"),"st",STATUS.map(([v,l])=>[v,`${l}<em>${scoped.filter(i=>inStatus(i,v)).length}</em>`]),F.status,v=>{F.status=v;renderSetup();});
   const lecs=[...new Set(ITEMS.map(i=>i.lec))].sort((a,b)=>a-b);
