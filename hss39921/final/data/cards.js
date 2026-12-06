@@ -70,11 +70,8 @@ F("genre",12,"Third Stream","Mixes classical instrumentation and forms with jazz
 
 N("lineup",12,"Modern Jazz Quartet|MJQ","Milt Jackson (vibraphone), John Lewis (piano), Percy Heath (bass), Connie Kay (drums)");
 N("lineup",12,"Modern Jazz Quartet|MJQ","Delicate, dignified sound likened to classical chamber music","A cool kind of bebop");
-F("lineup",12,"Modern Jazz Quartet","Vibraphone: {{Milt Jackson|Jackson}}\nPiano: {{John Lewis|Lewis}}");
-F("lineup",12,"Modern Jazz Quartet","Bass: {{Percy Heath|Heath}}\nDrums: {{Connie Kay|Kay}}");
-F("lineup",12,"Modern Jazz Quartet","• Formed by Lewis and three other musicians from {{Dizzy Gillespie|Gillespie}}'s bands\n• First formed as The {{Milt Jackson}} Quartet");
 F("lineup",12,"Modern Jazz Quartet — sound","• Delicate, polished sound likened to classical {{chamber}} music\n• Created a {{cool}} kind of bebop");
-F("lineup",12,"Modern Jazz Quartet — sound","• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light touch and {{understated::explosive;percussive;dense}} melody");
+F("lineup",12,"Modern Jazz Quartet — sound","• Milt Jackson's graceful, relaxed style meshed with Lewis's light touch and {{understated::explosive;percussive;dense}} melody");
 
 N("people",12,"Bud Powell|Powell","The most imitated of all bop pianists","One of the first modern jazz piano styles");
 F("people",12,"Bud Powell","• The most {{imitated}} of all bop pianists\n• Served as the {{model::rival;accompanist;critic}} for other pianists");
@@ -86,12 +83,6 @@ F("people",12,"Oscar Peterson","• Extraordinary facility and {{endurance::rest
 F("people",12,"Oscar Peterson","• Ballad style is full and {{orchestral}}\n• More {{swing}} feeling than any other bop-era pianist");
 F("people",12,"Oscar Peterson — trios","• Trios, particularly with bassist {{Ray Brown|Brown}}");
 
-F("people",12,"Bebop-era players","Trombone: {{J.J. Johnson|JJ Johnson|J J Johnson}}\nTenor saxophone: {{Dexter Gordon|Gordon}}, Sonny Stitt, Stan Getz");
-F("people",12,"Bebop-era players","Tenor saxophone: Dexter Gordon, {{~Sonny Stitt|Stitt}}, {{~Stan Getz|Getz}}");
-F("people",12,"Bebop-era players","Big band: {{Woody Herman|Herman}} Band\nSinger: {{Sarah Vaughan|Vaughan}}");
-F("people",12,"Bebop-era bassists","Bass: {{~Oscar Pettiford|Pettiford}}, {{~Charles Mingus|Mingus}}, Ray Brown");
-F("people",12,"Bebop-era bassists","Bass: Oscar Pettiford, Charles Mingus, {{Ray Brown|Brown}}");
-F("people",12,"Bebop-era drummers","Drums: {{~Kenny Clarke|Clarke}}, {{~Max Roach|Roach}}");
 F("genre",12,"Bebop-era rhythm section","The {{~clarinet}} and {{~guitar}} became unimportant and disappeared as rhythm section members");
 
 /* ===================== Lecture 13 — Sarah Vaughan ===================== */
@@ -335,27 +326,14 @@ F("genre",19,"Modal jazz — focus","{{Melody}} and atmosphere: tone color and {
 F("genre",19,"Modal jazz — departure","From {{bebop|bop}}'s rapid harmonic changes toward a relaxed, {{spacious::crowded;percussive;frantic}} sound");
 
 N("lineup",19,"Kind of Blue sessions|Kind of Blue","Davis, Cannonball Adderley, John Coltrane, Bill Evans, Wynton Kelly, Paul Chambers, Jimmy Cobb");
-F("lineup",19,"Kind of Blue sessions","Trumpet and leader: {{Miles Davis|Davis}}");
-F("lineup",19,"Kind of Blue sessions","Alto saxophone: {{Cannonball Adderley|Julian Cannonball Adderley|Adderley|Cannonball}}\nTenor saxophone: {{John Coltrane|Coltrane}}");
-F("lineup",19,"Kind of Blue sessions","Pianos: {{~Bill Evans|Evans}} and {{~Wynton Kelly|Kelly}}");
-F("lineup",19,"Kind of Blue sessions","Double bass: {{Paul Chambers|Chambers}}\nDrums: {{Jimmy Cobb|Cobb}}");
 N("lineup",19,"Miles Davis Septet|Davis Septet","John Scofield (electric guitar), Darryl Jones (bass guitar), Robert Irving III (keyboards), Steve Thornton (percussion)");
-F("lineup",19,"Miles Davis Septet","Electric guitar: {{John Scofield|Scofield}}\nBass guitar: {{Darryl Jones|Jones}}");
-F("lineup",19,"Miles Davis Septet","Keyboards: {{Robert Irving III|Robert Irving|Irving}}\nSaxophones: {{Bob Berg|Berg}}");
-F("lineup",19,"Miles Davis Septet","Percussion: {{Steve Thornton|Thornton}}\nDrums: {{Vincent Wilburn Jr.|Vincent Wilburn|Wilburn}}");
 N("lineup",19,"Miles Davis Group|Davis Group","Carlos Santana and Robben Ford (guitars), Adam Holzman (synthesizer), Felton Crews (bass)");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Guitars: {{~Carlos Santana|Santana}} and {{~Robben Ford|Ford}}");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Tenor saxophone: {{Bob Berg|Berg}}\nBass: {{Felton Crews|Crews}}");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Synthesizers: {{~Robert Irving III|Robert Irving|Irving}} and {{~Adam Holzman|Holzman}}");
-F("lineup",19,"Miles Davis Group (two guitarists, two synthesizers)","Drums: {{Vincent Wilburn Jr.|Vincent Wilburn|Wilburn}}\nPercussion: {{Steve Thornton|Thornton}}");
 
 /* ===================== Lecture 20 — Coltrane, avant-garde, free jazz ===================== */
 N("people",20,"John Coltrane|Coltrane","Tenor and soprano saxophonist famous for “sheets of sound”");
 N("people",20,"John Coltrane|Coltrane","Created A Love Supreme and laid the foundation of Spiritual Jazz");
 N("people",20,"John Coltrane|Coltrane","Ballad lead-ins resembling Johnny Hodges's long smears");
 N("lineup",20,"John Coltrane Quartet|Coltrane Quartet","McCoy Tyner (piano), Jimmy Garrison (double bass), Elvin Jones (drums)");
-F("lineup",20,"John Coltrane Quartet","Piano: {{McCoy Tyner|Tyner}}\nDrums: {{Elvin Jones|Jones}}");
-F("lineup",20,"John Coltrane Quartet","Double bass: {{~Jimmy Garrison|Garrison}}, joined on some tracks by {{~Art Davis|Davis}}");
 F("lineup",20,"John Coltrane Quartet — leader","Played {{~tenor}} and {{~soprano}} saxophone");
 F("tech",20,"John Coltrane — virtuosity","• Rapid, complex lines and mastery of many {{scales|scale}}\n• Fast fluid runs and wide {{intervallic|interval}} leaps");
 F("tech",20,"John Coltrane — sound","• Cathedral-like {{overtones|overtone}}");
@@ -426,8 +404,6 @@ F("people",20,"Ornette Coleman — instruments","Saxophone, {{~violin|violinist}
 F("people",20,"Ornette Coleman — status","Principal founder of {{free}} jazz");
 N("work",20,"Free Jazz: A Collective Improvisation|Free Jazz","The Ornette Coleman album that gave the genre its name");
 F("work",20,"Ornette Coleman — album behind a genre name","{{Free Jazz: A Collective Improvisation|Free Jazz}}");
-F("lineup",20,"Ornette Coleman's own group","{{~Ed Blackwell|Blackwell}}, {{~Don Cherry|Cherry}}, Charlie Haden, Billy Higgins");
-F("lineup",20,"Ornette Coleman's own group","Ed Blackwell, Don Cherry, {{~Charlie Haden|Haden}}, {{~Billy Higgins|Higgins}}");
 N("lineup",20,"Ornette Coleman's group|Coleman group|Ornette Coleman","Ed Blackwell, Don Cherry, Charlie Haden, Billy Higgins");
 F("work",20,"Ornette Coleman — controversial album","{{The Shape of Jazz to Come|Shape of Jazz to Come}}");
 F("people",20,"Ornette Coleman — playing","Often dispensed with chord and harmony based playing for a jarring, {{free::formal;written;restrained}} approach");
@@ -448,6 +424,7 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "lineup|Modern Jazz Quartet — sound|• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light t":"lineup|Modern Jazz Quartet — sound|• Milt Jackson's graceful, relaxed style meshed with Lewis's light touch and {{u",
   "term|Consonant|Pitches sound {{pleasant}} together":"term|Consonant|Pitches sound {{pleasant::unpleasant}} together",
   "term|Dissonant|Pitches sound {{unpleasant}} together":"term|Dissonant|Pitches sound {{unpleasant::pleasant}} together",
   "people|Thelonious Monk — influences|• {{Stride}} piano technique suggests Fats {{Waller}}":"people|Thelonious Monk — influences|• {{Stride}} piano technique suggests Fats Waller",
