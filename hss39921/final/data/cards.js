@@ -245,6 +245,10 @@ F("people",18,"Wes Montgomery — phrasing","• Smooth, melodic solos with a st
 
 N("people",18,"Sonny Rollins|Rollins","Tenor saxophonist known for motivic development and silence");
 N("people",18,"Sonny Rollins|Rollins","Composer of “St. Thomas”, “Oleo”, “Doxy” and “Airegin”");
+N("people",18,"Sonny Rollins|Rollins","Strong, robust tone: warm, full and commanding; gritty and soulful");
+N("people",18,"Sonny Rollins|Rollins","Innovative improvisation: complex solos with melodic development, rhythm and harmony");
+N("people",18,"Sonny Rollins|Rollins","Revisits and varies motifs, making solos logical and engaging");
+N("people",18,"Sonny Rollins|Rollins","Versatile: bebop to free jazz, always with a unique voice");
 F("people",18,"Sonny Rollins — tone","• American {{tenor}} saxophonist\n• Warm, full tone, {{gritty::airy;thin;detached}} and soulful");
 F("tech",18,"Sonny Rollins — solos","• Combine melodic development, {{rhythmic|rhythm::visual;vocal;formal}} vitality and {{harmonic|harmony::theatrical;lyrical;electronic}} sophistication");
 F("tech",18,"Sonny Rollins — building solos","• Builds solos from short, memorable {{motifs|motif}}\n• Master of {{silence|space::volume;speed;noise}}");
