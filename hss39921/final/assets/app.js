@@ -74,7 +74,7 @@ function promptOf(it){
 const LECNAME=l=>"L"+l;
 const LECTITLE={11:"Thelonious Monk",12:"Music Terms · Bebop Musicians",13:"Sarah Vaughan",14:"Billie Holiday",
   15:"Contrafact · Blues Form · Scales",16:"Cool Jazz · Jazz Slang",17:"Chet Baker",18:"Hard Bop · Montgomery · Rollins",
-  19:"Miles Davis",20:"Coltrane · Avant-Garde · Free Jazz",21:"Guitar Heroes · Scales · Post-Bop · Acid Jazz"};
+  19:"Miles Davis",20:"Coltrane · Avant-Garde · Free Jazz"};
 const lecKey=LECNAME;
 const F={cats:new Set(),lecs:new Set(),status:"all"};
 const $=id=>document.getElementById(id);
