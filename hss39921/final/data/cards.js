@@ -192,7 +192,6 @@ N("term",16,"Lick","A musical phrase, or a piece of impressive playing");
 N("term",16,"Hot","An energetic, intense style of playing");
 
 /* ===================== Lecture 17 — Chet Baker ===================== */
-N("people",17,"Chet Baker|Baker","Largest initial exposure with the Gerry Mulligan quartet","Played briefly with Charlie Parker");
 N("people",17,"Chet Baker|Baker","Signature sound from a Harmon mute","Lyrical, understated, “less is more”");
 F("people",17,"Chet Baker — core style","• Picks just the right few {{notes}}\n• A {{mellow::tense;fiery;festive}} mood");
 F("people",17,"Chet Baker — core style","• {{Soft::Harsh;Brassy;Piercing}} tone\n• Swings in an {{easy::aggressive;complex;frantic}} way");
