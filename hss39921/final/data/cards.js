@@ -99,7 +99,6 @@ F("tech",13,"Vibrato","A slight, regular fluctuation in {{pitch}} around a centr
 F("people",13,"Sarah Vaughan — voice color","• Rich, flexible {{timbre|tone}}: soft and intimate, powerful and dramatic, or playful");
 F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chromatic}} notes and unexpected {{intervals|interval}}");
 F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
-F("work",13,"Sarah Vaughan — hits","Later big hit: “{{Broken-Hearted Melody|Broken Hearted Melody}}”");
 F("work",13,"Sarah Vaughan — with Gillespie and Parker","Recorded the song “{{Lover Man}}” together");
 
 /* ===================== Lecture 14 — Billie Holiday ===================== */
@@ -107,7 +106,6 @@ N("people",14,"Billie Holiday|Holiday","Narrow vocal range used masterfully","Co
 N("people",14,"Billie Holiday|Holiday","Heard and praised by producer John Hammond","Hit with Teddy Wilson");
 N("people",14,"Billie Holiday|Holiday","Recorded the protest song “Strange Fruit”");
 N("work",14,"What a Little Moonlight Can Do","Billie Holiday's hit with Teddy Wilson that became a jazz standard");
-F("work",14,"Billie Holiday — hit with Teddy Wilson","The hit that became a jazz standard: “{{What a Little Moonlight Can Do}}”");
 F("tech",14,"Billie Holiday — phrasing","• Stretched words and phrases to create {{swing}} and off-beat timing");
 F("tech",14,"Billie Holiday — delivery","• {{Syllable-by-syllable|syllable by syllable}} articulation\n• Conversational, {{behind}}-the-beat delivery");
 F("tech",14,"Billie Holiday — tone","• {{Muted}} timbre\n• A lighter {{upper::lower;chest;middle}} range used for contrast");
