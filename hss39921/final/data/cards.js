@@ -85,18 +85,12 @@ F("lineup",12,"Modern Jazz Quartet — sound","• {{Milt Jackson|Jackson}}'s gr
 
 N("people",12,"Bud Powell|Powell","The most imitated of all bop pianists","One of the first modern jazz piano styles");
 F("people",12,"Bud Powell","• The most {{imitated}} of all bop pianists\n• Served as the {{model::rival;accompanist;critic}} for other pianists");
-F("people",12,"Bud Powell — sources","• Crafted the approach from {{Art Tatum|Tatum}}'s");
-F("people",12,"Bud Powell — sources","• Borrowed from {{~Billy Kyle|Kyle}}, Thelonious Monk and {{~Nat Cole|Cole|Nat King Cole}}");
-F("people",12,"Bud Powell — sources","• Borrowed from Billy Kyle, {{Thelonious Monk|Monk}} and Nat Cole");
-F("people",12,"Bud Powell — sources","• Took style and phrases from {{~Charlie Parker|Parker}} and {{~Dizzy Gillespie|Gillespie}}");
 F("people",12,"Bud Powell — playing","• Horn-like lines of {{Earl Hines|Hines}} and Nat Cole\n• Plus the florid ideas of {{Art Tatum|Tatum}}");
 F("people",12,"Bud Powell — playing","• {{Speed::Volume;Silence;Humor}} and dexterity: solos almost matched the inventions of Parker and Gillespie");
 
 N("people",12,"Oscar Peterson|Peterson","Tempos so fast that bassists and drummers can barely keep up","Full, orchestral ballad style");
 F("people",12,"Oscar Peterson","• Extraordinary facility and {{endurance::restraint;sight-reading;patience}}\n• {{Ballad}} style is full and orchestral");
 F("people",12,"Oscar Peterson","• Ballad style is full and {{orchestral}}\n• More {{swing}} feeling than any other bop-era pianist");
-F("people",12,"Oscar Peterson — sources","• Style originates from {{~Nat Cole|Cole}}, {{~Bud Powell|Powell}} and Art Tatum");
-F("people",12,"Oscar Peterson — sources","• Style originates from Nat Cole, Bud Powell and {{Art Tatum|Tatum}}\n• Funky, gospel-flavored figures popularized by {{Horace Silver|Silver}}");
 F("people",12,"Oscar Peterson — trios","• Trios, particularly with bassist {{Ray Brown|Brown}}");
 
 F("people",12,"Bebop-era players","Trombone: {{J.J. Johnson|JJ Johnson|J J Johnson}}\nTenor saxophone: {{Dexter Gordon|Gordon}}, Sonny Stitt, Stan Getz");
@@ -125,9 +119,6 @@ F("people",13,"Sarah Vaughan — voice color","• Rich, flexible {{timbre|tone}
 F("tech",13,"Sarah Vaughan — bebop phrasing","• Complex melodic lines, {{chromatic}} notes and unexpected {{intervals|interval}}");
 F("tech",13,"Sarah Vaughan — improvisation","• Often {{reinterpreted::copied exactly;avoided;shortened}} the original melody\n• Improvisations resembled a saxophone or {{trumpet}} solo");
 F("people",13,"Sarah Vaughan — training","• Studied {{~piano}} and {{~organ}}, and sang in a church choir");
-F("people",13,"Sarah Vaughan — career","• Hired as singer and second pianist by the {{Earl Hines|Hines}} Orchestra\n• Then joined singer {{Billy Eckstine|Eckstine}}'s band");
-F("people",13,"Sarah Vaughan — collaborators","• Sang with {{John Kirby|Kirby}}\n• Recorded with Dizzy Gillespie, {{Tadd Dameron|Dameron}} and Clifford Brown");
-F("people",13,"Sarah Vaughan — collaborators","• Recorded with Dizzy Gillespie, Tadd Dameron and {{Clifford Brown|Brown}}");
 F("work",13,"Sarah Vaughan — hits","Later big hit: “{{Broken-Hearted Melody|Broken Hearted Melody}}”");
 F("work",13,"Sarah Vaughan — with Gillespie and Parker","Recorded the song “{{Lover Man}}” together");
 
@@ -135,7 +126,6 @@ F("work",13,"Sarah Vaughan — with Gillespie and Parker","Recorded the song “
 N("people",14,"Billie Holiday|Holiday","Narrow vocal range used masterfully","Conversational, behind-the-beat delivery","Muted timbre");
 N("people",14,"Billie Holiday|Holiday","Heard and praised by producer John Hammond","Hit with Teddy Wilson");
 N("people",14,"Billie Holiday|Holiday","Recorded the protest song “Strange Fruit”");
-F("people",14,"Billie Holiday — career","• Producer {{John Hammond|Hammond}} heard and praised the voice\n• Collaborations with {{Teddy Wilson|Wilson}} produced a hit");
 N("work",14,"What a Little Moonlight Can Do","Billie Holiday's hit with Teddy Wilson that became a jazz standard");
 F("work",14,"Billie Holiday — hit with Teddy Wilson","The hit that became a jazz standard: “{{What a Little Moonlight Can Do}}”");
 F("tech",14,"Billie Holiday — phrasing","• Stretched words and phrases to create {{swing}} and off-beat timing");
@@ -236,7 +226,6 @@ N("term",16,"Hot","An energetic, intense style of playing");
 /* ===================== Lecture 17 — Chet Baker ===================== */
 N("people",17,"Chet Baker|Baker","Largest initial exposure with the Gerry Mulligan quartet","Played briefly with Charlie Parker");
 N("people",17,"Chet Baker|Baker","Signature sound from a Harmon mute","Lyrical, understated, “less is more”");
-F("people",17,"Chet Baker — exposure","• Played briefly with {{Charlie Parker|Parker}}\n• Largest initial exposure: the {{Gerry Mulligan|Mulligan}} quartet");
 F("people",17,"Chet Baker — core style","• Picks just the right few {{notes}}\n• A {{mellow::tense;fiery;festive}} mood");
 F("people",17,"Chet Baker — core style","• {{Soft::Harsh;Brassy;Piercing}} tone\n• Swings in an {{easy::aggressive;complex;frantic}} way");
 F("people",17,"Chet Baker — core style","• {{Melodic|lyrical::Percussive;Harsh;Abrupt}} ideas over long {{phrases|phrase}}");
