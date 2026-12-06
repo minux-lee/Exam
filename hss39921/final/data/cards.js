@@ -28,7 +28,7 @@ F("tech",11,"Thelonious Monk — piano","• Sparse phrases, pauses and {{abrupt
 F("tech",11,"Thelonious Monk — space","• Deliberately {{sparse::dense;rapid;ornate}} phrases\n• Also uses {{pauses|pause::trills;runs;glissandos}}");
 F("tech",11,"Thelonious Monk — touch","• {{Percussive::Legato;Muted;Delicate}} touch, sometimes sharply articulated\n• Likes the {{lower|low}} register");
 F("tech",11,"Thelonious Monk — tone","• Dark and {{rough::bright;light;sweet}} tone quality\n• Lets notes {{ring::fade quickly;bend;slide}} long after the keys are struck");
-F("people",11,"Thelonious Monk — comparison","• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington}}\n• Monk's voicings convey more blunt {{starkness::sweetness;lightness;warmth}}");
+F("people",11,"Thelonious Monk — comparison","• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington::Count Basie;Fats Waller;Art Tatum}}\n• Monk's voicings convey more blunt {{starkness::sweetness;lightness;warmth}}");
 F("tech",11,"Thelonious Monk — comping","• Unlike conventional {{bop|bebop}} comping\n• Sets up spaces framed by resounding {{punches::trills;runs;smears}}");
 F("tech",11,"Thelonious Monk — comping","• Often {{stopped::doubled;sped up;softened}} comping for long passages\n• The soloist then had only {{bass and drums|drums and bass::piano and guitar;horns and piano;guitar and vibraphone}}");
 F("people",11,"Thelonious Monk — influences","• {{Stride}} piano technique suggests Fats Waller");
@@ -61,7 +61,7 @@ F("theory",12,"Mildly dissonant intervals","{{~major 2nd|major second}}, {{~mino
 F("theory",12,"Strongly dissonant intervals","{{~minor 2nd|minor second}} and {{~major 7th|major seventh}}");
 
 N("people",12,"John Lewis|Lewis","Pianist of the Dizzy Gillespie big band and the Modern Jazz Quartet","Special interest: combining classical music with jazz");
-F("people",12,"John Lewis","• Pianist of the {{Dizzy Gillespie|Gillespie}} big band\n• Pianist of the {{Modern Jazz Quartet|MJQ}}");
+F("people",12,"John Lewis","• Pianist of the {{Dizzy Gillespie|Gillespie::Count Basie;Duke Ellington;Charlie Parker}} big band\n• Pianist of the {{Modern Jazz Quartet|MJQ::Dave Brubeck Quartet;Gerry Mulligan Quartet;Art Blakey's Jazz Messengers}}");
 F("people",12,"John Lewis","• Special interest: {{Third Stream}} music\n• Light touch and a gift for {{understated::explosive;complex;percussive}} melody");
 N("genre",12,"Third Stream|Third Stream music","Idiom combining classical music with jazz","Classical instrumentation and forms + jazz improvisation and swing feeling");
 F("genre",12,"Third Stream","Mixes the instrumentation and forms of {{classical}} music with jazz {{improvisation}} and swing feeling");
@@ -220,13 +220,13 @@ F("genre",18,"Hard bop — features","Improvisation, complex {{rhythmic|rhythm}}
 F("genre",18,"Hard bop — who spread the label","{{~Journalists}} and record {{~companies}}");
 F("genre",18,"Hard bop — why “hard”","A hard-hitting, {{stronger|strong::softer;slower;lighter}} beat; the Jazz Messengers sound {{tougher::softer;lighter;quieter}} than bebop rhythm sections");
 F("genre",18,"Hard bop — who created it","{{African-American|African American|black}} musicians who grew up with bop and {{rhythm and blues|R&B|r and b}}");
-F("people",18,"Hard bop musicians","{{~Clifford Brown|Brown}}, {{~Max Roach|Roach}}, Sonny Rollins, Art Blakey, Horace Silver, Jackie McLean, J.J. Johnson");
-F("people",18,"Hard bop musicians","Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins}}, {{~Art Blakey|Blakey}}, Horace Silver, Jackie McLean, J.J. Johnson");
-F("people",18,"Hard bop musicians","Clifford Brown, Max Roach, Sonny Rollins, Art Blakey, {{~Horace Silver|Silver}}, {{~Jackie McLean|McLean}}, J.J. Johnson");
-F("people",18,"Hard bop musicians","{{~J.J. Johnson|JJ Johnson|J J Johnson}}, {{~Benny Golson|Golson}}, Oliver Nelson, Wayne Shorter, Lee Morgan, Miles Davis, Jimmy Smith, Wes Montgomery");
-F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, {{~Oliver Nelson|Nelson}}, {{~Wayne Shorter|Shorter}}, Lee Morgan, Miles Davis, Jimmy Smith, Wes Montgomery");
-F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, {{~Lee Morgan|Morgan}}, {{~Miles Davis|Davis}}, Jimmy Smith, Wes Montgomery");
-F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, Lee Morgan, Miles Davis, {{~Jimmy Smith|Smith}}, {{~Wes Montgomery|Montgomery}}");
+F("people",18,"Hard bop musicians","{{~Clifford Brown|Brown::Max Roach;Dave Brubeck;Chet Baker}}, {{~Max Roach|Roach::Clifford Brown;Dave Brubeck;Chet Baker}}, Sonny Rollins, Art Blakey, Horace Silver, Jackie McLean, J.J. Johnson");
+F("people",18,"Hard bop musicians","Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins::Art Blakey;Gerry Mulligan;Stan Getz}}, {{~Art Blakey|Blakey::Sonny Rollins;Gerry Mulligan;Stan Getz}}, Horace Silver, Jackie McLean, J.J. Johnson");
+F("people",18,"Hard bop musicians","Clifford Brown, Max Roach, Sonny Rollins, Art Blakey, {{~Horace Silver|Silver::Jackie McLean;Charlie Parker;Bud Powell}}, {{~Jackie McLean|McLean::Horace Silver;Charlie Parker;Bud Powell}}, J.J. Johnson");
+F("people",18,"Hard bop musicians","{{~J.J. Johnson|JJ Johnson|J J Johnson::Benny Golson;Dave Brubeck;Stan Getz}}, {{~Benny Golson|Golson::J.J. Johnson;Dave Brubeck;Stan Getz}}, Oliver Nelson, Wayne Shorter, Lee Morgan, Miles Davis, Jimmy Smith, Wes Montgomery");
+F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, {{~Oliver Nelson|Nelson::Wayne Shorter;Chet Baker;Gerry Mulligan}}, {{~Wayne Shorter|Shorter::Oliver Nelson;Chet Baker;Gerry Mulligan}}, Lee Morgan, Miles Davis, Jimmy Smith, Wes Montgomery");
+F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, {{~Lee Morgan|Morgan::Miles Davis;Charlie Parker;Bud Powell}}, {{~Miles Davis|Davis::Lee Morgan;Charlie Parker;Bud Powell}}, Jimmy Smith, Wes Montgomery");
+F("people",18,"Hard bop musicians","J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, Lee Morgan, Miles Davis, {{~Jimmy Smith|Smith::Wes Montgomery;Dave Brubeck;Chet Baker}}, {{~Wes Montgomery|Montgomery::Jimmy Smith;Dave Brubeck;Chet Baker}}");
 N("genre",18,"Soul Jazz","Earthy, bluesy melodic concept with repetitive, dance-like rhythms");
 F("genre",18,"Soul jazz","An {{earthy}}, bluesy melodic concept and repetitive, {{dance}}-like rhythms");
 F("genre",18,"Soul jazz — relation","Some listeners equate it with funky {{hard bop}}; many musicians do not see the two as {{continuous::opposed;popular;melodic}}");
@@ -242,9 +242,9 @@ F("genre",18,"Cool vs Hard bop — overall character","Cool: {{relaxed}}, cool\n
 F("genre",18,"Cool vs Hard bop — overall character","The darker style is {{hard-driving|hard driving::relaxed;understated;laid-back}} and fiery");
 F("genre",18,"Cool — principal influences","{{~swing}} and {{~bebop|bop}}");
 F("genre",18,"Dark, heavy, raw style — principal influence","Its single entry in the comparison table is {{bebop::swing;ragtime;stride}}");
-F("people",18,"Trumpet styles","Cool: {{Miles Davis|Davis}}");
-F("people",18,"Hard bop trumpet styles","{{~Dizzy Gillespie|Gillespie}}, {{~Fats Navarro|Navarro}}, Miles Davis");
-F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis}}");
+F("people",18,"Trumpet styles","Cool: {{Miles Davis|Davis::Dizzy Gillespie;Fats Navarro;Clifford Brown}}");
+F("people",18,"Hard bop trumpet styles","{{~Dizzy Gillespie|Gillespie::Fats Navarro;Chet Baker;Louis Armstrong}}, {{~Fats Navarro|Navarro::Dizzy Gillespie;Chet Baker;Louis Armstrong}}, Miles Davis");
+F("people",18,"Hard bop trumpet styles","Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis::Chet Baker;Louis Armstrong;Roy Eldridge}}");
 
 N("people",18,"Wes Montgomery|Montgomery","Plucked with the thumb instead of a pick","Extensive use of octaves");
 N("tech",18,"Thumb Picking|Thumb picking technique","Plucking without a pick for a warm, mellow tone with a softer attack");
@@ -280,8 +280,8 @@ N("people",19,"Miles Davis|Davis","Trumpeter of the group with guitarists Carlos
 F("people",19,"Miles Davis — role","• Recorded and promoted several styles before they became {{trends|trend::standards;records;classics}}");
 F("people",19,"Miles Davis — scope","• Defined jazz for {{three|3::one;two;five}} generations of listeners\n• Never limited to one particular {{band}} style");
 F("people",19,"Miles Davis — trumpet style","• First evident in Charlie Parker's band\n• Influenced {{cool}} jazz and hard bop trumpeters");
-F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong}} and Lester Young had");
-F("people",19,"Miles Davis — recordings as models","• Like the recordings of Louis Armstrong and {{Lester Young|Young}} for earlier players");
+F("people",19,"Miles Davis — recordings","• Served as {{textbooks|textbook}} for modern musicians, as those of {{Louis Armstrong|Armstrong::Duke Ellington;Count Basie;Bix Beiderbecke}} and Lester Young had");
+F("people",19,"Miles Davis — recordings as models","• Like the recordings of Louis Armstrong and {{Lester Young|Young::Coleman Hawkins;Charlie Parker;Roy Eldridge}} for earlier players");
 F("people",19,"Miles Davis — changed trumpet style","• Later basis for {{~Wynton Marsalis|Marsalis}}, {{~Terence Blanchard|Blanchard}} and Wallace Roney");
 F("people",19,"Miles Davis — changed trumpet style","• Later basis for Wynton Marsalis, Terence Blanchard and {{Wallace Roney|Roney}}");
 N("work",19,"Birth of the Cool","Sessions joining Gil Evans's orchestration with Gerry Mulligan, Lee Konitz and Miles Davis");
@@ -414,6 +414,18 @@ return CARDS;})();
 // Never delete entries: users who skipped a version are migrated through the whole chain.
 // Use `node quiz-final/idtool.js check` to see which ids changed. Format: "old id": "new id"
 const ALIAS={
+  "people|Thelonious Monk — comparison|• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington}}\n• ":"people|Thelonious Monk — comparison|• Percussive key striking and dark tone resemble {{Ellington|Duke Ellington::Cou",
+  "people|John Lewis|• Pianist of the {{Dizzy Gillespie|Gillespie}} big band\n• Pianist of the {{Moder":"people|John Lewis|• Pianist of the {{Dizzy Gillespie|Gillespie::Count Basie;Duke Ellington;Charlie",
+  "people|Hard bop musicians|{{~Clifford Brown|Brown}}, {{~Max Roach|Roach}}, Sonny Rollins, Art Blakey, Hora":"people|Hard bop musicians|{{~Clifford Brown|Brown::Max Roach;Dave Brubeck;Chet Baker}}, {{~Max Roach|Roach",
+  "people|Hard bop musicians|Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins}}, {{~Art Blakey|Blakey}}, H":"people|Hard bop musicians|Clifford Brown, Max Roach, {{~Sonny Rollins|Rollins::Art Blakey;Gerry Mulligan;S",
+  "people|Hard bop musicians|Clifford Brown, Max Roach, Sonny Rollins, Art Blakey, {{~Horace Silver|Silver}},":"people|Hard bop musicians|Clifford Brown, Max Roach, Sonny Rollins, Art Blakey, {{~Horace Silver|Silver::J",
+  "people|Hard bop musicians|{{~J.J. Johnson|JJ Johnson|J J Johnson}}, {{~Benny Golson|Golson}}, Oliver Nelso":"people|Hard bop musicians|{{~J.J. Johnson|JJ Johnson|J J Johnson::Benny Golson;Dave Brubeck;Stan Getz}}, {",
+  "people|Hard bop musicians|J.J. Johnson, Benny Golson, {{~Oliver Nelson|Nelson}}, {{~Wayne Shorter|Shorter}":"people|Hard bop musicians|J.J. Johnson, Benny Golson, {{~Oliver Nelson|Nelson::Wayne Shorter;Chet Baker;Ge",
+  "people|Hard bop musicians|J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, {{~Lee Morgan|Morgan}}":"people|Hard bop musicians|J.J. Johnson, Benny Golson, Oliver Nelson, Wayne Shorter, {{~Lee Morgan|Morgan::",
+  "people|Trumpet styles|Cool: {{Miles Davis|Davis}}":"people|Trumpet styles|Cool: {{Miles Davis|Davis::Dizzy Gillespie;Fats Navarro;Clifford Brown}}",
+  "people|Hard bop trumpet styles|{{~Dizzy Gillespie|Gillespie}}, {{~Fats Navarro|Navarro}}, Miles Davis":"people|Hard bop trumpet styles|{{~Dizzy Gillespie|Gillespie::Fats Navarro;Chet Baker;Louis Armstrong}}, {{~Fats",
+  "people|Hard bop trumpet styles|Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis}}":"people|Hard bop trumpet styles|Dizzy Gillespie, Fats Navarro, {{Miles Davis|Davis::Chet Baker;Louis Armstrong;R",
+  "people|Miles Davis — recordings as models|• Like the recordings of Louis Armstrong and {{Lester Young|Young}} for earlier ":"people|Miles Davis — recordings as models|• Like the recordings of Louis Armstrong and {{Lester Young|Young::Coleman Hawki",
   "work|“Strange Fruit” — symbolism|The fruit stands for the lynched {{bodies}} of Black people, contrasted with pas":"work|“Strange Fruit” — symbolism|The fruit stands for the lynched {{bodies::voices;children;songs}} of Black peop",
   "people|Sarah Vaughan (compared with Billie Holiday)|• Versatile singer with a powerful, {{flexible}} voice\n• Rich, controlled tone a":"people|Sarah Vaughan (compared with Billie Holiday)|• Versatile singer with a powerful, {{flexible::rigid;thin;narrow}} voice\n• Rich",
   "lineup|Modern Jazz Quartet — sound|• {{Milt Jackson|Jackson}}'s graceful, relaxed style meshed with Lewis's light t":"lineup|Modern Jazz Quartet — sound|• Milt Jackson's graceful, relaxed style meshed with Lewis's light touch and {{u",
