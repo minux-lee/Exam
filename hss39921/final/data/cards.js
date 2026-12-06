@@ -248,7 +248,6 @@ N("tech",18,"Thumb Picking|Thumb picking technique","Plucking without a pick for
 N("tech",18,"Octave Playing|Octaves","Melodies and solos played with the index and middle fingers at once for a full, rich sound");
 F("tech",18,"Wes Montgomery — signature","• Plucked with the {{thumb}} instead of a pick\n• Extensive use of {{octaves|octave}}");
 F("tech",18,"Wes Montgomery — strokes","• {{Down::Up;Rest;Sweep}} strokes for single notes\n• Strokes in both directions for {{chords}} and octaves");
-F("people",18,"Wes Montgomery — origin of the technique","• Developed it for the benefit of the {{neighbors|neighbours}}, not for technical reasons");
 F("tech",18,"Wes Montgomery — thumb picking","• Warm, {{mellow}} tone\n• Softer {{attack}} and greater control");
 F("tech",18,"Wes Montgomery — octave playing","• Uses the {{~index}} and {{~middle}} fingers simultaneously");
 F("tech",18,"Wes Montgomery — harmony and solos","• Innovative chord {{voicings|voicing}} and complex harmonies\n• Integrated melodic {{bass}} lines into solos");
