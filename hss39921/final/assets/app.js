@@ -182,13 +182,30 @@ function renderCard(){
   if(isMC(it)){cur.options=shuffle([it.blanks[0].alts[0],...distractors(it)]);
     h+=`<div class="opts" id="opts">`+cur.options.map((n,i)=>`<button class="opt" data-i="${i}">${i+1}. ${esc(n)}</button>`).join("")+`</div>`;}
   else if(it.kind==="name")h+=`<input type="text" class="blank wide" data-k="0" placeholder="이름 / 용어" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="opts" id="opts" style="margin-top:10px"></div>`;
-  else it.blanks.forEach((b,k)=>{if(!b.opts)return;
-    h+=`<div class="row choice" data-k="${k}"><span class="lbl">보기 ${CIRC[k]}</span>`+shuffle([b.alts[0],...b.opts]).map(o=>`<button class="chip" data-v="${esc(o)}">${esc(o)}</button>`).join("")+`</div>`;});
+  else{ // blanks with choices; order-free blanks that share one pool get a single multi-select row
+    const groups=[],singles=[];
+    it.blanks.forEach((b,k)=>{if(!b.opts)return;
+      if(b.free){const pool=[b.alts[0],...b.opts],key=pool.map(norm).sort().join("|");
+        let g=groups.find(x=>x.key===key);if(!g)groups.push(g={key,pool,ks:[]});g.ks.push(k);}
+      else singles.push(k);});
+    groups.forEach(g=>{if(g.ks.length<2){singles.push(g.ks[0]);g.drop=true;}});
+    const chip=o=>`<button class="chip" data-v="${esc(o)}">${esc(o)}</button>`;
+    singles.sort((a,b)=>a-b).forEach(k=>{const b=it.blanks[k];
+      h+=`<div class="row choice" data-k="${k}"><span class="lbl">보기 ${CIRC[k]}</span>`+shuffle([b.alts[0],...b.opts]).map(chip).join("")+`</div>`;});
+    groups.filter(g=>!g.drop).forEach(g=>{
+      h+=`<div class="row choice multi" data-ks="${g.ks.join(",")}"><span class="lbl">보기 ${g.ks.map(k=>CIRC[k]).join("")} · ${g.ks.length}개 선택</span>`+shuffle(g.pool).map(chip).join("")+`</div>`;});}
   h+=`<div class="ctl" id="ctl"></div><div id="fbHost"></div></div>`;
   $("cardHost").innerHTML=h;
   if(isMC(it))document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i));
   document.querySelectorAll("#cardHost .choice button").forEach(b=>b.onclick=()=>{if(cur.answered)return;
-    const row=b.parentElement,inp=inputs().find(i=>i.dataset.k===row.dataset.k);inp.value=b.dataset.v;
+    const row=b.parentElement;
+    if(row.classList.contains("multi")){ // pick several from one shared pool; they fill the group's blanks in turn
+      const ks=row.dataset.ks.split(",").map(Number);
+      if(b.classList.contains("on"))b.classList.remove("on");
+      else{if(row.querySelectorAll("button.on").length>=ks.length)return;b.classList.add("on");}
+      const on=[...row.querySelectorAll("button.on")].map(x=>x.dataset.v);
+      ks.forEach((k,i)=>{const inp=inputs().find(x=>+x.dataset.k===k);if(inp)inp.value=on[i]||"";});return;}
+    const inp=inputs().find(i=>i.dataset.k===row.dataset.k);inp.value=b.dataset.v;
     row.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));});
   setCtl();const f=document.querySelector("#cardHost input");if(f)f.focus();
   document.querySelectorAll("#cardHost input").forEach((inp,i,all)=>inp.addEventListener("keydown",e=>{
