@@ -68,6 +68,9 @@ button.lr.on,button.lr.on:hover{background:rgba(201,162,39,.2);color:var(--cream
 button.go{padding:12px 28px;font-size:1rem}
 .stat{font-family:var(--mono);font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
 .meta{display:flex;gap:10px;font-family:var(--mono);font-size:.74rem;color:var(--gold-dim);margin-bottom:10px;align-items:center}
+button.star{margin-left:auto;padding:2px 10px;font-size:1.1rem;line-height:1.2;border-radius:14px;color:var(--dim)}
+button.star.on{background:rgba(201,162,39,.2);border-color:var(--gold);color:var(--gold);font-weight:400}
+button.star.on:hover{background:rgba(201,162,39,.3);color:var(--gold)}
 .pill{padding:1px 8px;border-radius:10px;border:1px solid}
 .pill.new{color:var(--dim);border-color:var(--line)}.pill.weak{color:#f0b3ab;border-color:var(--bad)}
 .pill.learning{color:#e9d9a8;border-color:var(--gold)}.pill.mastered{color:#b9d39d;border-color:var(--ok)}

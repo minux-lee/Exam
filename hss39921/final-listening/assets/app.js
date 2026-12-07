@@ -30,11 +30,13 @@ function record(id,res){const s=P.items[id]||(P.items[id]={n:0,c:0,streak:0});
 
 /* ============ setup view ============ */
 const F={lecs:new Set(),arts:new Set(),status:"all"};
-const STATUS=[["all","전체"],["new","안 푼 것"],["weak","약점"],["notm","외움 제외"],["mastered","외운 것"]];
+const STATUS=[["all","전체"],["new","안 푼 것"],["weak","약점"],["notm","외움 제외"],["mastered","외운 것"],["fav","⭐ 즐겨찾기"]];
 const LEN=()=>P.settings.len||9999;
 const CLIP=()=>P.settings.clip||0;
 const inScope=s=>(!F.lecs.size||F.lecs.has(s.lecture))&&(!F.arts.size||F.arts.has(s.artist));
-const inStatus=(s,v)=>v==="all"||(v==="notm"?statusOf(s.id)!=="mastered":statusOf(s.id)===v);
+const isFav=id=>!!(P.favs&&P.favs[id]);
+function toggleFav(id){P.favs=P.favs||{};if(P.favs[id])delete P.favs[id];else P.favs[id]=1;save();}
+const inStatus=(s,v)=>v==="all"||(v==="fav"?isFav(s.id):v==="notm"?statusOf(s.id)!=="mastered":statusOf(s.id)===v);
 const matches=()=>SONGS.filter(s=>inScope(s)&&inStatus(s,F.status));
 function tally(list){const t={mastered:0,learning:0,weak:0,new:0,total:list.length,n:0,c:0};
   list.forEach(s=>{t[statusOf(s.id)]++;const p=P.items[s.id];if(p){t.n+=p.n;t.c+=p.c;}});t.done=t.total-t.new;return t;}
@@ -151,6 +153,7 @@ function nextCard(){
   if(S.i>=S.queue.length)return S.study?goHome():summary();
   const s=S.queue[S.i];cur={s,answered:false,shown:false};
   persist();updateStat();
+  setFavBtn();
   const st=S.study?"":statusOf(s.id);
   $("mSt").className="pill "+st;$("mSt").textContent=st;$("mSt").hidden=!st;
   $("fbHost").innerHTML="";$("next").hidden=true;
@@ -159,6 +162,8 @@ function nextCard(){
   if(S.study){$("showAns").textContent="정답 보기";$("prev").disabled=S.i===0;$("snext").textContent=S.i+1<S.queue.length?"다음 →":"끝내기";}
   loadSong(s);
   if(!S.study)$("artist").focus();}
+function setFavBtn(){const f=cur&&isFav(cur.s.id);$("fav").classList.toggle("on",!!f);$("fav").textContent=f?"★":"☆";$("fav").setAttribute("aria-pressed",!!f);}
+$("fav").onclick=()=>{if(!cur)return;toggleFav(cur.s.id);setFavBtn();};
 const noteHTML=s=>s.note?`<br><span class="small">${esc(s.note)}</span>`:"";
 function toggleAns(){const s=cur.s;
   if(!cur.shown){$("fbHost").innerHTML=`<div class="fb ok"><span class="ans">${esc(s.artist)} — ${esc(s.title)}</span>${noteHTML(s)}</div>`;cur.shown=true;$("showAns").textContent="가리기";}
@@ -211,7 +216,7 @@ function renderDash(){
   $("dWeak").onclick=()=>startSession(shuffle(weak).slice(0,LEN()),"약점");
   $("dExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:"application/json"}));a.download="jazz-final-listening-progress.json";a.click();};
   $("dImp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.items)throw 0;P=j;P.hist=P.hist||[];P.settings=P.settings||{};S=null;save();renderDash();}catch(e){$("dMsg").textContent="올바른 파일이 아닙니다.";}};i.click();};
-  $("dReset").onclick=()=>{if(confirm("모든 기록을 지울까요?")){P={v:1,items:{},hist:[],settings:P.settings};S=null;save();renderDash();}};
+  $("dReset").onclick=()=>{if(confirm("모든 기록을 지울까요?")){P={v:1,items:{},hist:[],settings:P.settings,favs:P.favs||{}};S=null;save();renderDash();}};
 }
 
 /* ============ wiring ============ */
