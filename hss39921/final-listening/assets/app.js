@@ -174,15 +174,26 @@ $("snext").onclick=()=>{S.i++;nextCard();};
 function reveal(a,t,skipped){
   if(cur.answered)return;cur.answered=true;
   const s=cur.s,aOk=!skipped&&artistOk(a,s.artist),tOk=!skipped&&titleOk(t,s.title),full=aOk&&tOk,res=full?"ok":"wrong";
+  cur.prev=P.items[s.id]?JSON.parse(JSON.stringify(P.items[s.id])):null;cur.firstSet=!(s.id in S.first);cur.inserted=false;
   record(s.id,res);
-  if(!(s.id in S.first))S.first[s.id]=res;
-  if(!full&&!S.retried.has(s.id)){S.retried.add(s.id);S.queue.splice(S.total+Math.floor(Math.random()*(S.queue.length-S.total+1)),0,s);} // retries land in random order after the first pass
+  if(cur.firstSet)S.first[s.id]=res;
+  if(!full&&!S.retried.has(s.id)){cur.inserted=true;S.retried.add(s.id);S.queue.splice(S.total+Math.floor(Math.random()*(S.queue.length-S.total+1)),0,s);} // retries land in random order after the first pass
   $("fbHost").innerHTML=`<div class="fb ${full?"ok":"bad"}">${full?"✓ 정답!":(aOk||tOk)?"△ 절반 정답":skipped?"⏭ 건너뜀":"✗ 오답"}
     <span class="small">&nbsp;Artist ${aOk?"✓":"✗"} · Title ${tOk?"✓":"✗"}</span><br><span class="ans">${esc(s.artist)} — ${esc(s.title)}</span>${noteHTML(s)}
-    ${!full&&S.retried.has(s.id)&&S.queue.indexOf(s,S.i+1)>0?'<br><span class="small">이 곡은 세션 끝에 한 번 더 나옵니다.</span>':""}</div>`;
+    ${!full&&S.retried.has(s.id)&&S.queue.indexOf(s,S.i+1)>0?'<br><span class="small" id="retryNote">이 곡은 세션 끝에 한 번 더 나옵니다.</span>':""}</div>
+    ${full?"":'<div class="ctl"><button type="button" id="iWasRight">내가 맞았음 (오타/동의어)</button></div>'}`;
+  if(!full)$("iWasRight").onclick=markRight;
   pause();
   $("artist").disabled=$("title").disabled=$("submit").disabled=$("skip").disabled=true;
   $("next").hidden=false;$("next").focus();persist();updateStat();}
+function markRight(){ // undo the wrong result and count it as correct (typo / alternate spelling)
+  const s=cur.s;if(!cur.answered||cur.overridden)return;cur.overridden=true;
+  if(cur.prev)P.items[s.id]=cur.prev;else delete P.items[s.id];
+  P.hist.pop();record(s.id,"ok");
+  if(cur.firstSet)S.first[s.id]="ok";
+  if(cur.inserted){const k=S.queue.lastIndexOf(s);if(k>S.i)S.queue.splice(k,1);S.retried.delete(s.id);}
+  $("fbHost").innerHTML=`<div class="fb ok">✓ 정답으로 처리했습니다<br><span class="ans">${esc(s.artist)} — ${esc(s.title)}</span>${noteHTML(s)}</div>`;
+  $("next").focus();persist();updateStat();}
 $("form").onsubmit=e=>{e.preventDefault();reveal($("artist").value,$("title").value,false);};
 $("skip").onclick=()=>reveal("","",true);
 $("next").onclick=()=>{S.i++;nextCard();};
