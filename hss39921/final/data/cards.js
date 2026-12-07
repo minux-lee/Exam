@@ -32,7 +32,6 @@ F("people",11,"Thelonious Monk — comparison","• Percussive key striking and 
 F("tech",11,"Thelonious Monk — comping","• Unlike conventional {{bop|bebop}} comping\n• Sets up spaces framed by resounding {{punches::trills;runs;smears}}");
 F("tech",11,"Thelonious Monk — comping","• Often {{stopped::doubled;sped up;softened}} comping for long passages\n• The soloist then had only {{bass and drums|drums and bass::piano and guitar;horns and piano;guitar and vibraphone}}");
 F("people",11,"Thelonious Monk — influences","• {{Stride}} piano technique suggests Fats Waller");
-N("work",11,"Straight, No Chaser|Straight No Chaser","Tune made of basically one idea repeated, each time in a different part of the measure with a different ending","Shifting accents over a 12-bar blues");
 F("work",11,"“Straight, No Chaser”","• Basically {{one|1::three;four;twelve}} idea played again and again, each time in a different part of the {{measure|bar}} with a different ending");
 F("work",11,"“Straight, No Chaser”","• Shifting {{accents|accent::melodies;tempos;keys}} create depth in simplicity\n• Melody is set on the {{12-bar blues|12 bar blues|twelve bar blues::32-bar AABA form;16-bar blues;rhythm changes}} progression");
 
@@ -438,7 +437,6 @@ const MUST=[
   "people|name|Thelonious Monk|Pianist and composer with unorthodox, angular melo",
   "people|name|Thelonious Monk|Comping that sets up spaces framed by resounding p",
   "people|name|Thelonious Monk|Composed the jazz standards “Straight, No Chaser”,",
-  "work|name|Straight, No Chaser|Tune made of basically one idea repeated, each tim",
   "term|name|Triad|The chord behind the harmony of most classical and",
   "term|name|Consonant|Pitches that sound pleasant together",
   "term|name|Dissonant|Pitches that sound unpleasant together",
