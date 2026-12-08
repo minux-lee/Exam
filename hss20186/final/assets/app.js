@@ -86,7 +86,7 @@ function promptOf(it){
   return it.title+": "+plain(it);}
 
 /* ============ setup view ============ */
-const LECTITLE={14:"Classicism",15:"Sonata Form · Minuet · Serenade",16:"Beethoven",17:"Opera · Mozart",
+const LECTITLE={13:"Keyboard · Fugue",14:"Classicism",15:"Sonata Form · Minuet · Serenade",16:"Beethoven",17:"Opera · Mozart",
   18:"Romanticism · Lied",19:"Piano Music · Liszt · Chopin",20:"Program vs. Absolute Music",21:"Romantic Opera",
   106:"Strings",107:"Classicism",108:"Wind",109:"Romanticism",110:"Orchestra"};
 const lecKey=l=>l<100?"L"+l:"발표";

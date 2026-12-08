@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSS20186 Final Listening</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="disc"></div><h1>HSS20186 Final Listening</h1>
+  <nav class="tabs"><button id="tabStudy" class="on">메인</button><button id="tabDash">기록</button></nav>
+</header>
+
+<section id="vSetup">
+  <div id="hStats"></div>
+  <div id="hResume"></div>
+  <h2>무엇을 풀까</h2>
+  <div class="picks" id="fStatus"></div>
+  <div class="h-head"><h2>강의<small>눌러서 선택 · 선택이 없으면 전체</small></h2><button class="link" id="clrLec" hidden>선택 해제</button></div>
+  <div class="rows" id="fLec"></div>
+  <div class="h-head"><h2>작곡가</h2><button class="link" id="clrArt" hidden>선택 해제</button></div>
+  <div class="rows" id="fArt"></div>
+  <details class="more"><summary id="optSum">옵션</summary>
+      <div class="h-opt"><b>문제 수</b><span id="fLen" class="picks"></span></div>
+      <div class="h-opt"><b>재생 구간</b><span id="fClip" class="picks"></span></div>
+  </details>
+  <p class="keys-help">KLMS 공지의 밑줄 부분만 쓰면 정답 (작곡가 + 곡, 악장이 밑줄이면 악장까지) · 대소문자·악센트·기호 무시 · 틀린 곡은 세션 끝에 한 번 더 · Enter 확인/다음 · 암기 모드는 기록에 반영되지 않습니다</p>
+  <div class="startbar"><div id="matchInfo"></div><div class="acts"><button id="btnStudy">암기 모드</button><button id="btnStart" class="go">시작</button></div></div>
+</section>
+
+<section id="vSession" hidden>
+  <div class="stat"><span id="sCount"></span><span id="sScore"></span></div>
+  <div class="prog"><div id="sBar" style="width:0"></div></div>
+  <div class="card">
+    <div class="meta"><span class="pill" id="mSt"></span><button type="button" class="star" id="fav" title="안 외워지는 곡 즐겨찾기">☆</button></div>
+    <div class="stage" id="stage">
+      <div id="ytwrap"><div id="yt"></div></div>
+      <div class="cover" id="cover">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <button class="play" id="play" aria-label="재생/일시정지">▶</button>
+        <button id="replay" title="처음부터 다시">↺</button>
+      </div>
+    </div>
+    <form id="form" autocomplete="off">
+      <label for="artist">Composer</label>
+      <input type="text" id="artist" autocapitalize="off" spellcheck="false">
+      <label for="title">Title</label>
+      <input type="text" id="title" autocapitalize="off" spellcheck="false">
+      <div class="ctl"><button class="primary" id="submit" type="submit">정답 확인</button><button type="button" id="skip">모르겠어요</button></div>
+    </form>
+    <div id="studyBox" hidden>
+      <div class="ctl" style="margin-top:0"><button id="prev">← 이전</button><button class="primary" id="showAns">정답 보기</button><button id="snext">다음 →</button></div>
+    </div>
+    <div id="fbHost"></div>
+    <div class="ctl"><button class="primary" id="next" hidden>다음 → (Enter)</button></div>
+  </div>
+  <div class="ctl"><button id="btnHome">⟵ 메인 (이어 풀기 가능)</button><button id="btnQuit">세션 끝내기</button></div>
+</section>
+
+<section id="vSummary" hidden></section>
+<section id="vDash" hidden></section>
+<div class="small" id="badge" style="margin-top:28px"></div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

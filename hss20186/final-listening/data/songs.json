@@ -1,0 +1,205 @@
+[
+ {
+  "n": "1",
+  "id": "0asUdlLJTX8",
+  "artist": "Bach",
+  "title": "Fugue No. 1",
+  "titleOk": [
+   "Fugue No. 1"
+  ],
+  "lecture": 13,
+  "note": "BWV 846"
+ },
+ {
+  "n": "2",
+  "id": "Jbtyp69QwJw",
+  "artist": "Bach",
+  "title": "Fugue No. 2",
+  "titleOk": [
+   "Fugue No. 2"
+  ],
+  "lecture": 13,
+  "note": "BWV 847"
+ },
+ {
+  "n": "3",
+  "id": "cOlQzoULv4E",
+  "artist": "Bach",
+  "title": "The Art of Fugue",
+  "titleOk": [
+   "The Art of Fugue",
+   "Art of Fugue Contrapunctus 1"
+  ],
+  "lecture": 13,
+  "end": 180,
+  "note": "Contrapunctus 1, BWV 1080"
+ },
+ {
+  "n": "4",
+  "id": "Nnuq9PXbywA",
+  "artist": "Bach",
+  "title": "Toccata",
+  "titleOk": [
+   "Toccata",
+   "Toccata and Fugue",
+   "Toccata and Fugue in D minor"
+  ],
+  "lecture": 13,
+  "note": "BWV 565"
+ },
+ {
+  "n": "5",
+  "id": "fS7yiD6cz8A",
+  "artist": "Mozart",
+  "title": "12 Variations for Piano",
+  "titleOk": [
+   "12 Variations for Piano",
+   "12 Variations"
+  ],
+  "lecture": 14,
+  "note": "K. 265"
+ },
+ {
+  "n": "6",
+  "id": "Ieiz6wyQSTc",
+  "artist": "Haydn",
+  "title": "String Quartet \"Emperor\", 2nd movement",
+  "titleOk": [
+   "String Quartet \"Emperor\", 2nd movement",
+   "Emperor 2nd movement",
+   "Emperor Quartet 2nd movement"
+  ],
+  "lecture": 14,
+  "start": 305,
+  "end": 753
+ },
+ {
+  "n": "7",
+  "id": "nPbxIT9W1AY",
+  "artist": "Mozart",
+  "title": "Eine kleine Nachtmusik, 1st movement",
+  "titleOk": [
+   "Eine kleine Nachtmusik, 1st movement"
+  ],
+  "lecture": 15,
+  "end": 397
+ },
+ {
+  "n": "8",
+  "id": "6cbFlkRu54I",
+  "artist": "Beethoven",
+  "title": "Symphony No. 5, 1st movement",
+  "titleOk": [
+   "Symphony No. 5, 1st movement"
+  ],
+  "lecture": 16
+ },
+ {
+  "n": "9",
+  "id": "_RtmV8-2ZGU",
+  "artist": "Beethoven",
+  "title": "Symphony No. 3, 1st movement",
+  "titleOk": [
+   "Symphony No. 3, 1st movement",
+   "Eroica 1st movement"
+  ],
+  "lecture": 16,
+  "end": 870
+ },
+ {
+  "n": "10",
+  "id": "yf2rbcrZzDQ",
+  "artist": "Beethoven",
+  "title": "Symphony No. 9, 4th movement, Choral",
+  "titleOk": [
+   "Symphony No. 9, 4th movement, Choral",
+   "Symphony No. 9, 4th movement",
+   "Choral Symphony 4th movement"
+  ],
+  "lecture": 16
+ },
+ {
+  "n": "11A",
+  "id": "R7naUZ8BHdM",
+  "artist": "Mozart",
+  "title": "Magic Flute, Aria of the Queen of the Night",
+  "titleOk": [
+   "Magic Flute, Aria of the Queen of the Night",
+   "Magic Flute, Queen of the Night",
+   "Magic Flute Queen of the Night's Aria"
+  ],
+  "lecture": 17
+ },
+ {
+  "n": "11B",
+  "id": "S2NxvM-rIkQ",
+  "artist": "Mozart",
+  "title": "Magic Flute, Papageno's Aria",
+  "titleOk": [
+   "Magic Flute, Papageno's Aria",
+   "Magic Flute, Aria of Papageno",
+   "Magic Flute Papageno"
+  ],
+  "lecture": 17,
+  "note": "\"A cuddly wife\""
+ },
+ {
+  "n": "12",
+  "id": "9SWhCAFkaUY",
+  "artist": "Schubert",
+  "title": "Erlkönig",
+  "titleOk": [
+   "Erlkönig",
+   "Elfking",
+   "Erlking",
+   "Der Erlkönig"
+  ],
+  "lecture": 18,
+  "note": "Lied"
+ },
+ {
+  "n": "13",
+  "id": "0FbQZCsYXVg",
+  "artist": "Liszt",
+  "title": "La Campanella",
+  "titleOk": [
+   "La Campanella",
+   "Campanella"
+  ],
+  "lecture": 19
+ },
+ {
+  "n": "14",
+  "id": "2l9Wpg_y45g",
+  "artist": "Chopin",
+  "title": "Ballade",
+  "titleOk": [
+   "Ballade",
+   "Ballade No. 2",
+   "Ballade Op. 38"
+  ],
+  "lecture": 19,
+  "note": "Op. 38"
+ },
+ {
+  "n": "15",
+  "id": "598i8b3HGrw",
+  "artist": "Berlioz",
+  "title": "Symphonie fantastique, 4th movement",
+  "titleOk": [
+   "Symphonie fantastique, 4th movement",
+   "Fantastic Symphony 4th movement"
+  ],
+  "lecture": 20
+ },
+ {
+  "n": "16",
+  "id": "t9ndxDhgZBM",
+  "artist": "Brahms",
+  "title": "Symphony No. 3, 3rd movement",
+  "titleOk": [
+   "Symphony No. 3, 3rd movement"
+  ],
+  "lecture": 20
+ }
+]
