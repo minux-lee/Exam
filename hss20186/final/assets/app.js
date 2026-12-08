@@ -1,9 +1,9 @@
 /* ============ item building ============ */
 const CAT={student:{label:"Student quiz",ask:""},term:{label:"Term",ask:"Which term is this?"},fact:{label:"Blank",ask:""},choice:{label:"Choice",ask:""}};
-const LECNAME=l=>l<100?"L"+l:({106:"S·Strings",107:"S·Classicism",108:"S·Wind",109:"S·Romanticism"})[l];
+const LECNAME=l=>l<100?"L"+l:({106:"S·Strings",107:"S·Classicism",108:"S·Wind",109:"S·Romanticism",110:"S·Orchestra"})[l];
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function parse(text){const parts=[],blanks=[];let last=0,m;const re=/\{\{(.+?)\}\}/g;
-  while((m=re.exec(text))){if(m.index>last)parts.push({t:text.slice(last,m.index)});const free=m[1][0]==="~";const alts=(free?m[1].slice(1):m[1]).split("|");alts.free=free;blanks.push(alts);parts.push({b:blanks.length-1});last=re.lastIndex;}
+  while((m=re.exec(text))){if(m.index>last)parts.push({t:text.slice(last,m.index)});const free=m[1][0]==="~";const [ans,wr]=(free?m[1].slice(1):m[1]).split("::");const alts=ans.split("|");alts.free=free;alts.opts=wr?wr.split(";"):null;blanks.push(alts);parts.push({b:blanks.length-1});last=re.lastIndex;}
   if(last<text.length)parts.push({t:text.slice(last)});return{parts,blanks};}
 
 const ITEMS=[],BYID={};
@@ -14,16 +14,29 @@ STUDENT.forEach(q=>{
     add({id:"s|"+q.q.slice(0,70),cat:"student",lec:q.lec,kind:"fill",title:"Student quiz (short answer)",sub:LECNAME(q.lec),parts:[...parts,{b:0}],blanks:[q.short],extra:q.exp||""});}
   else add({id:"s|"+q.q.slice(0,70),cat:"student",lec:q.lec,kind:"mcq",title:"Student quiz",sub:LECNAME(q.lec),parts:[{t:q.q}],blanks:[[q.opts[q.a]]],opts:q.opts,exp:q.exp});
 });
+// choices ("::a;b;c") are not part of a card id, so adding them keeps study progress
+const bare=t=>t.replace(/::[^{}|]*(?=\}\})/g,"");
 THEORY.Q.forEach(q=>{
-  if(q.opts){add({id:q.cat+"|"+q.text.slice(0,90),cat:q.cat,lec:q.lec,kind:"mcq",title:"Multiple choice",parts:[{t:q.text}],blanks:[[q.opts[0]]],opts:q.opts,shuffle:true,exp:q.exp});return;}
+  if(q.opts){add({id:q.cat+"|"+q.text.slice(0,90),src:q.text,cat:q.cat,lec:q.lec,kind:"mcq",title:"Multiple choice",parts:[{t:q.text}],blanks:[[q.opts[0]]],opts:q.opts,shuffle:true,exp:q.exp});return;}
   const {parts,blanks}=parse(q.text);const c=THEORY.CATS[q.cat];
   if(q.term){
     const alts=q.term.split("|"),base=q.cat+"|"+alts[0];
     const filled=parts.map(p=>p.b!==undefined?{t:blanks[p.b][0]}:p);
-    add({id:base+"|def"+q.lec,cat:q.cat,lec:q.lec,kind:"term",title:CAT.term.ask,parts:filled,blanks:[alts],mask:alts,extra:q.extra});
-    if(blanks.length)add({id:base+"|det"+q.lec,cat:q.cat,lec:q.lec,kind:"fill",title:alts[0],sub:c.label+" · fill in the details",parts,blanks,extra:q.extra});
-  }else add({id:q.cat+"|"+q.text.slice(0,90),cat:q.cat,lec:q.lec,kind:"fill",title:"Fill in the blank",parts,blanks,extra:q.extra});
+    add({id:base+"|def"+q.lec,termName:alts[0],cat:q.cat,lec:q.lec,kind:"term",title:CAT.term.ask,parts:filled,blanks:[alts],mask:alts,extra:q.extra});
+    if(blanks.length)add({id:base+"|det"+q.lec,termName:alts[0],cat:q.cat,lec:q.lec,kind:"fill",title:alts[0],sub:c.label+" · fill in the details",parts,blanks,extra:q.extra});
+  }else add({id:q.cat+"|"+bare(q.text).slice(0,90),src:q.text,cat:q.cat,lec:q.lec,kind:"fill",title:"Fill in the blank",parts,blanks,extra:q.extra});
 });
+
+const MUSTSET=new Set();
+Object.entries(MUST).forEach(([lec,keys])=>keys.forEach(k=>{const hit=ITEMS.filter(i=>i.lec===+lec&&(k.startsWith("T:")?i.termName===k.slice(2):(i.src||"").includes(k)));
+  if(!hit.length)console.warn("MUST key not found",lec,k);hit.forEach(i=>MUSTSET.add(i.id));}));
+/* progress follows reworded cards (ALIAS in lecture-data.js) */
+function migrate(){const mv=id=>ALIAS[id]||id;let changed=false;
+  Object.keys(P.items).forEach(id=>{const r=mv(id);if(r!==id){if(!P.items[r])P.items[r]=P.items[id];delete P.items[id];changed=true;}});
+  P.hist.forEach(x=>x.id=mv(x.id));
+  if(P.session&&Array.isArray(P.session.q)){P.session.q=P.session.q.map(mv);P.session.retried=(P.session.retried||[]).map(mv);
+    const f={};Object.entries(P.session.first||{}).forEach(([k,v])=>f[mv(k)]=v);P.session.first=f;}
+  if(changed)save();}
 
 /* ============ answer checking ============ */
 function norm(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘`´]/g,"'").replace(/'/g,"").replace(/♭/g,"b").replace(/♯/g,"#").replace(/δ/g,"maj7").replace(/ø/g,"m7b5")
@@ -75,13 +88,13 @@ function promptOf(it){
 /* ============ setup view ============ */
 const LECTITLE={14:"Classicism",15:"Sonata Form · Minuet · Serenade",16:"Beethoven",17:"Opera · Mozart",
   18:"Romanticism · Lied",19:"Piano Music · Liszt · Chopin",20:"Program vs. Absolute Music",21:"Romantic Opera",
-  106:"Strings",107:"Classicism",108:"Wind",109:"Romanticism"};
+  106:"Strings",107:"Classicism",108:"Wind",109:"Romanticism",110:"Orchestra"};
 const lecKey=l=>l<100?"L"+l:"발표";
-const F={cats:new Set(),lecs:new Set(),status:"all"};
+const F={cats:new Set(),lecs:new Set(),status:"all",must:false};
 const $=id=>document.getElementById(id);
 const STATUS=[["all","전체"],["new","안 푼 것"],["weak","약점"],["notm","외움 제외"],["mastered","외운 것"]];
 const LEN=()=>P.settings.len||9999; // default: all
-const inScope=it=>(!F.cats.size||F.cats.has(it.cat))&&(!F.lecs.size||F.lecs.has(it.lec));
+const inScope=it=>(!F.must||MUSTSET.has(it.id))&&(!F.cats.size||F.cats.has(it.cat))&&(!F.lecs.size||F.lecs.has(it.lec));
 const inStatus=(it,v)=>v==="all"||(v==="notm"?statusOf(it.id)!=="mastered":statusOf(it.id)===v);
 const matches=()=>ITEMS.filter(it=>inScope(it)&&inStatus(it,F.status));
 function tally(list){const t={mastered:0,learning:0,weak:0,new:0,total:list.length,n:0,c:0};
@@ -100,6 +113,7 @@ function rows(host,group,head,keys,set,keyOf,nameOf,listOf){
         `${bar(t)}<span class="num">${t.done}/${t.total}</span><span class="acc">${accText(t.c,t.n)}</span></button>`;}).join("");
   host.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=keys[+b.dataset.i];if(set.has(k))set.delete(k);else set.add(k);renderSetup();});}
 function scopeLabel(){const p=[];
+  if(F.must)p.push("필수 "+MUSTSET.size+"제");
   if(F.lecs.size)p.push([...F.lecs].sort((a,b)=>a-b).map(LECNAME).join(", "));
   if(F.cats.size)p.push([...F.cats].map(c=>CAT[c].label).join(", "));
   if(F.status!=="all")p.push(STATUS.find(s=>s[0]===F.status)[1]);
@@ -124,6 +138,8 @@ function renderResume(){
 function renderSetup(){
   const focused=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
   renderStats();renderResume();
+  {const mt=tally(ITEMS.filter(i=>MUSTSET.has(i.id)));
+    chips($("fSet"),"set",[["must",`⭐ 필수 ${mt.total}제<em>${mt.done}/${mt.total} 풀어봄 · 외움 ${mt.mastered}</em>`]],F.must?"must":"",()=>{F.must=!F.must;renderSetup();});}
   const scoped=ITEMS.filter(inScope);
   chips($("fStatus"),"st",STATUS.map(([v,l])=>[v,`${l}<em>${scoped.filter(i=>inStatus(i,v)).length}</em>`]),F.status,v=>{F.status=v;renderSetup();});
   const lecs=[...new Set(ITEMS.map(i=>i.lec))].sort((a,b)=>a-b);
@@ -182,8 +198,29 @@ function renderCard(){
   const mc=isMC(it);
   if(mc){cur.options=it.shuffle?shuffle(it.opts):it.opts.slice();h+=`<div class="opts" id="opts">`+cur.options.map((n,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(n)}</button>`).join("")+`</div>`;}
   else if(it.kind==="idmc"||it.kind==="term")h+=`<input type="text" class="blank wide" data-k="0" placeholder="${it.kind==="idmc"?"Full name (first + last)":"용어"}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="opts" id="opts" style="margin-top:10px"></div>`;
+  if(it.kind==="fill"){ // blanks with choices; order-free blanks that share one pool get a single multi-select row
+    const groups=[],singles=[];
+    it.blanks.forEach((b,k)=>{if(!b.opts)return;
+      if(b.free){const pool=[b[0],...b.opts],key=pool.map(norm).sort().join("|");
+        let g=groups.find(x=>x.key===key);if(!g)groups.push(g={key,pool,ks:[]});g.ks.push(k);}
+      else singles.push(k);});
+    groups.forEach(g=>{if(g.ks.length<2){singles.push(g.ks[0]);g.drop=true;}});
+    const chip=o=>`<button class="chip" data-v="${esc(o).replace(/"/g,"&quot;")}">${esc(o)}</button>`;
+    singles.sort((a,b)=>a-b).forEach(k=>{const b=it.blanks[k];
+      h+=`<div class="row choice" data-k="${k}"><span class="lbl">보기 ${CIRC[k]}</span>`+shuffle([b[0],...b.opts]).map(chip).join("")+`</div>`;});
+    groups.filter(g=>!g.drop).forEach(g=>{
+      h+=`<div class="row choice multi" data-ks="${g.ks.join(",")}"><span class="lbl">보기 ${g.ks.map(k=>CIRC[k]).join("")} · ${g.ks.length}개 선택</span>`+shuffle(g.pool).map(chip).join("")+`</div>`;});}
   h+=`<div class="ctl" id="ctl"></div><div id="fbHost"></div></div>`;
   $("cardHost").innerHTML=h;
+  document.querySelectorAll("#cardHost .choice button").forEach(b=>b.onclick=()=>{if(cur.answered)return;
+    const row=b.parentElement;
+    if(row.classList.contains("multi")){const ks=row.dataset.ks.split(",").map(Number);
+      if(b.classList.contains("on"))b.classList.remove("on");
+      else{if(row.querySelectorAll("button.on").length>=ks.length)return;b.classList.add("on");}
+      const on=[...row.querySelectorAll("button.on")].map(x=>x.dataset.v);
+      ks.forEach((k,i)=>{const inp=inputs().find(x=>+x.dataset.k===k);if(inp)inp.value=on[i]||"";});return;}
+    inputs().find(i=>i.dataset.k===row.dataset.k).value=b.dataset.v;
+    row.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));});
   if(mc)document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i));
   setCtl();const f=document.querySelector("#cardHost input");if(f)f.focus();
   document.querySelectorAll("#cardHost input").forEach((inp,i,all)=>inp.addEventListener("keydown",e=>{
@@ -243,12 +280,12 @@ function giveUp(){if(cur.answered)return;inputs().forEach(i=>{i.classList.add("b
   finish("wrong");}
 function finish(res){cur.answered=true;cur.res=res;const it=cur.it;cur.prev=record(it.id,res);
   if(!(it.id in S.first))S.first[it.id]=res;
-  if(res==="wrong"&&!S.retried.has(it.id)){S.retried.add(it.id);S.queue.push(it);}
+  if(res==="wrong"&&!S.retried.has(it.id)){S.retried.add(it.id);const from=Math.max(S.i+1,S.total);S.queue.splice(from+Math.floor(Math.random()*(Math.max(0,S.queue.length-from)+1)),0,it);}
   let fb="";
   const ans=it.blanks.map((b,k)=>`${it.blanks.length>1?CIRC[k]+" ":""}<b>${esc(b[0])}</b>`).join("  ");
   if(res==="ok")fb=`<div class="fb ok">✓ 정답! ${it.blanks.length>1?ans:""}</div>`;
   else if(res==="hint")fb=`<div class="fb hint">△ 힌트를 써서 맞춤 — 약점으로 기록됩니다. ${ans}</div>`;
-  else fb=`<div class="fb bad">✗ 정답: ${ans}${S.retried.has(it.id)&&S.queue[S.queue.length-1]===it?"<br>이 문제는 세션 끝에 한 번 더 나옵니다.":""}</div>`;
+  else fb=`<div class="fb bad">✗ 정답: ${ans}${S.retried.has(it.id)&&S.queue.lastIndexOf(it)>S.i?"<br>이 문제는 세션 끝에 한 번 더 나옵니다.":""}</div>`;
   if(it.kind==="term"||it.kind==="idmc"){}
   let recap="";
   if(it.kind==="idmc"){recap=`<div class="recap"><b>${esc(it.blanks[0][0])}</b> — remember:<ul>`+it.person.recap.map(f=>`<li>${f.parts.map(p=>p.t!==undefined?esc(p.t):"<b>"+esc(f.blanks[p.b][0])+"</b>").join("")}</li>`).join("")+`</ul></div>`;}
@@ -259,7 +296,7 @@ function finish(res){cur.answered=true;cur.res=res;const it=cur.it;cur.prev=reco
   const n=$("cardHost").querySelector(".ctl button.primary");if(n)n.focus();}
 function override(){if(!cur.answered||cur.res!=="wrong")return;undo(cur.it.id,cur.prev);
   // remove the queued retry
-  const it=cur.it;if(S.queue[S.queue.length-1]===it&&S.queue.length-1>S.i){S.queue.pop();S.retried.delete(it.id);}
+  const it=cur.it;const at=S.queue.lastIndexOf(it);if(at>S.i){S.queue.splice(at,1);S.retried.delete(it.id);}
   cur.prev=record(it.id,cur.hinted?"hint":"ok");S.first[it.id]=cur.hinted?"hint":"ok";cur.res="ok";
   inputs().forEach(i=>{i.classList.add("ok");i.classList.remove("bad");});
   $("fbHost").innerHTML=`<div class="fb ok">✓ 정답으로 수정했습니다.</div>`;setCtl();persist();updateStat();}
@@ -307,4 +344,4 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Enter"){e.preventDefault();if(cur.answered){S.i++;nextCard();}else if(!(isMC(cur.it)))check();}
   else if(/^[1-4]$/.test(e.key)&&!cur.answered&&cur.options&&document.activeElement.tagName!=="INPUT")choose(+e.key-1);
 });
-Promise.all([load(),loadArch()]).then(renderSetup);
+Promise.all([load(),loadArch()]).then(()=>{migrate();renderSetup();});

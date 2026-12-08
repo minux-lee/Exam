@@ -1,5 +1,5 @@
 // Final exam: quiz slides of the student presentations after the midterm. Verified against the slides.
-// {lec:106 Strings, 107 Classicism, 108 Wind, 109 Romanticism}; opts in slide order; a = index of correct option.
+// {lec:106 Strings, 107 Classicism, 108 Wind, 109 Romanticism, 110 Orchestra}; opts in slide order; a = index of correct option.
 const STUDENT = (function(){
 const Q=[];
 const M=(lec,q,opts,a,exp)=>Q.push({lec,q,opts,a,exp});
@@ -39,4 +39,13 @@ M(109,"In the flower photo, which bouquet stood for the sublime?",["The white pe
 M(109,"Which of the following is a key characteristic of Romantic art?",["Strict symmetry and rational order","Emotional intensity and individual expression","Complete rejection of nature","Exclusive focus on ancient Greek ideals"],1,"");
 M(109,"What does \"the Sublime\" refer to in Romantic art?",["Perfect symmetry and mathematical proportion","The beauty of small decorative objects","Awe and wonder mixed with fear before overwhelming nature","Accurate imitation of classical sculptures"],2,"");
 M(109,"Which style did the new Palace of Westminster use to evoke England's political past?",["Ancient Egyptian","Gothic","Modernist","Baroque"],1,"");
+/* Orchestra (110) */
+M(110,"Which instrument belongs to the woodwind family?",["Violin","Flute","Trumpet","Timpani"],1,"");
+M(110,"Which family is usually at the front of an orchestra?",["Brass","Percussion","Woodwinds","Strings"],3,"");
+M(110,"When did the modern orchestra begin to develop?",["In the 1600s","In the 1900s","In the 2000s","Last year"],0,"");
+M(110,"What changed in many orchestras during the 1800s?",["They stopped using strings","They became larger","They had only one player","They stopped playing music"],1,"");
+M(110,"Which pair often led ensembles from within the group before baton conducting became widespread?",["First violinist and keyboard player","Principal trumpet and timpanist","Principal cello and principal bassoon","First horn and principal flute"],0,"Both could guide the ensemble while playing.");
+M(110,"The horns enter after a long rest. What helps them come in together?",["A cutoff just before their entrance","A cue given after the horns start","Eye contact and a preparatory gesture just before the entrance","A signal to play louder several measures later"],2,"The cue gives the players a shared moment to enter.");
+M(110,"Which piece opens with the famous \"short-short-short-long\" four-note motif?",["Boléro","Beethoven's Symphony No. 5","The Planets","Star Wars (Main Title)"],1,"The \"fate\" motif.");
+M(110,"Which piece calls for real cannon fire in its finale?",["The Four Seasons","Boléro","1812 Overture","Mars, the Bringer of War"],2,"Tchaikovsky's cannons.");
 return Q;})();
