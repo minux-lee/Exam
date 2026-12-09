@@ -11,8 +11,6 @@ M(106,"Why did Marini ask players to bring the two thicker strings closer togeth
 S(106,"What did a longer fingerboard help nineteenth-century violinists play?",["Higher notes","high notes","higher positions","higher pitches"],"A longer stopping surface for higher positions, closer to the bridge.");
 M(106,"What is the hair of a traditional violin bow made from?",["Human hair","Horsehair","Sheep wool","Synthetic silk"],1,"");
 M(106,"Which part of the bow adjusts the tension of the horsehair?",["Bridge","Screw","Scroll","Nut"],1,"");
-M(106,"What is the musical form of the 2nd movement of Bach's Violin Sonata No.1 in G minor, BWV 1001?",["Fugue","Waltz","March","Lullaby"],0,"");
-M(106,"In Mozart's original orchestration for Sinfonia Concertante in E-flat, K. 364, which two solo string instruments converse?",["Violin and Cello","Two violins","Violin and Viola","Cello and Double Bass"],2,"");
 /* Classicism (107) */
 S(107,"Which Latin word for the highest Roman citizen class gave rise to \"Classicism\"?",["Classicus"],"");
 S(107,"Pre-Classical transition: which instrument's widespread adoption led to its popularity?",["Fortepiano","pianoforte","piano"],"");
@@ -29,8 +27,6 @@ M(108,"Which innovation helped trumpets and horns play more notes easily?",["Lon
 M(108,"Why did Renaissance musicians use recorder consorts?",["To make louder outdoor signals","To replace brass instruments","To play high and low musical parts together"],2,"");
 M(108,"Same resonance mode, a trombone player extends the slide. What happens to the pitch?",["Pitch rises","Pitch stays the same","Pitch falls","Only volume changes"],2,"Longer air column, lower pitch.");
 M(108,"Clarinet and saxophone both use a single reed. What best explains their different register jumps?",["One reed versus two reeds","Cylindrical versus conical bores","Tone holes versus no tone holes","Brass versus wood body"],1,"Cylinder: twelfth; cone: octave.");
-M(108,"Which statement is correct?",["Mozart's Clarinet Concerto is written for two solo clarinets","The 3rd and 4th movements of Beethoven's Fifth continue without a break","In the 3rd movement of Symphonie fantastique, the English horn plays offstage","In the final-movement excerpt from Symphonie fantastique, the bassoon plays the idée fixe"],1,"");
-M(108,"Which instruments form the solo group in Bach's Brandenburg Concerto No. 2?",["Trumpet, recorder, bassoon, violin","Trumpet, flute, oboe, violin","Trumpet, recorder, oboe, violin","Horn, recorder, oboe, violin"],2,"");
 /* Romanticism (109) */
 M(109,"Which is NOT a key characteristic of Romanticism?",["Emotion","Imagination","Balance and formal order","Individuality"],2,"Balance and order are Classical ideals.");
 M(109,"Which event reshaped Europe's political order after the Napoleonic Wars and formed part of the historical context for rising nationalism?",["The Congress of Vienna","The Congress of Berlin","The Congress of Paris","The Congress of Verona"],0,"");
