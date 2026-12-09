@@ -175,7 +175,6 @@ T(19,"Salon","The more private setting for Romantic piano music, alongside the c
 F(19,"Chopin, \"the {{poet}} of the piano\", wrote music that is central to the pianist's repertory.");
 C(19,"Which list matches Chopin's output?",["Ballades, sonatas, études, mazurkas, polonaises, nocturnes","Operas, oratorios and cantatas","Symphonies and string quartets","Lieder cycles and Masses"]);
 T(19,"Rubato","\"{{Robbed::Free;Rolling;Broken}} time\": liberties with the rhythm without upsetting the basic {{beat}}.");
-C(19,"Chopin's Op. 38 in F major belongs to which genre?",["Ballade", "Nocturne", "Waltz", "Sonata"]);
 
 /* ================= L20 — Program vs. absolute music ================= */
 T(20,"Program music","Instrumental music with {{~literary::pictorial;religious;mathematical}} or {{~pictorial::literary;religious;mathematical}} associations; the composer supplies the program in the title or a note.");
