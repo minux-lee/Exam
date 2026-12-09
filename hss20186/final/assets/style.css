@@ -125,4 +125,17 @@ h1{flex:1;min-width:0}
   .lr .num{grid-column:4;grid-row:1}.lr .acc{grid-column:5;grid-row:1}
   .lr.head .hp{grid-column:4}
 }
+.star{margin-left:auto;border:0!important;background:none!important;font-size:1.35rem;line-height:1;padding:0 4px!important;color:var(--gold-dim)!important}
+.star.on{color:var(--gold)!important}.star:hover{color:var(--gold)!important;background:none!important}
+.fav-item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 32px;gap:14px;align-items:start;padding:12px 14px;border-top:1px solid var(--line);font-family:var(--sans)}
+.fav-item:first-child{border-top:0}
+.fav-item .q{line-height:1.65;font-size:.95rem}
+.fav-item .q small{display:block;color:var(--dim);font-size:.74rem;margin-bottom:2px}
+.fav-item .a{line-height:1.6;font-size:.95rem;color:var(--gold);font-weight:700;cursor:default}
+.fav-item .a small{display:block;font-weight:400;color:var(--dim);font-size:.78rem;margin-top:4px}
+.fav-item .a.hid{cursor:pointer}
+.fav-item .a.hid>span{filter:blur(7px);user-select:none}
+.fav-item .a.hid::after{content:"눌러서 보기";display:block;font:400 .72rem var(--sans);color:var(--dim)}
+.fav-lec{font-family:var(--sans);font-size:.8rem;color:var(--gold);padding:8px 14px;background:#251c14;border-top:1px solid var(--line)}
+@media (max-width:620px){.fav-item{grid-template-columns:minmax(0,1fr) 28px}.fav-item .a{grid-column:1}}
 [hidden]{display:none!important}

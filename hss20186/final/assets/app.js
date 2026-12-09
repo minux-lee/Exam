@@ -34,6 +34,7 @@ Object.entries(MUST).forEach(([lec,keys])=>keys.forEach(k=>{const hit=ITEMS.filt
 function migrate(){const mv=id=>ALIAS[id]||id;let changed=false;
   Object.keys(P.items).forEach(id=>{const r=mv(id);if(r!==id){if(!P.items[r])P.items[r]=P.items[id];delete P.items[id];changed=true;}});
   P.hist.forEach(x=>x.id=mv(x.id));
+  if(P.settings&&P.settings.fav){const f={};Object.entries(P.settings.fav).forEach(([k,v])=>f[mv(k)]=v);P.settings.fav=f;}
   if(P.session&&Array.isArray(P.session.q)){P.session.q=P.session.q.map(mv);P.session.retried=(P.session.retried||[]).map(mv);
     const f={};Object.entries(P.session.first||{}).forEach(([k,v])=>f[mv(k)]=v);P.session.first=f;}
   if(changed)save();}
@@ -170,8 +171,9 @@ function startSession(items,label){if(!items.length)return;
   S={queue:shuffle(items),i:0,first:{},retried:new Set(),total:items.length,label:label||"전체"};cur=null;
   show("vSession");nextCard();}
 function resumeSession(){const r=restoreSession();if(!r)return;S=r;cur=null;show("vSession");nextCard();}
-function show(v){["vSetup","vSession","vSummary","vDash"].forEach(x=>$(x).hidden=x!==v);
-  $("tabStudy").classList.toggle("on",v!=="vDash");$("tabDash").classList.toggle("on",v==="vDash");window.scrollTo(0,0);}
+function show(v){["vSetup","vSession","vSummary","vFav","vDash"].forEach(x=>$(x).hidden=x!==v);
+  $("tabStudy").classList.toggle("on",v!=="vDash"&&v!=="vFav");$("tabFav").classList.toggle("on",v==="vFav");$("tabDash").classList.toggle("on",v==="vDash");
+  updateFavTab();window.scrollTo(0,0);}
 function goHome(){show("vSetup");renderSetup();}
 function updateStat(){const r=Object.values(S.first),done=r.length,ok=r.filter(x=>x==="ok").length;
   $("sCount").textContent=`${S.label} · ${cur.no} / ${S.total}`+(S.queue.length>S.total?`  (+${S.queue.length-S.total} retry)`:"");
@@ -191,7 +193,7 @@ function bodyHTML(it){
   return h;}
 function renderCard(){
   const it=cur.it,st=statusOf(it.id);
-  let h=`<div class="card"><div class="meta"><span>${CAT[it.cat].label.toUpperCase()}</span><span>${esc(LECNAME(it.lec))}</span><span class="pill ${st}">${st}</span></div>
+  let h=`<div class="card"><div class="meta"><span>${CAT[it.cat].label.toUpperCase()}</span><span>${esc(LECNAME(it.lec))}</span><span class="pill ${st}">${st}</span><button type="button" class="star${isFav(it.id)?" on":""}" id="btnFav" title="즐겨찾기 (F)">${isFav(it.id)?"★":"☆"}</button></div>
     <div class="title">${esc(it.title)}</div>${it.sub?`<div class="sub">${esc(it.sub)}</div>`:""}${bodyHTML(it)}`;
   const mc=isMC(it);
   if(mc){cur.options=it.shuffle?shuffle(it.opts):it.opts.slice();h+=`<div class="opts" id="opts">`+cur.options.map((n,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(n)}</button>`).join("")+`</div>`;}
@@ -210,6 +212,7 @@ function renderCard(){
       h+=`<div class="row choice multi" data-ks="${g.ks.join(",")}"><span class="lbl">보기 ${g.ks.map(k=>CIRC[k]).join("")} · ${g.ks.length}개 선택</span>`+shuffle(g.pool).map(chip).join("")+`</div>`;});}
   h+=`<div class="ctl" id="ctl"></div><div id="fbHost"></div></div>`;
   $("cardHost").innerHTML=h;
+  $("btnFav").onclick=()=>toggleFavBtn(it.id);
   document.querySelectorAll("#cardHost .choice button").forEach(b=>b.onclick=()=>{if(cur.answered)return;
     const row=b.parentElement;
     if(row.classList.contains("multi")){const ks=row.dataset.ks.split(",").map(Number);
@@ -310,6 +313,35 @@ function summary(){
   $("sumRetry").onclick=()=>{startSession(wrong,"틀린 것 다시");};$("sumHome").onclick=goHome;$("sumDash").onclick=renderDash;
   save();}
 
+/* ============ favorites (★) ============ */
+const favMap=()=>P.settings.fav||(P.settings.fav={});
+const isFav=id=>!!favMap()[id];
+function favItems(){return Object.entries(favMap()).sort((a,b)=>a[1]-b[1]).map(([id])=>BYID[id]).filter(it=>it&&ITEMS.includes(it));}
+function updateFavTab(){$("tabFav").textContent="★ 즐겨찾기"+(favItems().length?` (${favItems().length})`:"");}
+function setFav(id,on){if(on)favMap()[id]=Date.now();else delete favMap()[id];save();updateFavTab();}
+function toggleFavBtn(id){setFav(id,!isFav(id));const b=$("btnFav");if(b){b.classList.toggle("on",isFav(id));b.textContent=isFav(id)?"★":"☆";}}
+function favPair(it){ // content / answer pair for the favorites page
+  const ans=it.blanks.map((b,k)=>`${it.blanks.length>1?CIRC[k]+" ":""}${b[0]}`).join("  ");
+  if(it.kind==="term")return{tag:"Term",q:maskText(plain(it),it.mask),a:it.blanks[0][0],note:""};
+  if(it.kind==="mcq")return{tag:CAT[it.cat].label,q:plain(it),a:it.blanks[0][0],note:it.exp||""};
+  const lead=it.kind==="fill"&&it.sub&&/details/.test(it.sub)?it.title+" — ":"";
+  return{tag:CAT[it.cat].label,q:lead+plain(it),a:ans,note:it.extra||""};}
+function renderFav(){
+  show("vFav");const list=favItems(),hide=!!P.settings.favHide;
+  let h=`<div class="h-head"><h2>즐겨찾기 (${list.length})<small>문제 내용 ↔ 정답</small></h2></div>`;
+  if(!list.length){h+=`<div class="card"><div class="small">아직 없습니다. 문제 카드 오른쪽 위의 ☆를 눌러 담아 두세요 (키보드: F).</div></div>`;$("vFav").innerHTML=h;return;}
+  h+=`<div class="ctl" style="margin:0 0 12px"><button class="primary" id="fvQuiz">즐겨찾기만 풀기</button><button id="fvHide">${hide?"정답 보이기":"정답 가리기"}</button></div><div class="rows">`;
+  let lec=null;
+  list.slice().sort((a,b)=>a.lec-b.lec||list.indexOf(a)-list.indexOf(b)).forEach(it=>{
+    if(it.lec!==lec){lec=it.lec;h+=`<div class="fav-lec">${esc(LECNAME(lec))} · ${esc(LECTITLE[lec]||"")}</div>`;}
+    const p=favPair(it);
+    h+=`<div class="fav-item"><div class="q"><small>${esc(p.tag)}</small>${esc(p.q)}</div><div class="a${hide?" hid":""}"><span>${esc(p.a)}</span>${p.note?`<small>${esc(p.note)}</small>`:""}</div><button type="button" class="star on" data-unfav="${esc(it.id)}" title="즐겨찾기 해제">★</button></div>`;});
+  h+=`</div>`;$("vFav").innerHTML=h;
+  $("fvHide").onclick=()=>{P.settings.favHide=!hide;save();renderFav();};
+  $("fvQuiz").onclick=()=>startSession(shuffle(list),"즐겨찾기");
+  document.querySelectorAll("#vFav .a.hid").forEach(e=>e.onclick=()=>e.classList.remove("hid"));
+  document.querySelectorAll("[data-unfav]").forEach(b=>b.onclick=()=>{setFav(b.dataset.unfav,false);renderFav();});}
+
 /* ============ record view ============ */
 function renderDash(){
   show("vDash");
@@ -331,6 +363,7 @@ function renderDash(){
 
 /* ============ wiring ============ */
 $("tabStudy").onclick=goHome;
+$("tabFav").onclick=renderFav;
 $("tabDash").onclick=renderDash;
 $("btnStart").onclick=()=>startSession(shuffle(matches()).slice(0,LEN()),scopeLabel());
 $("clrLec").onclick=()=>{F.lecs.clear();renderSetup();};
@@ -339,6 +372,7 @@ $("btnHome").onclick=goHome;
 $("btnQuit").onclick=()=>{if(Object.keys(S.first).length)summary();else{P.session=null;S=null;save();goHome();}};
 document.addEventListener("keydown",e=>{
   if($("vSession").hidden||!cur)return;
+  if((e.key==="f"||e.key==="F")&&document.activeElement.tagName!=="INPUT"){toggleFavBtn(cur.it.id);return;}
   if(e.key==="Enter"){e.preventDefault();if(cur.answered){S.i++;nextCard();}else if(!(isMC(cur.it)))check();}
   else if(/^[1-4]$/.test(e.key)&&!cur.answered&&cur.options&&document.activeElement.tagName!=="INPUT")choose(+e.key-1);
 });
