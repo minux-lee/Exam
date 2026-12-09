@@ -18,7 +18,7 @@ T(13,"Fugue","A form mainly for a solo keyboard instrument in which a theme perv
 F(13,"Name the four voice parts used in a fugue: {{~soprano}}, {{~alto}}, {{~tenor}}, {{~bass}}.");
 C(13,"How many voices does a fugue have in total?",["Three or four","One or two","Five or six","Eight or more"]);
 T(13,"Subject","The main theme of a fugue, stated {{alone::by all voices together;by the orchestra;only at the end}} at the beginning in one of the voices.");
-T(13,"Answer","Another voice's imitation of the main theme of a fugue; it starts on a {{different::the same;an indefinite;a percussive}} tone.");
+T(13,"Answer","In a fugue, the imitation of the main theme in another voice; it starts on a {{different::the same;an indefinite;a percussive}} tone.");
 C(13,"In which order do the entries of a fugue exposition come?",["Subject and answer alternate","All voices state the subject together","All the answers come before the first subject","The coda comes before the subject"]);
 F(13,"Name the sections of a fugue in order: {{Exposition}} → {{Middle section|middle|middle entries}} → {{Final|final section|closing section|closing}} → {{Coda}}.");
 T(13,"Episode","A passage of a fugue developed from the theme, typical of the middle section.");
@@ -34,8 +34,8 @@ F(13,"Bach's The Art of Fugue is a collection of {{~fugues|fugue}} and {{~canons
 /* ================= L14 — Classicism ================= */
 F(14,"The {{Viennese}} School of the Classical era: Haydn, Mozart and Beethoven.");
 F(14,"Name the three composers of the Viennese School of the Classical era: {{~Haydn}}, {{~Mozart}}, {{~Beethoven}}.");
-F(14,"One new challenge for Classical composers was to explore the possibilities of the {{major-minor|major minor|tonal}} system.");
-F(14,"The other new challenge was a large-scale form for instrumental music: {{sonata form|sonata}}.");
+F(14,"One challenge for Classical composers was to explore the possibilities of the {{major-minor|major minor|tonal}} system.");
+F(14,"Classical composers needed a large-scale form for instrumental music; the form they developed was {{sonata form|sonata}}.");
 T(14,"Patronage","Sponsorship by the {{aristocracy|aristocrats|nobility|nobles::merchant class;church;ticket-buying public}}, which gave Classical composers economic security.");
 F(14,"Under aristocratic patronage, music was written for {{social::religious;military;public}} events at court.");
 C(14,"As Classical music moved from the palace to the concert hall, public audiences wanted the latest works. What was the result?",["Composers became more productive", "Composers relied only on older works", "Works were kept for private court use", "Composers turned back to church music"],"Rise of the public concert → greater productivity.");
@@ -53,8 +53,8 @@ F(14,"Classical forms help listeners build {{expectations::memories;opinions;dan
 T(14,"Multimovement cycle|Multi-movement cycle","The sequence of sections or movements that instrumental music follows.");
 F(14,"Classical thinking contrasts {{program}} music, which communicates a story or text, with {{absolute}} music, which communicates through form.");
 C(14,"General scheme of the multimovement cycle: which form does the FIRST movement usually take?",["Sonata-allegro form", "A-B-A form", "Minuet and trio", "Theme and variations"]);
-F(14,"The second movement of the cycle contrasts with the first: it is slow and lyrical, in A-B-A form or {{theme and variations|theme & variations}}.");
-C(14,"General scheme: the optional dancelike THIRD movement was a minuet and trio in the Classical era. What replaced it later?",["Scherzo and trio","Sonata-rondo","Theme and variations","Gigue"]);
+F(14,"In the Classical multimovement cycle, the second movement is slow and lyrical, in A-B-A form or {{theme and variations|theme & variations}}.");
+C(14,"In the Classical multimovement cycle, the optional dancelike THIRD movement was a minuet and trio. What replaced it later?",["Scherzo and trio","Sonata-rondo","Theme and variations","Gigue"]);
 C(14,"General scheme of the multimovement cycle: which forms suit the LAST movement?",["Sonata-allegro, rondo or sonata-rondo", "A-B-A form only", "Minuet and trio only", "Theme and variations on a hymn"]);
 T(14,"Theme and variations|Theme & variations|Variations","A form in which some original ideas are {{retained::removed;reversed;doubled}} while others are {{altered::kept;copied;ignored}}.");
 T(14,"Chamber music","Music for a small ensemble, from two to about ten players.");
@@ -76,7 +76,7 @@ C(15,"How does the recapitulation differ from the exposition?",["The second them
 F(15,"Before the recapitulation begins, the development makes a transition back to the {{tonic}}.");
 F(15,"Name the three main parts of sonata-allegro form in order: {{Exposition}} → {{Development}} → {{Recapitulation}}.");
 T(15,"Minuet","Originally a {{Baroque}} court dance in {{triple|3/4}} meter; it became the third movement of the Classical cycle.");
-F(15,"The Classical third movement plays the {{Minuet}}, then the {{Trio}}, then the first section again.");
+F(15,"In the Classical minuet-and-trio movement, the order is the {{Minuet}}, then the {{Trio}}, then the first section again.");
 T(15,"Da Capo|D.C.","Instruction to return and play again {{from the beginning::from the trio;from the coda;at half speed}}.");
 T(15,"Fine","The mark showing where the piece ends after returning to the start.");
 C(15,"The third movement pairs the minuet with a \"trio\". What is the basic meaning of \"trio\"?",["Music for three instruments", "A three-movement concerto", "A song with three stanzas", "A dance in duple meter"],"In minuet and trio form it comes between the two minuets.");
@@ -104,7 +104,7 @@ F(16,"Beethoven's Third Symphony, which expanded the possibilities of the genre,
 C(16,"Which statement about Beethoven's Fifth Symphony is correct?",["It is viewed as a model of the genre that both fits and pushes beyond the Classical cycle", "It adds vocal soloists and a chorus", "It was originally titled Bonaparte", "It follows the three-section overture plan"]);
 F(16,"Fifth Symphony: one short {{motive|motif}} from the opening dominates the whole symphony.");
 C(16,"What is the rhythm of the Fifth Symphony's main motive?",["Short–short–short–long","Long–short–short–short","Short–long–short–long","Long–long–long–short"]);
-C(16,"Fifth Symphony: which forms do the SECOND and THIRD movements use?",["Theme and variations; scherzo and trio","Sonata-allegro; rondo","Rondo; minuet and trio","A-B-A song form; fugue"]);
+C(16,"Beethoven's Fifth Symphony: which forms do the SECOND and THIRD movements use?",["Theme and variations; scherzo and trio","Sonata-allegro; rondo","Rondo; minuet and trio","A-B-A song form; fugue"]);
 F(16,"The first and last movements of the Fifth Symphony are both in {{sonata-allegro|sonata allegro|sonata}} form.");
 F(16,"In Beethoven's Ninth, the \"{{Choral::Eroica;Pastoral;Military}}\" Symphony, vocal soloists and a {{chorus|choir}} join the orchestra.");
 C(16,"Which text does the finale of Beethoven's Ninth set?",["Schiller's \"Ode to Joy\"", "Goethe's \"Erlkönig\"", "A libretto by Da Ponte", "A Latin Mass"]);
@@ -131,7 +131,7 @@ F(17,"The Magic Flute, Mozart's last opera, belongs to the German genre called {
 T(18,"Romanticism|Romantik","The movement that set emotion and feeling against Classical {{reason::emotion;imagination;nature}}, and subjectivity against {{objectivity::tradition;virtuosity;nationalism}}.");
 C(18,"Which group describes Romanticism rather than Classicism?",["Exuberance, excess, subjectivity","Restraint, caution, objectivity","Reason, thought, balance","Fixed forms, rational argument, restraint"]);
 F(18,"Romantic music expanded the {{~pitch::dynamic;historical;price}} range and the {{~dynamic::pitch;historical;price}} range.");
-F(18,"Romantic music also used rapid changes of {{tempo::instrument;key signature;performer}}, free form, and a close relation to {{literature::mathematics;architecture;church ritual}}.");
+F(18,"Romantic music is marked by rapid changes of {{tempo::instrument;key signature;performer}}, free form, and a close relation to {{literature::mathematics;architecture;church ritual}}.");
 C(18,"Which social change belongs to Romantic music?",["Music moved from palace and church to the public concert hall and orchestras grew", "Music moved from public halls back to aristocratic courts", "Composers depended more on court patronage than before", "Chamber ensembles replaced the orchestra in concert halls"]);
 C(18,"How did the position of musicians change in the Romantic era?",["They gained freedom, and popular solo performers became stars", "They returned to service as court servants", "They stopped performing as soloists", "They worked only for the church"]);
 C(18,"The violinist Paganini and the pianist Liszt illustrate which Romantic phenomenon?",["Popular solo performers becoming \"stars\"","Anonymous court musicians","The decline of instrumental music","The return of opera seria"]);
@@ -164,7 +164,7 @@ C(19,"Which character-piece title suggests something made \"on the spur of the m
 C(19,"Which character-piece title means a \"night piece\"?",["Nocturne","Impromptu","Prelude","Mazurka"]);
 C(19,"Which group lists character-piece genres?",["Prelude, intermezzo, impromptu, nocturne","Allemande, courante, sarabande, gigue","Recitative, aria, chorus, overture","Mass, motet, madrigal, chanson"]);
 F(19,"Piano versions of dances include the Polish {{~mazurka}} and {{~polonaise}}.");
-F(19,"Piano versions of dances also include the Viennese {{waltz}} and the {{scherzo}}.");
+F(19,"Romantic piano versions of dances include the Viennese {{waltz}} and the {{scherzo}}.");
 C(19,"Which group names composers of Romantic piano music?",["Schubert, Chopin, Liszt, Mendelssohn, the Schumanns, Brahms","Monteverdi, Handel, Vivaldi","Rossini, Donizetti, Bellini","Machaut, Josquin, Palestrina"]);
 F(19,"Liszt created a new kind of musical event, the solo piano {{recital}}.");
 C(19,"Why did Liszt place the piano parallel to the front of the stage?",["So the audience could see his every movement", "So the sound would be softer in the hall", "So he could conduct an orchestra from the keyboard", "So a second pianist could sit beside him"]);
