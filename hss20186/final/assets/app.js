@@ -138,8 +138,6 @@ function renderResume(){
 function renderSetup(){
   const focused=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
   renderStats();renderResume();
-  {const mt=tally(ITEMS.filter(i=>MUSTSET.has(i.id)));
-    chips($("fSet"),"set",[["must",`⭐ 필수 ${mt.total}제<em>${mt.done}/${mt.total} 풀어봄 · 외움 ${mt.mastered}</em>`]],F.must?"must":"",()=>{F.must=!F.must;renderSetup();});}
   const scoped=ITEMS.filter(inScope);
   chips($("fStatus"),"st",STATUS.map(([v,l])=>[v,`${l}<em>${scoped.filter(i=>inStatus(i,v)).length}</em>`]),F.status,v=>{F.status=v;renderSetup();});
   const lecs=[...new Set(ITEMS.map(i=>i.lec))].sort((a,b)=>a-b);
