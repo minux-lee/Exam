@@ -6,7 +6,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = $('#app');
 
-  const LEC = { 9: 'L9 Threads', 10: 'L10 CPU scheduling', 11: 'L11 Locks', 12: 'L12 CV & Semaphore', 13: 'L13 Concurrency bugs', 14: 'L14 I/O & Storage', 15: 'L15 File system', 16: 'L16 Fast File System', 17: 'L17 Crash consistency', 18: 'L18 Concluding remark' };
+  const LEC = { 9: 'L9 Threads', 10: 'L10 CPU scheduling', 11: 'L11 Locks', 12: 'L12 CV & Semaphore', 13: 'L13 Concurrency bugs', 14: 'L14 I/O & Storage', 15: 'L15 File system', 16: 'L16 Fast File System', 17: 'L17 Crash consistency' };
   const TYPE = { cloze: '빈칸', tf: 'T/F', mcq: '복수선택', short: '서술', calc: '계산', order: '순서', match: '매칭', sim: '시뮬레이션' };
   const genKind = q => { if (q._gk === undefined) { try { q._gk = QZ.gens[q.gen]().kind === 'sim' ? 'sim' : 'calc'; } catch (e) { q._gk = 'calc'; } } return q._gk; };
   const typeOf = q => (q.t === 'gen' ? genKind(q) : q.t);
