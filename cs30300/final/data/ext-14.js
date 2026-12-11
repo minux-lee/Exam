@@ -14,101 +14,101 @@
       'Device drivers',
       'Interrupt handlers',
       'Hardware',
-    ], { mode: 'recall', distract: ['Flash translation layer', 'CPU scheduler', 'Translation lookaside buffer'], why: 'Requests flow down through these layers and replies flow back up.', ref: 'L14 p.5', lvl: 2 }),
+    ], { id: 'order:14:11slz33', mode: 'recall', distract: ['Flash translation layer', 'CPU scheduler', 'Translation lookaside buffer'], why: 'Requests flow down through these layers and replies flow back up.', ref: 'L14 p.5', lvl: 2 }),
     O(14, 'I/O stack', 'An I/O operation has just been carried out. Put the events on the upward reply path in order.', [
       'The hardware finishes performing the I/O operation',
       'The interrupt handler wakes up the driver',
       'The device driver checks the device status',
       'The device-independent software handles the result (e.g. its buffer)',
       'The user process receives the reply',
-    ], { mode: 'order', why: 'The reply climbs the stack: hardware, interrupt handler, driver, device-independent software, user process.', ref: 'L14 p.5', lvl: 1 }),
+    ], { id: 'order:14:1giyddr', mode: 'order', why: 'The reply climbs the stack: hardware, interrupt handler, driver, device-independent software, user process.', ref: 'L14 p.5', lvl: 1 }),
     O(14, 'HDD access', 'An OS using LBA reads one block from an HDD whose head is on another cylinder. Recall the steps in order.', [
       'The OS issues a read for a logical block address',
       'The disk maps the LBA to a physical location',
       'The arm seeks to the target cylinder',
       'The disk waits for the sector to rotate under the head',
       'The data is transferred from the surface to the controller and host',
-    ], { mode: 'recall', distract: ['The OS computes the cylinder, head and sector from the disk geometry', 'The controller erases the target block', 'The FTL looks up its page map table'], why: 'With LBA the disk, not the OS, does the physical mapping. Then T = seek + rotation + transfer.', ref: 'L14 p.10-11', lvl: 2 }),
+    ], { id: 'order:14:elvu21', mode: 'recall', distract: ['The OS computes the cylinder, head and sector from the disk geometry', 'The controller erases the target block', 'The FTL looks up its page map table'], why: 'With LBA the disk, not the OS, does the physical mapping. Then T = seek + rotation + transfer.', ref: 'L14 p.10-11', lvl: 2 }),
     O(14, 'flash erase', 'Follow one NAND flash location through its life. Put the events in order.', [
       'The block is erased, so all of its bits are 1',
       'A page is programmed: selected bits change from 1 to 0',
       'The software needs some of those 0 bits to become 1 again',
       'The whole block containing the page is erased',
-    ], { mode: 'order', why: 'Programming only goes 1 -> 0. Getting a 1 back requires a bulk (block) erase.', ref: 'L14 p.22', lvl: 1 }),
+    ], { id: 'order:14:1mvvpd6', mode: 'order', why: 'Programming only goes 1 -> 0. Getting a 1 back requires a bulk (block) erase.', ref: 'L14 p.22', lvl: 1 }),
     O(14, 'FTL read', 'A host reads a logical page from a page-mapped SSD. Recall the steps in order.', [
       'The host requests a logical page number',
       'The FTL indexes the page map table with that number',
       'The table entry gives the physical page number (PPN)',
       'The flash page at that PPN is read',
-    ], { mode: 'recall', distract: ['The block containing the page is erased', 'The data is programmed into the next free page', 'The disk arm seeks to the cylinder of that page'], why: 'A read only translates the address; it changes neither the map nor the flash.', ref: 'L14 p.26', lvl: 1 }),
+    ], { id: 'order:14:38gwb4', mode: 'recall', distract: ['The block containing the page is erased', 'The data is programmed into the next free page', 'The disk arm seeks to the cylinder of that page'], why: 'A read only translates the address; it changes neither the map nor the flash.', ref: 'L14 p.26', lvl: 1 }),
     O(14, 'FTL write', 'The host overwrites a logical page that is already mapped, and free pages exist. Recall what happens, in order.', [
       'The host issues a write to the same logical page number as before',
       'The FTL chooses the next free physical page',
       'The new data is programmed into that free page',
       'The mapping entry is redirected to the new page and the old page is marked invalid',
-    ], { mode: 'recall', distract: ['The old physical page is reprogrammed in place', 'The block holding the old page is erased before anything is written', 'The host is told to use a new logical page number'], why: 'No in-place update: write elsewhere, then fix the map and invalidate the stale copy.', ref: 'L14 p.25, 27-30', lvl: 2 }),
+    ], { id: 'order:14:s1u24t', mode: 'recall', distract: ['The old physical page is reprogrammed in place', 'The block holding the old page is erased before anything is written', 'The host is told to use a new logical page number'], why: 'No in-place update: write elsewhere, then fix the map and invalidate the stale copy.', ref: 'L14 p.25, 27-30', lvl: 2 }),
     O(14, 'HDD geometry', 'Order these HDD units from the smallest to the largest.', [
       'A sector',
       'A track (one concentric circle on a platter)',
       'A cylinder (same-radius tracks across the platters)',
       'All cylinders of the whole drive',
-    ], { mode: 'order', why: 'Sectors make up a track, same-radius tracks make up a cylinder, and the cylinders cover the drive.', ref: 'L14 p.9', lvl: 1 }),
+    ], { id: 'order:14:7xmf94', mode: 'order', why: 'Sectors make up a track, same-radius tracks make up a cylinder, and the cylinders cover the drive.', ref: 'L14 p.9', lvl: 1 }),
 
     X(14, 'device interface', 'Match each device-interaction concern with the two alternatives the lecture gives for it.', [
       ['Control', 'Special instructions (`in`/`out`) vs. memory-mapped I/O'],
       ['Data transfer', 'Programmed I/O vs. DMA'],
       ['Status check', 'Polling vs. interrupts'],
-    ], { why: 'Three independent design choices: how to command the device, how to move data, how to learn its state.', ref: 'L14 p.3', lvl: 1 }),
+    ], { id: 'match:14:16ub9fw', why: 'Three independent design choices: how to command the device, how to move data, how to learn its state.', ref: 'L14 p.3', lvl: 1 }),
     X(14, 'I/O stack', 'Match each I/O stack layer with its job.', [
       ['User processes', 'Make the I/O call, format I/O, spooling'],
       ['Device-independent software', 'Naming, protection, blocking, buffering, allocation'],
       ['Device drivers', 'Set up device registers, check status'],
       ['Interrupt handlers', 'Wake up the driver when I/O has completed'],
       ['Hardware', 'Perform the I/O operation'],
-    ], { why: 'Common services sit above the device-specific driver code.', ref: 'L14 p.5', lvl: 1 }),
+    ], { id: 'match:14:3owznp', why: 'Common services sit above the device-specific driver code.', ref: 'L14 p.5', lvl: 1 }),
     X(14, 'HDD geometry', 'Match each HDD term with its description.', [
       ['Spindle', 'The shaft on which the platters rotate'],
       ['Track', 'One concentric circle on a platter'],
       ['Sector', 'A piece of a track'],
       ['Cylinder', 'The tracks of equal radius across all platters'],
       ['Read-write head', 'Sits at the end of an arm and accesses the surface'],
-    ], { why: 'The arm assembly moves the heads between cylinders while the spindle rotates the platters.', ref: 'L14 p.9', lvl: 1 }),
+    ], { id: 'match:14:1q6nytl', why: 'The arm assembly moves the heads between cylinders while the spindle rotates the platters.', ref: 'L14 p.9', lvl: 1 }),
     X(14, 'NAND constraints', 'Match each NAND flash constraint with the technique that addresses it.', [
       ['No in-place update', 'Sector remapping (address translation)'],
       ['Bit errors', 'Error correction codes'],
       ['Factory-marked or run-time bad blocks', 'Bad block remapping'],
       ['Limited program/erase cycles', 'Wear-leveling'],
-    ], { why: 'The SSD software hides each physical limitation behind its own technique.', ref: 'L14 p.21', lvl: 1 }),
+    ], { id: 'match:14:1e7li57', why: 'The SSD software hides each physical limitation behind its own technique.', ref: 'L14 p.21', lvl: 1 }),
     X(14, 'flash operations', 'Match each item with how it behaves in NAND flash.', [
       ['Program (write)', 'Changes bits 1 -> 0, one page at a time'],
       ['Erase', 'Changes bits 0 -> 1, one whole block at a time'],
       ['Read', 'Retrieves stored data without changing any bit'],
       ['Overwrite in place', 'Not supported; new data must go somewhere else'],
-    ], { why: 'The erase unit is larger than the program unit, which is why in-place update is impractical.', ref: 'L14 p.22, 25', lvl: 2 }),
+    ], { id: 'match:14:4d5b9a', why: 'The erase unit is larger than the program unit, which is why in-place update is impractical.', ref: 'L14 p.22, 25', lvl: 2 }),
     X(14, 'SSD internals', 'Match each part inside an SSD with its role.', [
       ['Host interface controller', 'Connects to the host over SATA, SAS or PCIe'],
       ['Embedded CPU with SRAM', 'Executes software inside the drive'],
       ['DRAM controller', 'Manages the DRAM outside the controller chip'],
       ['Flash controllers', 'Drive separate flash memory buses to NAND arrays in parallel'],
-    ], { why: 'Several flash controllers on separate buses let the SSD access NAND in parallel.', ref: 'L14 p.24', lvl: 2 }),
+    ], { id: 'match:14:1mgcp8s', why: 'Several flash controllers on separate buses let the SSD access NAND in parallel.', ref: 'L14 p.24', lvl: 2 }),
     X(14, 'SSD terms', 'Match each term with its meaning.', [
       ['FTL', 'Software layer that makes flash emulate a block device'],
       ['Page map table', 'Translates a logical page number to a physical page number'],
       ['TRIM', 'Command used so that deletions are made known to the SSD'],
       ['F2FS', 'A flash-aware file system in Linux'],
       ['Invalid page', 'A physical page still holding an outdated copy'],
-    ], { why: 'The map and invalidation belong to the FTL; TRIM and flash-aware file systems are OS-side support.', ref: 'L14 p.23-31', lvl: 2 }),
+    ], { id: 'match:14:pioa9m', why: 'The map and invalidation belong to the FTL; TRIM and flash-aware file systems are OS-side support.', ref: 'L14 p.23-31', lvl: 2 }),
     X(14, 'NAND types', 'Match each NAND type with its properties.', [
       ['SLC', '1 bit per cell, endurance bound below 100K P/E cycles'],
       ['MLC', '2 bits per cell, endurance bound below 3K P/E cycles'],
       ['TLC', '3 bits per cell, endurance bound below 1K P/E cycles'],
-    ], { why: 'Packing more bits into a cell lowers the number of program/erase cycles it survives.', ref: 'L14 p.17, 21', lvl: 2 }),
+    ], { id: 'match:14:6f36ci', why: 'Packing more bits into a cell lowers the number of program/erase cycles it survives.', ref: 'L14 p.17, 21', lvl: 2 }),
 
     SIM(14, 'addressing', 'A disk uses LBA with 512-byte blocks. Requests are written as <start LBA, number of blocks>. The host issues Read <6, 3> and then Write <14, 5>.', { text: 'Read  <6, 3>\nWrite <14, 5>' }, [
       { label: 'Last LBA covered by the read', ans: 8 },
       { label: 'Last LBA covered by the write', ans: 18 },
       { label: 'Number of bytes written', ans: 2560, unit: 'bytes' },
-    ], { steps: 'Read <6, 3> covers LBA 6, 7, 8.\nWrite <14, 5> covers LBA 14, 15, 16, 17, 18.\nBytes written = 5 x 512 = 2560.', ref: 'L14 p.10', lvl: 1 }),
+    ], { id: 'sim:14:3te9vj', steps: 'Read <6, 3> covers LBA 6, 7, 8.\nWrite <14, 5> covers LBA 14, 15, 16, 17, 18.\nBytes written = 5 x 512 = 2560.', ref: 'L14 p.10', lvl: 1 }),
   ]);
 
   /* ============================== generated: rotation and seek ============================== */
@@ -250,11 +250,11 @@
   QZ.GEN_LABEL.l14_bits = 'flash program / erase bit changes';
 
   QZ.add([
-    G(14, 'HDD performance', 'l14_rotation', { ref: 'L14 p.11-12', lvl: 2 }),
-    G(14, 'HDD performance', 'l14_tio', { ref: 'L14 p.11-12', lvl: 2 }),
-    G(14, 'HDD performance', 'l14_randseq', { ref: 'L14 p.12', lvl: 3 }),
-    G(14, 'FTL', 'l14_ftl', { ref: 'L14 p.26-30', lvl: 3 }),
-    G(14, 'FTL', 'l14_ftlRead', { ref: 'L14 p.26', lvl: 2 }),
-    G(14, 'NAND', 'l14_bits', { ref: 'L14 p.22', lvl: 2 }),
+    G(14, 'HDD performance', 'l14_rotation', { id: 'gen:14:h687wl', ref: 'L14 p.11-12', lvl: 2 }),
+    G(14, 'HDD performance', 'l14_tio', { id: 'gen:14:1vkan29', ref: 'L14 p.11-12', lvl: 2 }),
+    G(14, 'HDD performance', 'l14_randseq', { id: 'gen:14:ye4g8z', ref: 'L14 p.12', lvl: 3 }),
+    G(14, 'FTL', 'l14_ftl', { id: 'gen:14:1vkabkr', ref: 'L14 p.26-30', lvl: 3 }),
+    G(14, 'FTL', 'l14_ftlRead', { id: 'gen:14:3fh8hj', ref: 'L14 p.26', lvl: 2 }),
+    G(14, 'NAND', 'l14_bits', { id: 'gen:14:rmvkx3', ref: 'L14 p.22', lvl: 2 }),
   ]);
 })();

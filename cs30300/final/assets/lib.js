@@ -38,7 +38,9 @@
         : q.t === 'match' ? (q.q || '') + '|' + (q.pairs || []).map(p => p[0]).join('|')
         : q.t === 'sim' ? (q.q || '') + '|' + (q.fields || []).map(f => f.label).join('|')
         : (q.text || q.q || '');
-      q.id = q.t + ':' + q.lec + ':' + hash(key);
+      /* id는 데이터에 고정해 둔다(o.id). 학습 기록·'제외'가 id로 저장되므로 본문을 고쳐도 유지된다.
+         id가 없는 새 문항만 임시로 본문 해시를 쓰며, tools/freeze-ids.js가 그 값을 파일에 써 넣는다. */
+      if (!q.id) { q.id = q.t + ':' + q.lec + ':' + hash(key); q.autoId = true; }
       if (q.t === 'mcq') q.ansIdx = [...q.ans].map(ch => ch.charCodeAt(0) - 97);
       if (q.t === 'sim') QZ.normSim(q);
       if (q.t === 'calc') q.kind = typeof q.ans === 'number' ? 'num' : 'text';

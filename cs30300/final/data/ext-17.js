@@ -10,7 +10,7 @@
       'Wait with a write barrier until the journal write has completed',
       'Journal commit: write the commit block TxE',
       'Checkpoint: write the blocks to their final locations',
-    ], { mode: 'recall', distract: ['Write the new blocks to their final locations first', 'Run fsck over the whole disk'], why: 'Write-ahead logging: the journal is complete and committed before the final locations are touched.', ref: 'L17 p.16-18', lvl: 1, lab: true }),
+    ], { id: 'order:17:yq7181', mode: 'recall', distract: ['Write the new blocks to their final locations first', 'Run fsck over the whole disk'], why: 'Write-ahead logging: the journal is complete and committed before the final locations are touched.', ref: 'L17 p.16-18', lvl: 1, lab: true }),
     O(17, 'application', 'Order the system calls of the correct atomic update of /a/file from Foo to Bar.', [
       'creat(/a/log)',
       'write(/a/log, "Foo")',
@@ -19,7 +19,7 @@
       'write(/a/file, "Bar")',
       'fsync(/a/file)',
       'unlink(/a/log)',
-    ], { mode: 'order', why: 'The log with the old content and its directory entry must be durable before the file is modified; the log is removed last.', ref: 'L17 p.24', lvl: 2 }),
+    ], { id: 'order:17:1rclo1w', mode: 'order', why: 'The log with the old content and its directory entry must be durable before the file is modified; the log is removed last.', ref: 'L17 p.24', lvl: 2 }),
     O(17, 'application', 'Recall the correct version of the atomic update, including the fsync calls, in order.', [
       'Create the log file /a/log',
       'Write the old content "Foo" to the log',
@@ -28,36 +28,36 @@
       'Write the new content "Bar" to /a/file',
       'fsync /a/file',
       'Unlink /a/log',
-    ], { mode: 'recall', distract: ['Truncate /a/file before the log is durable', 'Rename /a/file to /a/log'], why: 'Old content backed up and made durable (file and directory entry), then new content, then the log is removed.', ref: 'L17 p.24', lvl: 3 }),
+    ], { id: 'order:17:11wpozi', mode: 'recall', distract: ['Truncate /a/file before the log is durable', 'Rename /a/file to /a/log'], why: 'Old content backed up and made durable (file and directory entry), then new content, then the log is removed.', ref: 'L17 p.24', lvl: 3 }),
 
     X(17, 'partial writes', 'Match each partial write of an append with its consequence.', [
       ['Only the data block Db', 'Nothing refers to it and the bitmap says free: same as no write'],
       ['Only the updated data bitmap', 'Space leak: block marked used but no inode points to it'],
       ['Only the updated inode', 'Inode points to a block marked free: stale data, possible double allocation'],
       ['Updated inode and bitmap, no Db', 'Metadata consistent, but the file reads garbage'],
-    ], { why: 'Inconsistency arises when inode and bitmap disagree; consistent metadata does not mean correct data.', ref: 'L17 p.6-9', lvl: 2 }),
+    ], { id: 'match:17:14sdamv', why: 'Inconsistency arises when inode and bitmap disagree; consistent metadata does not mean correct data.', ref: 'L17 p.6-9', lvl: 2 }),
     X(17, 'fsck repairs', 'Match each inconsistency with what fsck does.', [
       ['An inode with no directory entry (lost file)', 'Creates a temporary file in /lost+found'],
       ['Inode link count differs from the number of directory entries', 'Corrects the link count'],
       ['Data bitmap disagrees with the block pointers of the inodes', 'Makes the bitmap match what the inodes use'],
-    ], { why: 'fsck scans the structures and repairs them to some consistent state.', ref: 'L17 p.13-14', lvl: 2 }),
+    ], { id: 'match:17:vxpdwu', why: 'fsck scans the structures and repairs them to some consistent state.', ref: 'L17 p.13-14', lvl: 2 }),
     X(17, 'recovery', 'Match each crash time with the recovery action and result.', [
       ['Before TxE is on disk', 'Discard the journal: file system rolled back'],
       ['After TxE, before the checkpoint finishes', 'Redo from the journal (roll-forward)'],
       ['Application crash with only a single write() in progress', 'Possible mixture such as Fao or For (not atomic)'],
-    ], { why: 'The commit block decides between discard and redo; a bare write has no such protection.', ref: 'L17 p.19-22', lvl: 2, lab: true }),
+    ], { id: 'match:17:1cni3h7', why: 'The commit block decides between discard and redo; a bare write has no such protection.', ref: 'L17 p.19-22', lvl: 2, lab: true }),
     X(17, 'journaling terms', 'Match each term with its description.', [
       ['Data journaling', 'The journal contains the data block as well as metadata'],
       ['Metadata journaling', 'The data block is not written to the journal'],
       ['Ordered mode (ext3/4)', 'Data is written to disk before the journal commit'],
       ['Journal checksum', 'Lets the commit skip the write barrier'],
       ['Circular log', 'Journal space of finished transactions is reused'],
-    ], { why: 'These are the variants and optimizations on the journaling slides.', ref: 'L17 p.17, p.21', lvl: 2, lab: true }),
+    ], { id: 'match:17:1bum9cp', why: 'These are the variants and optimizations on the journaling slides.', ref: 'L17 p.17, p.21', lvl: 2, lab: true }),
     X(17, 'fsck vs journaling', 'Match each property with the method.', [
       ['Scans the whole file system after a crash', 'fsck'],
       ['Scans only the journaling area after a crash', 'Journaling'],
       ['Records changes in a separate area before applying them', 'Write-ahead logging'],
-    ], { why: 'fsck is slow and generic; journaling records intent first.', ref: 'L17 p.15-16', lvl: 1 }),
+    ], { id: 'match:17:1pm5nyo', why: 'fsck is slow and generic; journaling records intent first.', ref: 'L17 p.15-16', lvl: 1 }),
   ]);
 
   /* ============================== generated: partial writes of an append ============================== */
@@ -107,7 +107,7 @@
   QZ.GEN_LABEL.l17_journal = 'journal recovery after a crash';
 
   QZ.add([
-    G(17, 'scenarios', 'l17_partial', { ref: 'L17 p.5-11', lvl: 2 }),
-    G(17, 'recovery', 'l17_journal', { ref: 'L17 p.17-20', lvl: 2, lab: true }),
+    G(17, 'scenarios', 'l17_partial', { id: 'gen:17:hozyyt', ref: 'L17 p.5-11', lvl: 2 }),
+    G(17, 'recovery', 'l17_journal', { id: 'gen:17:14q2dcj', ref: 'L17 p.17-20', lvl: 2, lab: true }),
   ]);
 })();

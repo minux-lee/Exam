@@ -16,7 +16,7 @@
       'T2 stores 1 into g',
       'Context switch back to T1',
       'T1 stores 1 into g',
-    ], { mode: 'order', why: 'T1\'s a0 is restored with its context, so its final store writes 1 again; two increments leave g = 1.', ref: 'L11 p.4', lvl: 1 }),
+    ], { id: 'order:11:3ptkqx', mode: 'order', why: 'T1\'s a0 is restored with its context, so its final store writes 1 again; two increments leave g = 1.', ref: 'L11 p.4', lvl: 1 }),
     O(11, 'naive lock', 'With acquire() = while (l->held); l->held = 1; recall how two threads both end up inside the critical section. The lock starts free; T1 runs first, is preempted between the test and the set, and runs again only after T2 is inside.', [
       'T1 tests held, sees 0 and leaves the while loop',
       'The CPU switches to T2',
@@ -24,41 +24,41 @@
       'T2 sets held = 1 and enters the critical section',
       'The CPU switches back to T1',
       'T1 sets held = 1 and also enters the critical section',
-    ], { mode: 'recall', distract: ['T2 sees held == 1 and spins', 'T1 tests held again and sees 1', 'T2 calls release() before T1 resumes'], why: 'T1 already finished its test, so it does not look at held again. The test and the set are not atomic.', ref: 'L11 p.14', lvl: 2 }),
+    ], { id: 'order:11:4ggqsf', mode: 'recall', distract: ['T2 sees held == 1 and spins', 'T1 tests held again and sees 1', 'T2 calls release() before T1 resumes'], why: 'T1 already finished its test, so it does not look at held again. The test and the set are not atomic.', ref: 'L11 p.14', lvl: 2 }),
     O(11, 'ticket lock', 'A thread uses a ticket lock that is currently held by someone else. Recall what happens to this thread from calling acquire() until the next waiter after it can proceed.', [
       'Atomically fetch-and-add 1 to ticket, keeping the old value as myturn',
       'Spin while turn differs from myturn',
       'turn becomes equal to myturn, so the thread enters the critical section',
       'On release, add 1 to turn',
       'The thread holding the following number leaves its spin loop',
-    ], { mode: 'recall', distract: ['Atomically increment turn to take a number', 'On release, reset ticket to 0', 'On release, set a held flag to 0 so that any spinner may win'], why: 'ticket hands out numbers; turn says whose number is being served. Release advances turn, which yields FIFO order.', ref: 'L11 p.18-19', lvl: 2 }),
+    ], { id: 'order:11:1q7zkho', mode: 'recall', distract: ['Atomically increment turn to take a number', 'On release, reset ticket to 0', 'On release, set a held flag to 0 so that any spinner may win'], why: 'ticket hands out numbers; turn says whose number is being served. Release advances turn, which yields FIFO order.', ref: 'L11 p.18-19', lvl: 2 }),
     O(11, 'lock', 'T1 already holds the lock when T2 calls acquire(), and T2 makes that call before T1 reads the balance. Order the events.', [
       'T2 calls acquire() and starts waiting',
       'T1 reads, subtracts and writes the balance',
       'T1 calls release()',
       'T2\'s acquire() returns',
       'T2 reads the balance written by T1',
-    ], { mode: 'order', why: 'T2 cannot enter until T1 releases, so it reads the updated balance and no update is lost.', ref: 'L11 p.10', lvl: 1, lab: true }),
+    ], { id: 'order:11:mz0thg', mode: 'order', why: 'T2 cannot enter until T1 releases, so it reads the updated balance and no update is lost.', ref: 'L11 p.10', lvl: 1, lab: true }),
 
     /* ---------- MATCH ---------- */
     X(11, 'atomic', 'Match each primitive with its behaviour.', [
       ['TestAndSet', 'Always stores the given new value and returns the old one'],
       ['CompareAndSwap', 'Stores the new value only if the old one equals an expected value; returns the old one'],
       ['FetchAndAdd', 'Adds an amount to the value and returns the old one'],
-    ], { why: 'All three are atomic read-modify-write operations that return the old value; they differ in what they write.', ref: 'L11 p.15-18', lvl: 1 }),
+    ], { id: 'match:11:1pt67u1', why: 'All three are atomic read-modify-write operations that return the old value; they differ in what they write.', ref: 'L11 p.15-18', lvl: 1 }),
     X(11, 'atomic', 'Match each x86 instruction with the primitive it supports.', [
       ['xchg', 'Test-And-Set (exchange memory with a register)'],
       ['cmpxchg', 'Compare-And-Swap'],
       ['xadd', 'Fetch-And-Add'],
       ['cli', 'Disabling interrupts'],
-    ], { why: 'xchg = exchange (RISC-V: amoswap), cmpxchg = compare and exchange, xadd = exchange and add, cli = disable interrupts (sti enables).', ref: 'L11 p.12-18', lvl: 2 }),
+    ], { id: 'match:11:132krdl', why: 'xchg = exchange (RISC-V: amoswap), cmpxchg = compare and exchange, xadd = exchange and add, cli = disable interrupts (sti enables).', ref: 'L11 p.12-18', lvl: 2 }),
     X(11, 'requirements', 'Match each lock criterion with its meaning.', [
       ['Mutual exclusion', 'Only one thread is in the critical section at a time'],
       ['Progress', 'If several threads want to enter, one of them must be allowed to proceed'],
       ['Bounded waiting', 'Each waiting thread must eventually be allowed to enter'],
       ['Fairness', 'Each thread gets a fair chance at acquiring the lock'],
       ['Performance', 'Time overhead of the lock, with and without contention'],
-    ], { why: 'Progress is about some thread; bounded waiting is about each thread.', ref: 'L11 p.11', lvl: 1 }),
+    ], { id: 'match:11:1vfgl54', why: 'Progress is about some thread; bounded waiting is about each thread.', ref: 'L11 p.11', lvl: 1 }),
     X(11, 'terms', 'Match each term with its description.', [
       ['Race condition', 'Concurrent access to a shared resource makes the outcome depend on timing'],
       ['Critical section', 'Code that accesses a shared resource'],
@@ -66,18 +66,18 @@
       ['Heisenbug', 'A hard-to-debug, timing-dependent bug'],
       ['Spinlock', 'A waiter busy-waits until the lock is free'],
       ['Mutex', 'A waiter blocks until the lock is free'],
-    ], { why: 'The race is the problem, the critical section is where it happens, mutual exclusion is the property needed, and locks (spinning or blocking) provide it.', ref: 'L11 p.6-9', lvl: 1 }),
+    ], { id: 'match:11:1o9b6ud', why: 'The race is the problem, the critical section is where it happens, mutual exclusion is the property needed, and locks (spinning or blocking) provide it.', ref: 'L11 p.6-9', lvl: 1 }),
     X(11, 'sharing', 'Match each kind of data with where it lives and whether threads share it.', [
       ['Local variable', 'On a thread\'s own stack; not shared'],
       ['Global variable', 'In the static data segment; accessible by any thread'],
       ['Dynamic object', 'On the heap; shared through pointers'],
-    ], { why: 'Only the stack is per thread. A pointer to a local should never be given to another thread.', ref: 'L11 p.5', lvl: 1 }),
+    ], { id: 'match:11:auvvzu', why: 'Only the stack is per thread. A pointer to a local should never be given to another thread.', ref: 'L11 p.5', lvl: 1 }),
     X(11, 'implementations', 'Match each lock implementation with its characteristic.', [
       ['Disabling interrupts', 'Kernel only; works on a single processor but not on a multiprocessor'],
       ['Held flag with plain load and store', 'Two threads can both pass the test and enter'],
       ['Test-And-Set spinlock', 'Mutual exclusion on multicore, with no guaranteed order of entry'],
       ['Ticket lock', 'Threads enter in the order in which they took numbers'],
-    ], { why: 'Each step fixes a weakness: atomic instructions give multicore mutual exclusion, and the ticket lock adds bounded waiting.', ref: 'L11 p.12-19', lvl: 2, lab: true }),
+    ], { id: 'match:11:1m3tdsy', why: 'Each step fixes a weakness: atomic instructions give multicore mutual exclusion, and the ticket lock adds bounded waiting.', ref: 'L11 p.12-19', lvl: 2, lab: true }),
 
     /* ---------- fixed SIM ---------- */
     SIM(11, 'implementations', 'Fill in yes or no for each property.', {
@@ -89,7 +89,7 @@
       { label: 'C: guarantees bounded waiting?', ans: 'no|n' },
       { label: 'D: mutual exclusion on a multiprocessor?', ans: 'yes|y' },
       { label: 'D: guarantees bounded waiting?', ans: 'yes|y' },
-    ], { steps: 'A: interrupt disable is local to one CPU -> no.\nB: another thread can slip between test and set -> no.\nC: atomic exchange -> mutual exclusion yes, but spinners are unordered -> no bounded waiting.\nD: atomic Fetch-And-Add and turn order -> both yes.', ref: 'L11 p.13-19', lvl: 2 }),
+    ], { id: 'sim:11:opwxr2', steps: 'A: interrupt disable is local to one CPU -> no.\nB: another thread can slip between test and set -> no.\nC: atomic exchange -> mutual exclusion yes, but spinners are unordered -> no bounded waiting.\nD: atomic Fetch-And-Add and turn order -> both yes.', ref: 'L11 p.13-19', lvl: 2 }),
   ]);
 
   /* ============================== generated: three threads run g++ ============================== */
@@ -250,10 +250,10 @@
   QZ.GEN_LABEL.l11_naive = 'Broken load/store lock trace';
 
   QZ.add([
-    G(11, 'race', 'l11_inc', { ref: 'L11 p.4', lvl: 3 }),
-    G(11, 'race', 'l11_withdraw', { ref: 'L11 p.2-3', lvl: 2 }),
-    G(11, 'ticket lock', 'l11_ticket', { ref: 'L11 p.18-19', lvl: 3 }),
-    G(11, 'atomic', 'l11_atomic', { ref: 'L11 p.15-18', lvl: 2 }),
-    G(11, 'naive lock', 'l11_naive', { ref: 'L11 p.14', lvl: 3 }),
+    G(11, 'race', 'l11_inc', { id: 'gen:11:1vi64r0', ref: 'L11 p.4', lvl: 3 }),
+    G(11, 'race', 'l11_withdraw', { id: 'gen:11:ghldo', ref: 'L11 p.2-3', lvl: 2 }),
+    G(11, 'ticket lock', 'l11_ticket', { id: 'gen:11:6082za', ref: 'L11 p.18-19', lvl: 3 }),
+    G(11, 'atomic', 'l11_atomic', { id: 'gen:11:1synoz3', ref: 'L11 p.15-18', lvl: 2 }),
+    G(11, 'naive lock', 'l11_naive', { id: 'gen:11:1usa98l', ref: 'L11 p.14', lvl: 3 }),
   ]);
 })();

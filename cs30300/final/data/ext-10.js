@@ -16,19 +16,19 @@
       'Pick a task from the run queue according to the scheduling algorithm',
       'Kick the running task out of the CPU',
       'Make the selected task run on the CPU',
-    ], { mode: 'recall', distract: ['Delete every unselected task from the run queue', 'Wait for the running task to finish its whole job', 'Ask the selected task how long it will run'], why: 'Only the first step depends on the policy. The switch happens only when the selected task differs from the running one.', ref: 'L10 p.6', lvl: 1, lab: true }),
+    ], { id: 'order:10:15ualxe', mode: 'recall', distract: ['Delete every unselected task from the run queue', 'Wait for the running task to finish its whole job', 'Ask the selected task how long it will run'], why: 'Only the first step depends on the policy. The switch happens only when the selected task differs from the running one.', ref: 'L10 p.6', lvl: 1, lab: true }),
     O(10, 'rr', 'Jobs are waiting in a round-robin run queue. Recall what happens, in order, during one turn of job J that does not finish in this turn.', [
       'J is taken from the front of the run queue',
       'J runs on the CPU for one time slice',
       'The time slice of J expires',
       'J goes to the back of the circular queue and the next job is switched in',
-    ], { mode: 'recall', distract: ['J is moved to the front of the queue so it can finish', 'J is removed from the system', 'The scheduler picks the job with the shortest remaining time'], why: 'RR cycles through a circular FIFO queue and never looks at job lengths.', ref: 'L10 p.19', lvl: 1, lab: true }),
+    ], { id: 'order:10:1u3rinz', mode: 'recall', distract: ['J is moved to the front of the queue so it can finish', 'J is removed from the system', 'The scheduler picks the job with the shortest remaining time'], why: 'RR cycles through a circular FIFO queue and never looks at job lengths.', ref: 'L10 p.19', lvl: 1, lab: true }),
     O(10, 'stcf', 'Under STCF, a new job enters while another job is running and the new one turns out to have the least time left. Put the events in order.', [
       'The new job enters the system',
       'The scheduler determines the remaining time of the existing jobs and of the new job',
       'The job with the least time left (here the new one) is selected',
       'The running job is preempted and the selected job runs',
-    ], { mode: 'order', why: 'The comparison uses remaining times, and only then can the scheduler decide to preempt.', ref: 'L10 p.15', lvl: 1 }),
+    ], { id: 'order:10:jvvjuj', mode: 'order', why: 'The comparison uses remaining times, and only then can the scheduler decide to preempt.', ref: 'L10 p.15', lvl: 1 }),
     O(10, 'development', 'Put the steps of the development of scheduling ideas in the order they build on each other (from the simplest setting to the general one).', [
       'FIFO under all five workload assumptions',
       'Jobs differ in length: the convoy effect motivates SJF',
@@ -36,7 +36,7 @@
       'Response time becomes a goal: round robin',
       'Jobs perform I/O: treat each CPU burst as a job',
       'Run times are unknown: MLFQ learns from observed behavior',
-    ], { mode: 'order', why: 'Assumptions are relaxed one at a time: equal length, simultaneous arrival, (new metric), no I/O, and finally known run time.', ref: 'L10 p.7-27', lvl: 2 }),
+    ], { id: 'order:10:lqrweg', mode: 'order', why: 'Assumptions are relaxed one at a time: equal length, simultaneous arrival, (new metric), no I/O, and finally known run time.', ref: 'L10 p.7-27', lvl: 2 }),
     O(10, 'states', 'A new process is admitted, runs, reads from disk once, runs again and exits (no other preemption). Put its transitions in order.', [
       'New to Ready: the process is admitted',
       'Ready to Running: first dispatch by the scheduler',
@@ -44,13 +44,13 @@
       'Waiting to Ready: the I/O completes',
       'Ready to Running: second dispatch',
       'Running to Terminated: it calls exit',
-    ], { mode: 'order', why: 'After I/O completion the process has to be dispatched again; there is no direct Waiting to Running transition.', ref: 'L10 p.9', lvl: 1 }),
+    ], { id: 'order:10:1ecjlem', mode: 'order', why: 'After I/O completion the process has to be dispatched again; there is no direct Waiting to Running transition.', ref: 'L10 p.9', lvl: 1 }),
     O(10, 'mlfq', 'A job that only computes is alone in a three-queue MLFQ with priority boost. Recall its life in order, from arrival until just after the first boost (the boost comes after it reached the bottom).', [
       'It is placed in the highest queue',
       'It uses up its allotment there and moves down to the middle queue',
       'It uses up its allotment there and moves down to the lowest queue',
       'The period S elapses and it is moved back to the highest queue',
-    ], { mode: 'recall', distract: ['It is placed in the lowest queue because its length is unknown', 'It moves up one queue for using the whole allotment', 'The boost terminates jobs in the lowest queue'], why: 'Rule 3 (enter at the top), Rule 4 (demote on used-up allotment), Rule 5 (boost).', ref: 'L10 p.28-33', lvl: 1 }),
+    ], { id: 'order:10:ybw99j', mode: 'recall', distract: ['It is placed in the lowest queue because its length is unknown', 'It moves up one queue for using the whole allotment', 'The boost terminates jobs in the lowest queue'], why: 'Rule 3 (enter at the top), Rule 4 (demote on used-up allotment), Rule 5 (boost).', ref: 'L10 p.28-33', lvl: 1 }),
 
     X(10, 'metrics and terms', 'Match each term with its meaning.', [
       ['Turnaround time', 'Completion time minus arrival time'],
@@ -58,62 +58,62 @@
       ['Convoy effect', 'Short jobs queue up behind a long one, inflating the average'],
       ['Starvation', 'A job may never get to run'],
       ['Time slice', 'Interval a job may run before round robin switches to the next'],
-    ], { why: 'The two time metrics share the starting point (arrival) but end at different moments.', ref: 'L10 p.7-19', lvl: 1 }),
+    ], { id: 'match:10:1ux7gpg', why: 'The two time metrics share the starting point (arrival) but end at different moments.', ref: 'L10 p.7-19', lvl: 1 }),
     X(10, 'algorithms', 'Match each scheduling algorithm with its selection rule.', [
       ['FIFO', 'Serve jobs in arrival order'],
       ['SJF', 'Pick the shortest job and let it run to completion'],
       ['STCF', 'Pick the job with the least time left, preempting if needed'],
       ['Round robin', 'Rotate through a circular queue, one time slice each'],
       ['Static priority', 'Pick the job whose fixed priority value is highest'],
-    ], { why: 'SJF and STCF differ exactly in preemption (total length once started vs. remaining time at each arrival).', ref: 'L10 p.11-22', lvl: 1 }),
+    ], { id: 'match:10:5oi47r', why: 'SJF and STCF differ exactly in preemption (total length once started vs. remaining time at each arrival).', ref: 'L10 p.11-22', lvl: 1 }),
     X(10, 'weaknesses', 'Match each scheduler with the weakness most specific to it.', [
       ['FIFO', 'With a long job first, jobs that all arrived together still pile up behind it'],
       ['SJF', 'Picks by length when jobs arrive together, but a short late arrival is stuck behind a running long job'],
       ['STCF', 'Preempts well, yet a stream of short arrivals can keep a long job from ever finishing'],
       ['Round robin', 'Interleaving delays completions, so average turnaround is typically high'],
-    ], { why: 'Each weakness motivates the next idea or shows the price paid for response time.', ref: 'L10 p.12-20', lvl: 2 }),
+    ], { id: 'match:10:1i5i61s', why: 'Each weakness motivates the next idea or shows the price paid for response time.', ref: 'L10 p.12-20', lvl: 2 }),
     X(10, 'assumptions', 'Match each relaxed workload assumption with the consequence discussed for it.', [
       ['Jobs no longer have equal run time', 'FIFO shows the convoy effect'],
       ['Jobs may arrive at any time', 'SJF can leave a short job behind a running long one'],
       ['Jobs may perform I/O', 'Each CPU burst is treated as its own job'],
       ['Run times are no longer known', 'The scheduler must learn from past behavior'],
-    ], { why: 'Relaxing assumptions one by one drives the design from FIFO toward MLFQ.', ref: 'L10 p.12-25', lvl: 2 }),
+    ], { id: 'match:10:17qb65s', why: 'Relaxing assumptions one by one drives the design from FIFO toward MLFQ.', ref: 'L10 p.12-25', lvl: 2 }),
     X(10, 'priority view', 'View each scheduler as a form of priority scheduling. Match it with what acts as the priority.', [
       ['SJF', 'The length of the job (shorter ranks higher)'],
       ['STCF', 'The remaining run time (less ranks higher)'],
       ['FIFO', 'Nothing: no priority is used'],
       ['Static priority', 'A value attached to each job that does not change'],
       ['MLFQ', 'A level that changes with observed behavior'],
-    ], { why: 'The algorithms differ mainly in where the priority comes from and whether it changes.', ref: 'L10 p.22-27', lvl: 2 }),
+    ], { id: 'match:10:8z06vf', why: 'The algorithms differ mainly in where the priority comes from and whether it changes.', ref: 'L10 p.22-27', lvl: 2 }),
     X(10, 'time slice', 'Match each time-slice choice and aspect with its effect.', [
       ['Short slice, advantage', 'Better response time'],
       ['Short slice, disadvantage', 'Context-switching cost dominates performance'],
       ['Long slice, advantage', 'Switching cost is amortized'],
       ['Long slice, disadvantage', 'Worse response time'],
-    ], { why: 'The slice length is a trade-off between responsiveness and overhead.', ref: 'L10 p.21', lvl: 1, lab: true }),
+    ], { id: 'match:10:15gev40', why: 'The slice length is a trade-off between responsiveness and overhead.', ref: 'L10 p.21', lvl: 1, lab: true }),
     X(10, 'mlfq rules', 'Match each MLFQ rule (final version) with what it says.', [
       ['Rule 1', 'A job with higher priority runs and the lower one does not'],
       ['Rule 2', 'Jobs of equal priority run in round robin'],
       ['Rule 3', 'An entering job goes to the topmost queue'],
       ['Rule 4', 'Using up the allotment at a level lowers the priority'],
       ['Rule 5', 'After period S every job moves to the topmost queue'],
-    ], { why: 'Rules 1-2 choose who runs; rules 3-5 decide how priorities change.', ref: 'L10 p.34', lvl: 1 }),
+    ], { id: 'match:10:15u59nu', why: 'Rules 1-2 choose who runs; rules 3-5 decide how priorities change.', ref: 'L10 p.34', lvl: 1 }),
 
     SIM(10, 'context switch', 'The scheduler is invoked five times on one CPU. For each invocation the table shows the task running at that moment and the task the algorithm selects.', { table: { head: ['Invocation', 'Running', 'Selected'], rows: [[1, 'T1', 'T1'], [2, 'T1', 'T2'], [3, 'T2', 'T2'], [4, 'T2', 'T3'], [5, 'T3', 'T1']] } }, [
       { label: 'Number of context switches', ans: 3, kind: 'num' },
       { label: 'Invocations with no context switch (list the numbers)', ans: '1,3|1 and 3', kind: 'text' },
-    ], { steps: '1: T1 = T1, no switch\n2: T1 -> T2, switch (1)\n3: T2 = T2, no switch\n4: T2 -> T3, switch (2)\n5: T3 -> T1, switch (3)\nA context switch happens only when the running task differs from the selected one.', ref: 'L10 p.6', lvl: 1, lab: true }),
+    ], { id: 'sim:10:1ndylig', steps: '1: T1 = T1, no switch\n2: T1 -> T2, switch (1)\n3: T2 = T2, no switch\n4: T2 -> T3, switch (2)\n5: T3 -> T1, switch (3)\nA context switch happens only when the running task differs from the selected one.', ref: 'L10 p.6', lvl: 1, lab: true }),
     SIM(10, 'states', 'One CPU, round robin with a FIFO ready queue. A process that becomes ready joins the back of the queue and does not preempt the running one. Initially P is running, Q is ready and R is blocked on disk. Events in order: (1) the disk I/O of R completes, (2) the time slice of P is exhausted, (3) the process that is now running issues a disk read.', { text: 'Start: Running = P, ready queue = [Q], Blocked = {R}' }, [
       { label: 'State of P at the end', ans: 'Ready', kind: 'text' },
       { label: 'State of Q at the end', ans: 'Blocked|waiting', kind: 'text' },
       { label: 'State of R at the end', ans: 'Running', kind: 'text' },
-    ], { steps: '(1) R: Blocked -> Ready, queue [Q, R], P keeps running\n(2) P: Running -> Ready, Q is dispatched, queue [R, P]\n(3) Q: Running -> Blocked, R is dispatched, queue [P]\nResult: P Ready, Q Blocked, R Running.', ref: 'L10 p.5', lvl: 3 }),
+    ], { id: 'sim:10:1msifra', steps: '(1) R: Blocked -> Ready, queue [Q, R], P keeps running\n(2) P: Running -> Ready, Q is dispatched, queue [R, P]\n(3) Q: Running -> Blocked, R is dispatched, queue [P]\nResult: P Ready, Q Blocked, R Running.', ref: 'L10 p.5', lvl: 3 }),
     SIM(10, 'priority', 'Preemptive static priority scheduling on one CPU, no I/O. A larger number means higher priority.', { table: { head: ['Job', 'Arrival', 'Run time', 'Priority'], rows: [['A', 0, 8, 2], ['B', 2, 4, 3], ['C', 3, 3, 1], ['D', 4, 2, 4]] } }, [
       { label: 'Completion time of D', ans: 6, kind: 'num' },
       { label: 'Completion time of B', ans: 8, kind: 'num' },
       { label: 'Completion time of A', ans: 14, kind: 'num' },
       { label: 'Response time of C', ans: 11, kind: 'num' },
-    ], { steps: '0-2: A runs (6 left)\n2-4: B (higher) preempts A; B has 2 left\n4-6: D (highest) preempts B and finishes at 6\n6-8: B finishes at 8\n8-14: A finishes at 14\n14-17: C first runs at 14, so response = 14 - 3 = 11.', ref: 'L10 p.22', lvl: 3 }),
+    ], { id: 'sim:10:1ocy4dg', steps: '0-2: A runs (6 left)\n2-4: B (higher) preempts A; B has 2 left\n4-6: D (highest) preempts B and finishes at 6\n6-8: B finishes at 8\n8-14: A finishes at 14\n14-17: C first runs at 14, so response = 14 - 3 = 11.', ref: 'L10 p.22', lvl: 3 }),
   ]);
 
   /* ============================== generated: FIFO vs SJF, simultaneous arrival ============================== */
@@ -377,14 +377,14 @@
   QZ.GEN_LABEL.l10_mlfqShort = 'MLFQ: short job joins a long job';
 
   QZ.add([
-    G(10, 'fifo', 'l10_fifo', { ref: 'L10 p.11-13', lvl: 2 }),
-    G(10, 'sjf', 'l10_sjf', { ref: 'L10 p.13-17', lvl: 2 }),
-    G(10, 'stcf', 'l10_stcf', { ref: 'L10 p.15-17', lvl: 3 }),
-    G(10, 'rr', 'l10_rr', { ref: 'L10 p.19-20', lvl: 2, lab: true }),
-    G(10, 'rr vs sjf', 'l10_vs', { ref: 'L10 p.20', lvl: 2 }),
-    G(10, 'io', 'l10_io', { ref: 'L10 p.24', lvl: 2 }),
-    G(10, 'mlfq accounting', 'l10_mlfqGame', { ref: 'L10 p.28-33', lvl: 3 }),
-    G(10, 'mlfq boost', 'l10_boost', { ref: 'L10 p.31-32', lvl: 2 }),
-    G(10, 'mlfq trace', 'l10_mlfqShort', { ref: 'L10 p.27-29', lvl: 3 }),
+    G(10, 'fifo', 'l10_fifo', { id: 'gen:10:p1rf85', ref: 'L10 p.11-13', lvl: 2 }),
+    G(10, 'sjf', 'l10_sjf', { id: 'gen:10:1vhgxzo', ref: 'L10 p.13-17', lvl: 2 }),
+    G(10, 'stcf', 'l10_stcf', { id: 'gen:10:p21ov5', ref: 'L10 p.15-17', lvl: 3 }),
+    G(10, 'rr', 'l10_rr', { id: 'gen:10:21mbx1', ref: 'L10 p.19-20', lvl: 2, lab: true }),
+    G(10, 'rr vs sjf', 'l10_vs', { id: 'gen:10:21mc0q', ref: 'L10 p.20', lvl: 2 }),
+    G(10, 'io', 'l10_io', { id: 'gen:10:21mbop', ref: 'L10 p.24', lvl: 2 }),
+    G(10, 'mlfq accounting', 'l10_mlfqGame', { id: 'gen:10:129b263', ref: 'L10 p.28-33', lvl: 3 }),
+    G(10, 'mlfq boost', 'l10_boost', { id: 'gen:10:1977im0', ref: 'L10 p.31-32', lvl: 2 }),
+    G(10, 'mlfq trace', 'l10_mlfqShort', { id: 'gen:10:1j8uiy9', ref: 'L10 p.27-29', lvl: 3 }),
   ]);
 })();

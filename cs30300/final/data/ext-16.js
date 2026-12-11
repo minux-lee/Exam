@@ -11,21 +11,21 @@
       'Measure state-of-the-art systems',
       'Identify and understand the fundamental problems',
       'Get an idea and build a better system',
-    ], { mode: 'order', why: 'FFS first measured the original file system, found that it treated the disk like random-access memory, and only then designed disk-aware structures and policies.', ref: 'L16 p.4', lvl: 1 }),
+    ], { id: 'order:16:owdea3', mode: 'order', why: 'FFS first measured the original file system, found that it treated the disk like random-access memory, and only then designed disk-aware structures and policies.', ref: 'L16 p.4', lvl: 1 }),
     O(16, 'layout', 'Order the structures inside one block group of FFS, from the first block of the group to the last.', [
       'Super block (S)',
       'Inode bitmap (IB)',
       'Data bitmap (DB)',
       'Inodes',
       'Data blocks',
-    ], { mode: 'order', why: 'Each block group holds S, IB, DB, the inode area and the data blocks, so everything needed is in one group.', ref: 'L16 p.17', lvl: 1, lab: true }),
+    ], { id: 'order:16:1fn4tk7', mode: 'order', why: 'Each block group holds S, IB, DB, the inode area and the data blocks, so everything needed is in one group.', ref: 'L16 p.17', lvl: 1, lab: true }),
     O(16, 'aging', 'Recall how aging of a linked freelist makes sequential reads slow.', [
       'Files are created and deleted over time',
       'The freelist order no longer matches the physical order of blocks',
       'New files receive blocks scattered over the disk',
       'Reading a file sequentially needs a seek between its blocks',
       'Only a small fraction of the disk bandwidth is delivered',
-    ], { mode: 'recall', distract: ['The inode list is moved to the end of the disk', 'The bitmap grows larger than memory'], why: 'The freelist hands out blocks in whatever order they were freed, so consecutive blocks of a file are far apart and each costs a seek (17.5% of bandwidth when new, 3% after a few weeks).', ref: 'L16 p.3, p.12', lvl: 2 }),
+    ], { id: 'order:16:1vm2iqq', mode: 'recall', distract: ['The inode list is moved to the end of the disk', 'The bitmap grows larger than memory'], why: 'The freelist hands out blocks in whatever order they were freed, so consecutive blocks of a file are far apart and each costs a seek (17.5% of bandwidth when new, 3% after a few weeks).', ref: 'L16 p.3, p.12', lvl: 2 }),
 
     X(16, 'problem to fix', 'Match each problem of the original Unix file system with the FFS technique that addresses it.', [
       ['Blocks too small (512 B), low bandwidth', 'Bigger blocks (4 KB or more)'],
@@ -33,24 +33,24 @@
       ['Unorganized freelist becomes fragmented', 'Bitmap of free blocks'],
       ['Inodes far from data, poor locality', 'Cylinder (block) groups and allocation policies'],
       ['Loss of the single super block', 'Replicated super blocks'],
-    ], { why: 'Each FFS feature answers one weakness of the original design.', ref: 'L16 p.3, p.7, p.13, p.17-19', lvl: 1 }),
+    ], { id: 'match:16:193z60i', why: 'Each FFS feature answers one weakness of the original design.', ref: 'L16 p.3, p.7, p.13, p.17-19', lvl: 1 }),
     X(16, 'symptoms', 'Match each problem of the original Unix file system with its symptom.', [
       ['Blocks too small', 'File index too large, more indirect blocks and low transfer rate'],
       ['Unorganized freelist', 'Consecutive file blocks are not close, so even sequential access seeks'],
       ['Poor locality', 'Poor enumeration performance, e.g. ls and grep foo *.c'],
-    ], { why: 'These are the three symptoms listed under Why So Slow.', ref: 'L16 p.3', lvl: 1 }),
+    ], { id: 'match:16:1315ipp', why: 'These are the three symptoms listed under Why So Slow.', ref: 'L16 p.3', lvl: 1 }),
     X(16, 'bandwidth numbers', 'Match each situation with the share of the maximum disk bandwidth reached.', [
       ['Original FS with 512 B blocks (block size measurement)', '2%'],
       ['New file system with a linked freelist', '17.5%'],
       ['Same file system a few weeks old', '3%'],
       ['FFS (summary)', '14% to 47%'],
-    ], { why: 'Numbers from the Problem 1, Problem 2 and Summary slides.', ref: 'L16 p.6, p.12, p.19', lvl: 2 }),
+    ], { id: 'match:16:aht7f', why: 'Numbers from the Problem 1, Problem 2 and Summary slides.', ref: 'L16 p.6, p.12, p.19', lvl: 2 }),
     X(16, 'allocation policy', 'Match each object with where FFS tries to place it.', [
       ['A new directory (its inode and block)', 'In a group with few allocated directories and many free inodes'],
       ['A file in a directory', 'In the cylinder group of that directory'],
       ['The data blocks of a file', 'In the same group as the file\'s inode'],
       ['The data blocks of a large file', 'In chunks spread over several cylinder groups'],
-    ], { why: 'Directories are balanced across groups; related things are kept together.', ref: 'L16 p.18', lvl: 1 }),
+    ], { id: 'match:16:c6y7jz', why: 'Directories are balanced across groups; related things are kept together.', ref: 'L16 p.18', lvl: 1 }),
 
     SIM(16, 'fragments', 'FFS uses 4096 B blocks and 1024 B fragments. Two files share the tail block as in the lecture example. File A (blue) is 5 KB and file B (red) is 2 KB; the tail block holds the fragments B A B and one free fragment. A grows by 1 KB, twice.', {
       text: 'Start: A = 5 KB (one full block + 1 fragment), B = 2 KB (2 fragments)\nTail block: [ B | A | B | free ]\nAppend 1 KB to A; then append 1 KB to A again.',
@@ -58,7 +58,7 @@
       { label: 'Size of A after the first append, in KB', ans: 6, kind: 'num' },
       { label: 'Fragments of A in the shared tail block after the first append', ans: 2, kind: 'num' },
       { label: 'Size of A after the second append, in KB', ans: 7, kind: 'num' },
-    ], { steps: 'First append: A = 6 KB. The free fragment of the shared block is taken: [B|A|B|A], so A has 2 fragments there (lecture p.9).\nSecond append: A = 7 KB. The shared block is full, so the third fragment of A goes into a new block: [B|A|B|A] + [A|free|free|free] (lecture p.10).', ref: 'L16 p.8-10', lvl: 2 }),
+    ], { id: 'sim:16:9x22kj', steps: 'First append: A = 6 KB. The free fragment of the shared block is taken: [B|A|B|A], so A has 2 fragments there (lecture p.9).\nSecond append: A = 7 KB. The shared block is full, so the third fragment of A goes into a new block: [B|A|B|A] + [A|free|free|free] (lecture p.10).', ref: 'L16 p.8-10', lvl: 2 }),
   ]);
 
   /* ============================== generated: fragments ============================== */
@@ -126,8 +126,8 @@
   QZ.GEN_LABEL.l16_group = 'FFS directory placement';
 
   QZ.add([
-    G(16, 'fragments', 'l16_frag', { ref: 'L16 p.7-8', lvl: 2 }),
-    G(16, 'bitmap', 'l16_bitmap', { ref: 'L16 p.13', lvl: 1, lab: true }),
-    G(16, 'policy', 'l16_group', { ref: 'L16 p.18', lvl: 1 }),
+    G(16, 'fragments', 'l16_frag', { id: 'gen:16:sxkh13', ref: 'L16 p.7-8', lvl: 2 }),
+    G(16, 'bitmap', 'l16_bitmap', { id: 'gen:16:1209pck', ref: 'L16 p.13', lvl: 1, lab: true }),
+    G(16, 'policy', 'l16_group', { id: 'gen:16:ve0nl0', ref: 'L16 p.18', lvl: 1 }),
   ]);
 })();

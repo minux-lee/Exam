@@ -15,28 +15,28 @@
       'Generic block layer',
       'Device driver for the specific protocol (e.g. SCSI, SATA)',
       'HDD or SSD',
-    ], { mode: 'order', why: 'The POSIX API enters VFS, which dispatches to a file system; that file system issues generic block reads/writes, and the block layer talks to the driver through a protocol-specific interface.', ref: 'L15 p.3', lvl: 1 }),
+    ], { id: 'order:15:o70zcl', mode: 'order', why: 'The POSIX API enters VFS, which dispatches to a file system; that file system issues generic block reads/writes, and the block layer talks to the driver through a protocol-specific interface.', ref: 'L15 p.3', lvl: 1 }),
     O(15, 'pathname', 'Recall the steps of translating the pathname in open("/home/tom/foo.txt").', [
       'Open the directory "/", whose location is well known',
       'Search "/" for the entry "home" to get its location',
       'Open "home" and search it for "tom"',
       'Open "tom" and search it for "foo.txt"',
       'Open the file "foo.txt"',
-    ], { mode: 'recall', distract: ['Look up the whole pathname in a table in the superblock', 'Read all data blocks of foo.txt', 'Allocate a new inode in the inode bitmap'], why: 'The walk goes one component at a time from the root, checking permissions at each step.', ref: 'L15 p.13', lvl: 1, lab: true }),
+    ], { id: 'order:15:1bhghv8', mode: 'recall', distract: ['Look up the whole pathname in a table in the superblock', 'Read all data blocks of foo.txt', 'Allocate a new inode in the inode bitmap'], why: 'The walk goes one component at a time from the root, checking permissions at each step.', ref: 'L15 p.13', lvl: 1, lab: true }),
     O(15, 'access path', 'Nothing is cached. Recall, in order, the on-disk reads performed by open("/foo/bar") in VSFS.', [
       'Read the root inode',
       'Read the root directory data',
       'Read the inode of foo',
       'Read the directory data of foo',
       'Read the inode of bar',
-    ], { mode: 'recall', distract: ['Read the data bitmap', 'Read the first data block of bar', 'Read the inode bitmap'], why: 'Each directory needs its inode (to find its data) and then its data (to find the next inode number). open stops after bar\'s inode; no bitmap is needed because nothing is allocated.', ref: 'L15 p.40', lvl: 2, lab: true }),
+    ], { id: 'order:15:xh62vl', mode: 'recall', distract: ['Read the data bitmap', 'Read the first data block of bar', 'Read the inode bitmap'], why: 'Each directory needs its inode (to find its data) and then its data (to find the next inode number). open stops after bar\'s inode; no bitmap is needed because nothing is allocated.', ref: 'L15 p.40', lvl: 2, lab: true }),
     O(15, 'access path', 'A write() adds a new data block to /foo/bar (already open). Recall the disk I/Os in the order of the lecture\'s VSFS timeline.', [
       'Read the inode of bar',
       'Read the data bitmap',
       'Write the data bitmap',
       'Write the new data block of bar',
       'Write the inode of bar',
-    ], { mode: 'recall', distract: ['Write the inode bitmap', 'Write the data block of directory foo', 'Write the root inode'], why: 'Five I/Os: consult the inode, allocate a block in the data bitmap, write the data, and record the new pointer and size in the inode.', ref: 'L15 p.42', lvl: 2, lab: true }),
+    ], { id: 'order:15:1a3yj6e', mode: 'recall', distract: ['Write the inode bitmap', 'Write the data block of directory foo', 'Write the root inode'], why: 'Five I/Os: consult the inode, allocate a block in the data bitmap, write the data, and record the new pointer and size in the inode.', ref: 'L15 p.42', lvl: 2, lab: true }),
     O(15, 'access path', 'Order the I/Os of create("/foo/bar") as shown in the lecture\'s VSFS timeline (foo\'s data block has room for the new entry).', [
       'Read the root inode, then the root data',
       'Read the inode of foo, then the data of foo',
@@ -46,21 +46,21 @@
       'Read the inode of bar',
       'Write the inode of bar (initialize it)',
       'Write the inode of foo',
-    ], { mode: 'order', why: 'Path walk and name check, inode allocation, directory entry, initialization of the new inode, then the parent directory\'s metadata. Ten I/Os in total.', ref: 'L15 p.42', lvl: 3, lab: true }),
+    ], { id: 'order:15:w05da3', mode: 'order', why: 'Path walk and name check, inode allocation, directory entry, initialization of the new inode, then the parent directory\'s metadata. Ten I/Os in total.', ref: 'L15 p.42', lvl: 3, lab: true }),
     O(15, 'access path', 'Order what happens on a read() whose block is not in the cache.', [
       'The process calls read()',
       'The OS checks whether the block is in the cache and misses',
       'The block is read from disk',
       'The block is kept in the cache',
       'The data is returned to the process',
-    ], { mode: 'order', why: 'On a hit the call would return right after the cache check; on a miss the block is fetched, cached and returned.', ref: 'L15 p.39', lvl: 1, lab: true }),
+    ], { id: 'order:15:ouu0mb', mode: 'order', why: 'On a hit the call would return right after the cache check; on a miss the block is fetched, cached and returned.', ref: 'L15 p.39', lvl: 1, lab: true }),
     O(15, 'persistence', 'A program makes a new file durable. Order the events for open, write, fsync, close.', [
       'open() creates the file and returns a file descriptor',
       'write() buffers the data in the page cache and returns',
       'fsync() sends the dirty data and metadata to the disk',
       'The disk flushes its write cache to the media',
       'close() releases the file descriptor',
-    ], { mode: 'order', why: 'write() alone leaves the data in memory. fsync() forces it out of the page cache and also out of the disk\'s own write cache.', ref: 'L15 p.17', lvl: 1, lab: true }),
+    ], { id: 'order:15:15s4y4n', mode: 'order', why: 'write() alone leaves the data in memory. fsync() forces it out of the page cache and also out of the disk\'s own write cache.', ref: 'L15 p.17', lvl: 1, lab: true }),
 
     X(15, 'file API', 'Match each file system call with what it does.', [
       ['lseek', 'Changes the current offset of an open file'],
@@ -69,21 +69,21 @@
       ['link', 'Adds another name for the same inode'],
       ['stat', 'Returns the attributes (metadata) of a file'],
       ['mount', 'Attaches a file system to the directory tree'],
-    ], { why: 'link/unlink manage names, stat reads inode information, mount makes a file system visible, fsync provides durability.', ref: 'L15 p.12', lvl: 1 }),
+    ], { id: 'match:15:29kprr', why: 'link/unlink manage names, stat reads inode information, mount makes a file system visible, fsync provides durability.', ref: 'L15 p.12', lvl: 1 }),
     X(15, 'VSFS layout', 'In the 32-block VSFS example, match each block range with its content.', [
       ['Block 0', 'Superblock'],
       ['Block 1', 'Inode bitmap'],
       ['Block 2', 'Data bitmap'],
       ['Blocks 3 to 7', 'Inode table'],
       ['Blocks 8 to 31', 'Data region'],
-    ], { why: 'Layout: superblock, inode bitmap, data bitmap, five inode blocks, then 24 data blocks.', ref: 'L15 p.25-28', lvl: 1, lab: true }),
+    ], { id: 'match:15:xqpg3r', why: 'Layout: superblock, inode bitmap, data bitmap, five inode blocks, then 24 data blocks.', ref: 'L15 p.25-28', lvl: 1, lab: true }),
     X(15, 'design issues', 'Match each question a file system must answer with the structure or mechanism that answers it in VSFS.', [
       ['How is a file name turned into metadata?', 'Directories mapping names to inode numbers'],
       ['How is a file offset turned into a data block?', 'Block pointers in the inode (direct and indirect)'],
       ['Which data blocks are free to allocate?', 'Data bitmap'],
       ['Which inodes are free to allocate?', 'Inode bitmap'],
       ['What are the block size and the number of inodes of this file system?', 'Superblock'],
-    ], { why: 'File system design = pathname to metadata, (metadata, offset) to block, plus free space management and global parameters.', ref: 'L15 p.11, p.27-35', lvl: 2, lab: true }),
+    ], { id: 'match:15:674zdj', why: 'File system design = pathname to metadata, (metadata, offset) to block, plus free space management and global parameters.', ref: 'L15 p.11, p.27-35', lvl: 2, lab: true }),
     X(15, 'allocation metadata', 'Match each allocation method with its per-file metadata.', [
       ['Contiguous', 'Starting block number and length'],
       ['Linked', 'Starting block number only; each block holds the next pointer'],
@@ -91,37 +91,37 @@
       ['Indexed', 'A flat array of block pointers'],
       ['Multi-level indexed', 'A few direct pointers plus indirect pointers'],
       ['Extent-based', 'A tree whose leaves give a starting block and a region size'],
-    ], { why: 'The methods differ mainly in where the file-offset-to-block information is kept.', ref: 'L15 p.30-36', lvl: 1 }),
+    ], { id: 'match:15:1yy3leh', why: 'The methods differ mainly in where the file-offset-to-block information is kept.', ref: 'L15 p.30-36', lvl: 1 }),
     X(15, 'allocation trade-offs', 'Match each allocation method with its characteristic weakness or cost.', [
       ['Contiguous', 'Horrible external fragmentation, needing periodic compaction'],
       ['Linked', 'Poor random access; space in every block goes to a fragile pointer'],
       ['FAT', 'Scalability concern: a table covering the whole volume to keep cached'],
       ['Indexed', 'Space wasted on unneeded pointers, since most files are small'],
       ['Multi-level indexed', 'Extra disk reads for indirect blocks'],
-    ], { why: 'Each design fixes a weakness of the previous one but introduces its own cost.', ref: 'L15 p.30-35', lvl: 2 }),
+    ], { id: 'match:15:1xbia08', why: 'Each design fixes a weakness of the previous one but introduces its own cost.', ref: 'L15 p.30-35', lvl: 2 }),
     X(15, 'directory organization', 'Match each directory organization or format feature with its consequence.', [
       ['Linear list (table)', 'An entry is found by scanning one by one'],
       ['Tree', 'Sorted entries: shorter average search and easy sorted listing'],
       ['Hash table', 'Fast, but must scale as the number of files grows'],
       ['Name length field in a VSFS entry', 'Supports names of variable size'],
-    ], { why: 'VSFS uses a simple linear list similar to ext2; trees and hash tables speed up lookup in large directories.', ref: 'L15 p.37-38', lvl: 1, lab: true }),
+    ], { id: 'match:15:3oobet', why: 'VSFS uses a simple linear list similar to ext2; trees and hash tables speed up lookup in large directories.', ref: 'L15 p.37-38', lvl: 1, lab: true }),
     X(15, 'semantics', 'Match each sharing situation with the semantics that guarantees it.', [
       ['A write is seen at once by other processes that already have the file open', 'Unix semantics'],
       ['A write is seen only by sessions that begin after the writer closes the file', 'AFS session semantics'],
       ['Once the creator declares the file shared, nobody can change its contents', 'Immutable-shared-files semantics'],
-    ], { why: 'They differ in when (or whether) an update becomes visible to others.', ref: 'L15 p.20', lvl: 1 }),
+    ], { id: 'match:15:1nzs4ya', why: 'They differ in when (or whether) an update becomes visible to others.', ref: 'L15 p.20', lvl: 1 }),
     X(15, 'I/O methods', 'Match each way of reading a file with the data movement after the disk-to-kernel transfer.', [
       ['read() system call', 'One memcpy: kernel buffer to user buffer'],
       ['fgets() of the C library', 'Two memcpys: kernel to library buffer, then to user buffer'],
       ['mmap()', 'No memcpy: the kernel page is mapped into the user address space'],
-    ], { why: 'Each extra buffering layer adds a copy; mapping avoids copying altogether.', ref: 'L15 p.19', lvl: 1, lab: true }),
+    ], { id: 'match:15:dt22jv', why: 'Each extra buffering layer adds a copy; mapping avoids copying altogether.', ref: 'L15 p.19', lvl: 1, lab: true }),
     X(15, 'create reasons', 'Match each I/O of create("/foo/bar") with its purpose.', [
       ['Read the data of foo', 'Check the directory entries along the path, including whether the name bar already exists'],
       ['Write the inode bitmap', 'Mark the new inode as in use'],
       ['Write the data of foo', 'Add the entry that maps bar to its inode number'],
       ['Write the inode of bar', 'Initialize the metadata of the new file'],
       ['Write the inode of foo', 'Update the metadata of the parent directory'],
-    ], { why: 'create allocates an inode, links its name into the parent directory and updates both inodes.', ref: 'L15 p.42', lvl: 2, lab: true }),
+    ], { id: 'match:15:vyxtf', why: 'create allocates an inode, links its name into the parent directory and updates both inodes.', ref: 'L15 p.42', lvl: 2, lab: true }),
 
     SIM(15, 'indexed allocation', 'A file uses indexed allocation: its directory entry points to an index block. The i-th entry (starting at 0) of the index block is the disk block holding logical block i; -1 means unused. Nothing is cached.', {
       text: 'File "log": index block = 24 (this index block has 8 pointer slots)\nContents of block 24, in order: [7, 30, 2, 15, 11, -1, -1, -1]',
@@ -130,14 +130,14 @@
       { label: 'Number of data blocks the file currently has', ans: 5, kind: 'num' },
       { label: 'Maximum number of data blocks with this one index block', ans: 8, kind: 'num' },
       { label: 'Disk reads needed to read logical block 4 (the location of the index block is known)', ans: 2, kind: 'num' },
-    ], { steps: 'Entries: 0->7, 1->30, 2->2, 3->15, 4->11, then unused.\nLogical block 3 is in disk block 15.\nFive entries are in use, so 5 data blocks; the block has 8 slots, so at most 8.\nReading logical block 4: read index block 24, then data block 11 = 2 reads.', ref: 'L15 p.33', lvl: 1 }),
+    ], { id: 'sim:15:hjbfb2', steps: 'Entries: 0->7, 1->30, 2->2, 3->15, 4->11, then unused.\nLogical block 3 is in disk block 15.\nFive entries are in use, so 5 data blocks; the block has 8 slots, so at most 8.\nReading logical block 4: read index block 24, then data block 11 = 2 reads.', ref: 'L15 p.33', lvl: 1 }),
     SIM(15, 'page cache', 'The cache starts empty and is large enough that nothing is evicted. A process issues read() requests for single file blocks in this order. Count what happens.', {
       text: 'Block requests: 4, 9, 4, 4, 2, 9, 7, 2',
     }, [
       { label: 'Reads that must go to disk', ans: 4, kind: 'num' },
       { label: 'Reads served from the cache', ans: 4, kind: 'num' },
       { label: 'Blocks held in the cache at the end', ans: 4, kind: 'num' },
-    ], { steps: '4 miss {4}\n9 miss {4,9}\n4 hit {4,9}\n4 hit {4,9}\n2 miss {4,9,2}\n9 hit {4,9,2}\n7 miss {4,9,2,7}\n2 hit {4,9,2,7}\n4 disk reads, 4 hits, 4 cached blocks: every block read from disk is kept in the cache.', ref: 'L15 p.39', lvl: 1, lab: true }),
+    ], { id: 'sim:15:38j87p', steps: '4 miss {4}\n9 miss {4,9}\n4 hit {4,9}\n4 hit {4,9}\n2 miss {4,9,2}\n9 hit {4,9,2}\n7 miss {4,9,2,7}\n2 hit {4,9,2,7}\n4 disk reads, 4 hits, 4 cached blocks: every block read from disk is kept in the cache.', ref: 'L15 p.39', lvl: 1, lab: true }),
   ]);
 
   /* ============================== generated: inode location ============================== */
@@ -408,16 +408,16 @@
   QZ.GEN_LABEL.l15_semantics = 'Unix vs AFS semantics';
 
   QZ.add([
-    G(15, 'vsfs', 'l15_inodeLoc', { ref: 'L15 p.26-28', lvl: 2, lab: true }),
-    G(15, 'index', 'l15_maxFile', { ref: 'L15 p.35', lvl: 2, lab: true }),
-    G(15, 'index', 'l15_level', { ref: 'L15 p.34-35', lvl: 3, lab: true }),
-    G(15, 'fat', 'l15_fat', { ref: 'L15 p.32', lvl: 2 }),
-    G(15, 'extent', 'l15_extent', { ref: 'L15 p.36', lvl: 2 }),
-    G(15, 'links', 'l15_links', { ref: 'L15 p.15-16', lvl: 2 }),
-    G(15, 'access path', 'l15_readIO', { ref: 'L15 p.40', lvl: 2, lab: true }),
-    G(15, 'access path', 'l15_createIO', { ref: 'L15 p.42', lvl: 3, lab: true }),
-    G(15, 'pathname', 'l15_path', { ref: 'L15 p.13, p.40', lvl: 2, lab: true }),
-    G(15, 'directory', 'l15_dir', { ref: 'L15 p.38', lvl: 1, lab: true }),
-    G(15, 'semantics', 'l15_semantics', { ref: 'L15 p.20', lvl: 2 }),
+    G(15, 'vsfs', 'l15_inodeLoc', { id: 'gen:15:171tghv', ref: 'L15 p.26-28', lvl: 2, lab: true }),
+    G(15, 'index', 'l15_maxFile', { id: 'gen:15:v4nukc', ref: 'L15 p.35', lvl: 2, lab: true }),
+    G(15, 'index', 'l15_level', { id: 'gen:15:a4d8tq', ref: 'L15 p.34-35', lvl: 3, lab: true }),
+    G(15, 'fat', 'l15_fat', { id: 'gen:15:1vkzq5t', ref: 'L15 p.32', lvl: 2 }),
+    G(15, 'extent', 'l15_extent', { id: 'gen:15:19pymry', ref: 'L15 p.36', lvl: 2 }),
+    G(15, 'links', 'l15_links', { id: 'gen:15:a4g56f', ref: 'L15 p.15-16', lvl: 2 }),
+    G(15, 'access path', 'l15_readIO', { id: 'gen:15:1hr1hqi', ref: 'L15 p.40', lvl: 2, lab: true }),
+    G(15, 'access path', 'l15_createIO', { id: 'gen:15:cro536', ref: 'L15 p.42', lvl: 3, lab: true }),
+    G(15, 'pathname', 'l15_path', { id: 'gen:15:sagzgj', ref: 'L15 p.13, p.40', lvl: 2, lab: true }),
+    G(15, 'directory', 'l15_dir', { id: 'gen:15:1vkzool', ref: 'L15 p.38', lvl: 1, lab: true }),
+    G(15, 'semantics', 'l15_semantics', { id: 'gen:15:17z470d', ref: 'L15 p.20', lvl: 2 }),
   ]);
 })();

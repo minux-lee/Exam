@@ -16,64 +16,64 @@
       'Concurrency is called for: run other work while some work waits',
       'Using many processes for this proves expensive (creation, communication, context switch)',
       'A thread abstraction is introduced to add concurrency within a process cheaply',
-    ], { mode: 'order', why: 'Hardware trends move the bottleneck, the I/O bottleneck calls for concurrency, and the cost of processes motivates threads.', ref: 'L9 p.3-8', lvl: 1 }),
+    ], { id: 'order:9:k22nhk', mode: 'order', why: 'Hardware trends move the bottleneck, the I/O bottleneck calls for concurrency, and the cost of processes motivates threads.', ref: 'L9 p.3-8', lvl: 1 }),
     O(9, 'pthreads', 'The main thread creates a long-running worker and immediately waits for its result. Put the events in order.', [
       'main calls pthread_create() with the worker\'s start routine and argument',
       'main calls pthread_join() on the new thread ID while the worker is still running',
       'The worker finishes and calls pthread_exit(retval)',
       'pthread_join() returns in main, which now has the worker\'s return value',
-    ], { mode: 'order', why: 'The ID is needed before joining, and join can only return after the target thread has terminated.', ref: 'L9 p.13', lvl: 1 }),
+    ], { id: 'order:9:11zu0td', mode: 'order', why: 'The ID is needed before joining, and join can only return after the target thread has terminated.', ref: 'L9 p.13', lvl: 1 }),
     O(9, 'cancellation', 'Thread T1 uses deferred cancellation to stop worker T2. There is no cancellation point inside the shared-data update of T2, and one comes after it. Put the events in order.', [
       'T1 creates T2 with pthread_create()',
       'T1 calls pthread_cancel() on T2 while T2 is in the middle of updating shared data',
       'T2 keeps running and finishes the update',
       'T2 reaches a cancellation point and finds that it should be cancelled',
       'T2 is terminated',
-    ], { mode: 'order', why: 'Deferred cancellation does not kill T2 at the time of the request. With asynchronous cancellation it would die immediately.', ref: 'L9 p.15', lvl: 2 }),
+    ], { id: 'order:9:1n82ju1', mode: 'order', why: 'Deferred cancellation does not kill T2 at the time of the request. With asynchronous cancellation it would die immediately.', ref: 'L9 p.15', lvl: 2 }),
     O(9, 'kernel threads', 'A Linux application creates a new thread (1:1 model). Recall the path until the new thread runs.', [
       'The application asks for a new thread',
       'A system call (clone()) enters the kernel',
       'The kernel creates a new task and keeps kernel state for it',
       'The OS scheduler picks the new task and runs it on a core',
-    ], { mode: 'recall', distract: ['The library only adds an entry to a user-space thread table, never entering the kernel', 'The kernel loads a new program into a fresh address space for the thread', 'The new thread waits until the creating thread terminates'], why: 'In 1:1, thread creation needs a system call, the kernel knows every thread, and the OS schedules it.', ref: 'L9 p.20-27', lvl: 2 }),
+    ], { id: 'order:9:ogyg5c', mode: 'recall', distract: ['The library only adds an entry to a user-space thread table, never entering the kernel', 'The kernel loads a new program into a fresh address space for the thread', 'The new thread waits until the creating thread terminates'], why: 'In 1:1, thread creation needs a system call, the kernel knows every thread, and the OS schedules it.', ref: 'L9 p.20-27', lvl: 2 }),
     O(9, 'user threads', 'In an N:1 process, thread T1 makes a blocking read() directly to the kernel (not emulated), while T2 is ready. Recall what happens, in order.', [
       'T1 issues the blocking system call',
       'The kernel blocks the single kernel thread behind the process',
       'The device completes the requested I/O',
       'The kernel makes the process runnable again, so its user threads can execute',
-    ], { mode: 'recall', distract: ['The kernel notices T2 in its thread table and schedules T2 instead of T1', 'The user-level library switches to T2 while the kernel thread stays blocked', 'The kernel creates a second kernel thread to run T2'], why: 'T2 cannot run in between although it is ready: the OS is unaware of user threads, and the library cannot run while its only kernel thread is blocked. The remedy is to emulate blocking calls with non-blocking ones.', ref: 'L9 p.24-25', lvl: 2 }),
+    ], { id: 'order:9:1qnlrnt', mode: 'recall', distract: ['The kernel notices T2 in its thread table and schedules T2 instead of T1', 'The user-level library switches to T2 while the kernel thread stays blocked', 'The kernel creates a second kernel thread to run T2'], why: 'T2 cannot run in between although it is ready: the OS is unaware of user threads, and the library cannot run while its only kernel thread is blocked. The remedy is to emulate blocking calls with non-blocking ones.', ref: 'L9 p.24-25', lvl: 2 }),
 
     /* ============================== MATCH ============================== */
     X(9, 'models', 'Match each threading model with its description.', [
       ['One-to-one (1:1)', 'Each user thread has its own kernel thread; the most popular choice'],
       ['Many-to-one (N:1)', 'All user threads sit on a single kernel thread; no multi-core use'],
       ['Many-to-many (M:N)', 'Many user threads are multiplexed over a sufficient number of kernel threads'],
-    ], { why: 'Windows and Linux use 1:1; Solaris Green Threads and GNU Portable Threads are N:1; Solaris before v9 was M:N.', ref: 'L9 p.22-26', lvl: 1 }),
+    ], { id: 'match:9:h91iwl', why: 'Windows and Linux use 1:1; Solaris Green Threads and GNU Portable Threads are N:1; Solaris before v9 was M:N.', ref: 'L9 p.22-26', lvl: 1 }),
     X(9, 'pthreads', 'Match each Pthreads call with what it does.', [
       ['pthread_create()', 'Starts a new thread that runs a given routine'],
       ['pthread_exit()', 'Terminates the calling thread, leaving a return value'],
       ['pthread_join()', 'Waits for a given thread to end and obtains its return value'],
       ['pthread_cancel()', 'Requests termination of a target thread before it completes'],
-    ], { why: 'exit acts on the caller; join and cancel name a target thread.', ref: 'L9 p.13, p.15', lvl: 1 }),
+    ], { id: 'match:9:5ps34k', why: 'exit acts on the caller; join and cancel name a target thread.', ref: 'L9 p.13, p.15', lvl: 1 }),
     X(9, 'signal', 'Match each signal delivery choice with the situation or system it goes with.', [
       ['The thread to which the signal applies', 'Used for synchronous signals'],
       ['A dedicated thread', 'Solaris 2: one assigned thread receives all signals of the process'],
       ['Certain threads in the process', 'pthread implementation: typically one thread that is not blocking the signal'],
       ['Every thread in the process', 'The signal is broadcast to all threads'],
-    ], { why: 'These are the delivery options for a multithreaded process.', ref: 'L9 p.16', lvl: 2 }),
+    ], { id: 'match:9:19vu18m', why: 'These are the delivery options for a multithreaded process.', ref: 'L9 p.16', lvl: 2 }),
     X(9, 'user threads', 'In an N:1 system, match each event with its consequence.', [
       ['The OS picks a process whose user threads are all idle', 'CPU time goes to a process with nothing useful to do'],
       ['The OS unschedules a process while a thread holds a lock', 'The lock stays held while its owner cannot run'],
       ['A thread is about to perform I/O', 'The library should use a non-blocking call to avoid stalling the process'],
       ['A thread takes a page fault', 'All threads block; this is not a call the library can replace beforehand'],
       ['The machine gains more cores', 'The process still executes on only one core at a time'],
-    ], { why: 'All of these come from the OS seeing a single schedulable unit per process.', ref: 'L9 p.25', lvl: 2 }),
+    ], { id: 'match:9:2ylk1v', why: 'All of these come from the OS seeing a single schedulable unit per process.', ref: 'L9 p.25', lvl: 2 }),
     X(9, 'linux', 'Match each Linux / POSIX term with its meaning.', [
       ['task', 'The basic unit in Linux'],
       ['clone()', 'System call Linux uses to create a task for each application thread'],
       ['CLONE_VM, CLONE_FILES, ...', 'Choose which resources the new task shares'],
       ['POSIX thread model', 'A single process containing one or more threads'],
-    ], { why: 'Linux threads are separate tasks that selectively share resources.', ref: 'L9 p.27', lvl: 1 }),
+    ], { id: 'match:9:1f8b05b', why: 'Linux threads are separate tasks that selectively share resources.', ref: 'L9 p.27', lvl: 1 }),
 
     /* ============================== static SIM ============================== */
     SIM(9, 'address space', 'One process runs three threads. For each item, write "shared" (one for the whole process) or "per-thread" (each thread has its own).', { text: 'Items belong to a single multithreaded pthread process.' }, [
@@ -84,7 +84,7 @@
       { label: 'Program counter and stack pointer', ans: PT, kind: 'text' },
       { label: 'Signal handlers', ans: SH, kind: 'text' },
       { label: 'Signal mask', ans: PT, kind: 'text' },
-    ], { steps: 'Shared: code, data, heap, signal handlers (and other process resources such as IO state).\nPer thread: stack, CPU state (PC, SP, registers), signal mask.\nNote: a per-thread stack is still in the shared address space, so it is not protected.', ref: 'L9 p.9, p.16', lvl: 1 }),
+    ], { id: 'sim:9:86ocfl', steps: 'Shared: code, data, heap, signal handlers (and other process resources such as IO state).\nPer thread: stack, CPU state (PC, SP, registers), signal mask.\nNote: a per-thread stack is still in the shared address space, so it is not protected.', ref: 'L9 p.9, p.16', lvl: 1 }),
     SIM(9, 'overhead', 'Complete the process vs. thread comparison. Answer high / low for the overheads and yes / no for protection.', { table: { head: ['Item', 'Processes', 'Threads'], rows: [
       ['Switch overhead (overall)', '(1)', '(2)'],
       ['CPU-state part of a process switch', '(3)', '-'],
@@ -103,7 +103,7 @@
       { label: '(8)', ans: 'no|n', kind: 'text' },
       { label: '(9)', ans: 'high|h', kind: 'text' },
       { label: '(10)', ans: 'low|l', kind: 'text' },
-    ], { steps: 'Process switch: high, because of memory/IO state (CPU state itself is low). Thread switch: low (CPU state only).\nCreation: high vs low. Protection: yes vs no. Sharing: high (at least a context switch) vs low.', ref: 'L9 p.10-11', lvl: 1 }),
+    ], { id: 'sim:9:1vee04c', steps: 'Process switch: high, because of memory/IO state (CPU state itself is low). Thread switch: low (CPU state only).\nCreation: high vs low. Protection: yes vs no. Sharing: high (at least a context switch) vs low.', ref: 'L9 p.10-11', lvl: 1 }),
     SIM(9, 'models', 'Compare kernel-level (1:1) threads with user-level (N:1) threads.', { table: { head: ['Question', 'Kernel-level 1:1', 'User-level N:1'], rows: [
       ['Who manages the threads? (kernel / library)', '(1)', '(2)'],
       ['A thread operation is a ... (system call / procedure call)', '(3)', '(4)'],
@@ -118,7 +118,7 @@
       { label: '(6)', ans: 'user|user space', kind: 'text' },
       { label: '(7)', ans: 'yes|y', kind: 'text' },
       { label: '(8)', ans: 'no|n', kind: 'text' },
-    ], { steps: 'Kernel-level: managed by the kernel, operations are system calls, kernel keeps the thread table, OS schedules every thread.\nUser-level N:1: library in the process, procedure calls, thread table in user space, only one kernel thread so no multi-core.', ref: 'L9 p.20-25', lvl: 1 }),
+    ], { id: 'sim:9:10i3yl5', steps: 'Kernel-level: managed by the kernel, operations are system calls, kernel keeps the thread table, OS schedules every thread.\nUser-level N:1: library in the process, procedure calls, thread table in user space, only one kernel thread so no multi-core.', ref: 'L9 p.20-25', lvl: 1 }),
   ]);
 
   /* ============================== generators ============================== */
@@ -257,8 +257,8 @@
   });
 
   QZ.add([
-    G(9, 'fork', 'l09_forkExec', { ref: 'L9 p.14', lvl: 3 }),
-    G(9, 'models', 'l09_models', { ref: 'L9 p.22-26', lvl: 3 }),
-    G(9, 'address space', 'l09_sharedVars', { ref: 'L9 p.9', lvl: 3 }),
+    G(9, 'fork', 'l09_forkExec', { id: 'gen:9:1edvp74', ref: 'L9 p.14', lvl: 3 }),
+    G(9, 'models', 'l09_models', { id: 'gen:9:1vieq2l', ref: 'L9 p.22-26', lvl: 3 }),
+    G(9, 'address space', 'l09_sharedVars', { id: 'gen:9:e9t4y4', ref: 'L9 p.9', lvl: 3 }),
   ]);
 })();

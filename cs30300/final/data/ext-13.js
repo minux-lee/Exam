@@ -14,61 +14,61 @@
       'B acquires lock2',
       'B requests lock1 and blocks',
       'A resumes, requests lock2 and blocks',
-    ], { mode: 'recall', distract: ['B releases lock2 so that A can continue', 'The OS takes lock1 away from A and gives it to B', 'A acquires lock2 before it is switched out'], why: 'Each thread ends up holding one lock and waiting for the other: circular waiting. No one releases or revokes anything.', ref: 'L13 p.5', lvl: 1 }),
+    ], { id: 'order:13:1lu8mcv', mode: 'recall', distract: ['B releases lock2 so that A can continue', 'The OS takes lock1 away from A and gives it to B', 'A acquires lock2 before it is switched out'], why: 'Each thread ends up holding one lock and waiting for the other: circular waiting. No one releases or revokes anything.', ref: 'L13 p.5', lvl: 1 }),
     O(13, 'trylock', 'A thread uses the trylock technique for two locks, and the second lock is currently held by someone else. Recall what the thread does, from the label try_again up to going around again.', [
       'Acquire lock1',
       'Attempt lock2 with trylock',
       'trylock reports that lock2 was not acquired',
       'Release lock1',
       'Jump back to try_again',
-    ], { mode: 'recall', distract: ['Sleep while holding lock1 until lock2 is released', 'Forcibly take lock2 away from its owner', 'Abort the process that holds lock2'], why: 'Voluntarily giving up lock1 means the thread never waits while holding a resource that cannot be taken from it.', ref: 'L13 p.10', lvl: 1 }),
+    ], { id: 'order:13:u2967t', mode: 'recall', distract: ['Sleep while holding lock1 until lock2 is released', 'Forcibly take lock2 away from its owner', 'Abort the process that holds lock2'], why: 'Voluntarily giving up lock1 means the thread never waits while holding a resource that cannot be taken from it.', ref: 'L13 p.10', lvl: 1 }),
     O(13, 'recovery', 'Recovery aborts one process at a time. In this run, exactly two aborts turn out to be needed. Order the events.', [
       'A deadlock is detected',
       'One deadlocked process is chosen and aborted',
       'Detection is run again and still finds a cycle',
       'A second deadlocked process is aborted',
       'Detection is run again and finds no cycle',
-    ], { mode: 'order', why: 'Detection must be repeated after every abort, because only it tells whether another victim is needed.', ref: 'L13 p.11', lvl: 1 }),
+    ], { id: 'order:13:1wmo2xs', mode: 'order', why: 'Detection must be repeated after every abort, because only it tells whether another victim is needed.', ref: 'L13 p.11', lvl: 1 }),
     O(13, 'order violation', 'Fixed version of the creator/new-thread example: semaphore s starts at 0, and the new thread happens to run before the creator stores the pointer mThread. Recall the order of events.', [
       'The creator calls the thread-create function and the new thread starts running',
       'The new thread calls sem_wait(s) and blocks',
       'The creator stores the returned value into mThread',
       'The creator calls sem_post(s)',
       'The new thread wakes up and reads through mThread',
-    ], { mode: 'recall', distract: ['The new thread reads through mThread and then calls sem_post(s)', 'The creator calls sem_wait(s) before storing mThread', 'The creator calls sem_post(s) before the thread-create call'], why: 'The post comes after the assignment and the wait comes before the use, so the use cannot overtake the initialization.', ref: 'L13 p.14', lvl: 2 }),
+    ], { id: 'order:13:k8j6gw', mode: 'recall', distract: ['The new thread reads through mThread and then calls sem_post(s)', 'The creator calls sem_wait(s) before storing mThread', 'The creator calls sem_post(s) before the thread-create call'], why: 'The post comes after the assignment and the wait comes before the use, so the use cannot overtake the initialization.', ref: 'L13 p.14', lvl: 2 }),
 
     /* ---------- MATCH ---------- */
     X(13, 'prevention', 'Match each prevention technique with the necessary condition it removes.', [
       ['Always acquire locks in one fixed order', 'Circular waiting'],
       ['Acquire all needed locks in one atomic step', 'Wait while holding (hold-and-wait)'],
       ['Use trylock and release held locks when it fails', 'No preemption'],
-    ], { why: 'Ordering prevents a cycle from closing; atomic acquisition means nobody holds some locks while waiting for others; giving up on failure makes held locks effectively revocable.', ref: 'L13 p.8-10', lvl: 1 }),
+    ], { id: 'match:13:60ytdi', why: 'Ordering prevents a cycle from closing; atomic acquisition means nobody holds some locks while waiting for others; giving up on failure makes held locks effectively revocable.', ref: 'L13 p.8-10', lvl: 1 }),
     X(13, 'terms', 'Match each term with its meaning.', [
       ['Resource', 'Any passive thing a thread needs to do its job'],
       ['Preemptable resource', 'Can be taken away by the OS'],
       ['Non-preemptable resource', 'Must be left with the thread'],
       ['Starvation', 'A thread waits indefinitely'],
       ['Deadlock', 'Circular waiting for resources'],
-    ], { why: 'Deadlock implies starvation of the threads involved, but starvation can occur without any cycle.', ref: 'L13 p.4', lvl: 1 }),
+    ], { id: 'match:13:vo9ak4', why: 'Deadlock implies starvation of the threads involved, but starvation can occur without any cycle.', ref: 'L13 p.4', lvl: 1 }),
     X(13, 'recovery', 'Match each recovery action or requirement with its consequence or purpose.', [
       ['Abort all deadlocked processes', 'Every one of them has to start over'],
       ['Abort one process at a time', 'Detection is rerun after each step until the cycle is gone'],
       ['Select a victim for resource preemption', 'Decides which process loses which resource'],
       ['Roll back the victim', 'Returns it to a previous state'],
       ['Guard against starvation', 'Keeps one process from being the loser again and again'],
-    ], { why: 'Abort is simple but throws work away; preemption keeps processes alive but needs selection, rollback and starvation prevention.', ref: 'L13 p.11', lvl: 2 }),
+    ], { id: 'match:13:kyn2vl', why: 'Abort is simple but throws work away; preemption keeps processes alive but needs selection, rollback and starvation prevention.', ref: 'L13 p.11', lvl: 2 }),
     X(13, 'bug classes', 'Match each symptom with the kind of problem it is.', [
       ['A value is checked, changed by another thread, then used', 'Atomicity violation'],
       ['Data is used before another thread has initialized it', 'Order violation'],
       ['Threads wait on one another in a cycle', 'Deadlock'],
       ['One thread waits without bound while the others keep progressing', 'Starvation without deadlock'],
-    ], { why: 'Atomicity: a region was assumed uninterrupted (fix with a lock). Order: A was assumed to precede B (fix with a condition variable or semaphore).', ref: 'L13 p.4, p.12-14', lvl: 1 }),
+    ], { id: 'match:13:i3hkyq', why: 'Atomicity: a region was assumed uninterrupted (fix with a lock). Order: A was assumed to precede B (fix with a condition variable or semaphore).', ref: 'L13 p.4, p.12-14', lvl: 1 }),
     X(13, 'drawbacks', 'Match each approach with its characteristic weakness.', [
       ['One lock for the entire system', 'Serializes even unrelated work'],
       ['A global lock wrapped around acquiring all needed locks', 'Needs the full set of locks to be known in advance'],
       ['trylock, release and retry', 'Threads may stay busy retrying without progress (livelock)'],
       ['Abort every deadlocked process', 'Throws away the work of all of them'],
-    ], { why: 'Each fix trades something: concurrency, advance knowledge, progress guarantees, or completed work.', ref: 'L13 p.8-11', lvl: 2 }),
+    ], { id: 'match:13:7a36zc', why: 'Each fix trades something: concurrency, advance knowledge, progress guarantees, or completed work.', ref: 'L13 p.8-11', lvl: 2 }),
 
     /* ---------- static SIM ---------- */
     SIM(13, 'atomicity', 'Thread 1 runs S1: if (info) and, only if true, S2: fputs(info, f). Thread 2 runs S3: info = NULL. Initially info points to a valid string. For each interleaving, what does fputs receive? Answer valid, NULL, or none (fputs is not called).',
@@ -77,7 +77,7 @@
         { label: 'Run 1: fputs receives', ans: 'valid|valid string|valid pointer|string', kind: 'text' },
         { label: 'Run 2: fputs receives', ans: 'none|not called|skipped|nothing', kind: 'text' },
         { label: 'Run 3: fputs receives', ans: 'null', kind: 'text' },
-      ], { steps: 'Run 1: S1 true, S2 gets the valid string, S3 clears it afterwards.\nRun 2: S3 sets info = NULL, S1 is false, S2 is skipped.\nRun 3: S1 true, S3 sets info = NULL, S2 passes NULL to fputs: the atomicity violation. S1 and S2 must execute atomically with respect to S3.', ref: 'L13 p.13', lvl: 1 }),
+      ], { id: 'sim:13:fkzfro', steps: 'Run 1: S1 true, S2 gets the valid string, S3 clears it afterwards.\nRun 2: S3 sets info = NULL, S1 is false, S2 is skipped.\nRun 3: S1 true, S3 sets info = NULL, S2 passes NULL to fputs: the atomicity violation. S1 and S2 must execute atomically with respect to S3.', ref: 'L13 p.13', lvl: 1 }),
     SIM(13, 'livelock', 'T1 loops: lock(A); trylock(B); on failure unlock(A) and retry. T2 does the same with B first and A second. They run in exact lockstep: in every round both first locks are taken, then both trylocks run, then both release. Trace 3 complete rounds.',
       { text: 'Both locks are free at the start. No random delay is added.' },
       [
@@ -85,7 +85,7 @@
         { label: 'Number of times a thread obtained both locks', ans: 0, kind: 'num' },
         { label: 'Number of locks held right after round 3', ans: 0, kind: 'num' },
         { label: 'Name of this situation (threads keep running, no progress)', ans: 'livelock|live lock', kind: 'text' },
-      ], { steps: 'Round 1: T1 holds A, T2 holds B; T1 trylock(B) fails, T2 trylock(A) fails (2 failures); both release.\nRound 2: same pattern (4 failures).\nRound 3: same pattern (6 failures); both release, so no lock is held.\nNeither ever holds both: livelock. A random delay before retrying breaks the symmetry.', ref: 'L13 p.10', lvl: 2 }),
+      ], { id: 'sim:13:rfrd1o', steps: 'Round 1: T1 holds A, T2 holds B; T1 trylock(B) fails, T2 trylock(A) fails (2 failures); both release.\nRound 2: same pattern (4 failures).\nRound 3: same pattern (6 failures); both release, so no lock is held.\nNeither ever holds both: livelock. A random delay before retrying breaks the symmetry.', ref: 'L13 p.10', lvl: 2 }),
   ]);
 
   /* ============================== helpers ============================== */
@@ -224,8 +224,8 @@
   QZ.GEN_LABEL.l13_lockOrder = 'Lock ordering: violators and possible cycles';
 
   QZ.add([
-    G(13, 'resource graph', 'l13_waitGraph', { ref: 'L13 p.7, p.11', lvl: 2 }),
-    G(13, 'schedule trace', 'l13_schedule', { ref: 'L13 p.5-7', lvl: 2 }),
-    G(13, 'lock ordering', 'l13_lockOrder', { ref: 'L13 p.7-8', lvl: 3 }),
+    G(13, 'resource graph', 'l13_waitGraph', { id: 'gen:13:1b9dx23', ref: 'L13 p.7, p.11', lvl: 2 }),
+    G(13, 'schedule trace', 'l13_schedule', { id: 'gen:13:up42bl', ref: 'L13 p.5-7', lvl: 2 }),
+    G(13, 'lock ordering', 'l13_lockOrder', { id: 'gen:13:1dgw9i1', ref: 'L13 p.7-8', lvl: 3 }),
   ]);
 })();

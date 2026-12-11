@@ -413,27 +413,97 @@
   const head = res => ({ ok: ['ok', '✓ 정답'], wrong: ['bad', '✗ 오답'], partial: ['part', '△ 부분 정답'], hint: ['part', '△ 힌트를 사용함 (약점으로 기록)'] }[res] || ['part', '']);
 
   /* ---------- views ---------- */
-  const F = { types: new Set(), scope: new Set(), status: 'all', count: 9999, smart: true };
+  /* 메인 = 세션 설정 화면 (HSS39921·HSS20186 퀴즈와 같은 구성). 선택이 없으면 전체. */
+  const F = { lecs: new Set(), lab: false, status: 'all' };
   const E = { lecs: new Set(), tf: 10, mcq: 6, calc: 3, short: 3, min: 60 };
   let view = 'home', S = null, X = null, timer = null;
 
-  function setNav(v) { view = v; $$('nav button').forEach(b => b.classList.toggle('on', b.id === 'n' + v[0].toUpperCase() + v.slice(1))); }
+  const TABS = { home: 'nHome', practice: 'nHome', exam: 'nExam', dash: 'nDash' };
+  function setNav(v) { view = v; $$('nav button').forEach(b => b.classList.toggle('on', b.id === TABS[v])); }
   const examRunning = () => !!X && !X.done;
   const goTo = go => () => { if (examRunning() && !confirm('모의고사를 중단할까요? 작성한 답은 사라집니다.')) return; X = null; go(); };
   $('#nHome').onclick = goTo(() => home());
-  $('#nPractice').onclick = goTo(() => practiceSetup());
   $('#nExam').onclick = goTo(() => examSetup());
+  $('#nDash').onclick = goTo(() => dash());
   addEventListener('beforeunload', e => { if (examRunning()) { e.preventDefault(); e.returnValue = ''; } });
 
-  function tally(list) { const t = { mastered: 0, learning: 0, weak: 0, new: 0, total: list.length }; list.forEach(q => t[statusOf(q.id)]++); return t; }
-  function barHTML(t) { const p = k => (t.total ? t[k] / t.total * 100 : 0).toFixed(1) + '%'; return `<div class="bar"><i class="m" style="width:${p('mastered')}"></i><i class="l" style="width:${p('learning')}"></i><i class="w" style="width:${p('weak')}"></i></div>`; }
+  const STATUS = [['all', '전체'], ['due', '복습·새 문제'], ['new', '안 푼 것'], ['weak', '약점'], ['notm', '외움 제외'], ['mastered', '외운 것']];
+  const LENS = [[9999, '전부'], [10, '10'], [20, '20'], [50, '50']];
+  const ORDERS = [['rand', '무작위'], ['smart', '약점 우선']];
+  const opt = () => (P.settings = Object.assign({ len: 9999, order: 'rand' }, P.settings));
+  const LECS = Object.keys(LEC).map(Number);
+  const inScope = q => (!F.lab || q.lab) && (!F.lecs.size || F.lecs.has(q.lec));
+  function inStatus(q, v) {
+    const st = statusOf(q.id);
+    return v === 'all' || (v === 'notm' ? st !== 'mastered' : v === 'due' ? st === 'new' || isDue(q.id) : st === v);
+  }
+  const matches = () => active().filter(q => inScope(q) && inStatus(q, F.status));
+  function scopeLabel() {
+    const p = [];
+    if (F.lab) p.push('KeOS quiz');
+    if (F.lecs.size) p.push([...F.lecs].sort((a, b) => a - b).map(l => 'L' + l).join(', '));
+    if (F.status !== 'all') p.push(STATUS.find(v => v[0] === F.status)[1]);
+    return p.join(' · ') || '전체';
+  }
+
+  function tally(list) { const t = { mastered: 0, learning: 0, weak: 0, new: 0, total: list.length }; list.forEach(q => t[statusOf(q.id)]++); t.done = t.total - t.new; return t; }
+  function barHTML(t) { const p = k => (t.total ? t[k] / t.total * 100 : 0).toFixed(2) + '%'; return `<span class="bar"><i class="m" style="width:${p('mastered')}"></i><i class="l" style="width:${p('learning')}"></i><i class="w" style="width:${p('weak')}"></i></span>`; }
 
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
   const attempts = list => list.reduce((a, q) => { const s = P.items[q.id]; if (s) { a[0] += s.c; a[1] += s.n; } return a; }, [0, 0]);
   function resumeHTML() {
     const s = savedSession(); if (!s) return '';
     const first = s.res.filter(r => !r.retry), ok = first.filter(r => r.res === 'ok').length, retries = s.queue.slice(s.i).filter(it => it.retry).length;
-    return `<div class="resume"><div class="info"><b>풀던 연습 세션</b><div class="small">${first.length} / ${s.total}문제 · 첫 시도 정답률 ${pct(ok, first.length)}${retries ? ` · 남은 재도전 ${retries}` : ''}</div><div class="prog"><div style="width:${first.length / s.total * 100}%"></div></div></div><button class="primary" id="resume">▶ 이어 풀기</button><button id="drop">버리기</button></div>`;
+    return `<div class="resume"><div class="info"><b>풀던 문제 · ${esc(s.label)}</b><div class="small">${first.length} / ${s.total}문제 · 정답률 ${pct(ok, first.length)}${retries ? ` · 남은 재도전 ${retries}` : ''}</div><div class="prog"><div style="width:${first.length / s.total * 100}%"></div></div></div><button class="primary" id="resume">▶ 이어 풀기</button><button class="link" id="drop">버리기</button></div>`;
+  }
+  function chips(group, list, cur) {
+    return list.map(([v, l]) => `<button class="chip${v === cur ? ' on' : ''}" aria-pressed="${v === cur}" data-f="${group}:${v}" data-v="${v}">${l}</button>`).join('');
+  }
+  function bindChips(host, fn) { $$(host + ' button').forEach(b => b.onclick = () => { fn(b.dataset.v); home(true); }); }
+
+  function home(keep) {
+    stopTimer(); S = null; setNav('home');
+    const focused = keep && document.activeElement ? document.activeElement.dataset.f : null;
+    const unfolded = keep && $('details.more') && $('details.more').open, y = window.scrollY;
+    const all = active(), t = tally(all), a = attempts(all), o = opt();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const th = P.hist.filter(h => h[0] >= today.getTime()), tc = th.reduce((n, h) => n + h[1], 0);
+    const lab = tally(all.filter(q => q.lab)), scoped = all.filter(inScope);
+    const rows = LECS.map(l => {
+      const list = all.filter(q => q.lec === l), tt = tally(list), acc = attempts(list), on = F.lecs.has(l);
+      return `<button type="button" class="lr${on ? ' on' : ''}" aria-pressed="${on}" data-l="${l}" data-f="lec:${l}"><span class="ck"></span><span class="key">L${l}</span><span class="nm">${esc(LEC[l].replace(/^L\d+\s*/, ''))}</span>${barHTML(tt)}<span class="num">${tt.done}/${tt.total}</span><span class="acc">${pct(acc[0], acc[1])}</span></button>`;
+    }).join('');
+    const m = matches(), n = Math.min(m.length, o.len);
+    app.innerHTML = `
+      <div class="grid4">
+        <div class="kpi"><span>진행률</span><b>${t.total ? Math.floor(t.done / t.total * 100) : 0}%</b><em>${t.done} / ${t.total}문제 풀어봄</em></div>
+        <div class="kpi"><span>정답률</span><b>${pct(a[0], a[1])}</b><em>${th.length ? `오늘 ${pct(tc, th.length)} (${th.length}회)` : '오늘 푼 문제 없음'}</em></div>
+        <div class="kpi ok"><span>외운 문제</span><b>${t.mastered}</b><em>2회 연속 정답</em></div>
+        <div class="kpi weak"><span>약점</span><b>${t.weak}</b><em>마지막에 틀림·힌트</em></div>
+      </div>
+      ${barHTML(t)}<div class="legend"><span><i class="m"></i>외움 ${t.mastered}</span><span><i class="l"></i>익히는 중 ${t.learning}</span><span><i class="w"></i>약점 ${t.weak}</span><span><i></i>안 푼 것 ${t.new}</span></div>
+      ${resumeHTML()}
+      <h2>무엇을 풀까</h2>
+      <div class="picks" id="fSet"><button class="chip${F.lab ? ' on' : ''}" aria-pressed="${F.lab}" data-f="set:lab">KeOS quiz ${lab.total}제<em>${lab.done}/${lab.total} 풀어봄 · 외움 ${lab.mastered}</em></button></div>
+      <div class="picks" id="fStatus">${chips('st', STATUS.map(([v, l]) => [v, `${l}<em>${scoped.filter(q => inStatus(q, v)).length}</em>`]), F.status)}</div>
+      <div class="h-head"><h2>강의<small>눌러서 선택 · 선택이 없으면 전체</small></h2><button class="link" id="clrLec"${F.lecs.size ? '' : ' hidden'}>선택 해제</button></div>
+      <div class="rows"><div class="lr head"><span class="hn">강의</span><span class="hp">진행</span><span class="acc">정답률</span></div>${rows}</div>
+      <details class="more"${unfolded ? ' open' : ''}><summary>옵션 — 문제 수 ${o.len === 9999 ? '전부' : o.len} · ${ORDERS.find(v => v[0] === o.order)[1]}</summary>
+        <div class="h-opt"><b>문제 수</b><span class="picks" id="fLen">${chips('len', LENS, o.len)}</span></div>
+        <div class="h-opt"><b>순서</b><span class="picks" id="fOrd">${chips('ord', ORDERS, o.order)}</span></div>
+      </details>
+      <p class="small">틀린 문제는 세션 끝에 한 번 더 · 힌트를 쓰면 약점으로 기록 · <b>Enter</b> 확인/다음 · <b>T / F</b>, <b>1–9 / a–i</b> 선택</p>
+      <div class="startbar"><div id="matchInfo"><b>${n}문제</b><span>${esc(scopeLabel())}${n < m.length ? ` · ${m.length}개 중 ${o.order === 'smart' ? '약점 우선' : '무작위'}` : ''}</span></div><button class="primary go" id="start"${n ? '' : ' disabled'}>${savedSession() ? '새로 시작' : '시작'}</button></div>`;
+    $('#fSet button').onclick = () => { F.lab = !F.lab; home(true); };
+    bindChips('#fStatus', v => { F.status = v; });
+    bindChips('#fLen', v => { opt().len = +v; saveP(); });
+    bindChips('#fOrd', v => { opt().order = v; saveP(); });
+    $$('.lr[data-l]').forEach(b => b.onclick = () => { const l = +b.dataset.l; F.lecs.has(l) ? F.lecs.delete(l) : F.lecs.add(l); home(true); });
+    $('#clrLec').onclick = () => { F.lecs.clear(); home(true); };
+    $('#start').onclick = () => startSession(matches(), scopeLabel());
+    bindResume(home);
+    if (keep) { window.scrollTo(0, y); const el = focused && $(`[data-f="${focused}"]`); if (el) el.focus({ preventScroll: true }); }
+    else window.scrollTo(0, 0);
   }
   function bindResume(redraw) {
     if (!$('#resume')) return;
@@ -441,110 +511,47 @@
     $('#drop').onclick = () => { if (confirm('풀던 세션을 버릴까요? 문제별 기록은 남습니다.')) { delete P.session; saveP(); redraw(); } };
   }
 
-  function home() {
-    stopTimer(); S = null; setNav('home');
-    const all = active(), t = tally(all), dueN = all.filter(q => statusOf(q.id) !== 'new' && isDue(q.id)).length;
-    const nBy = k => all.filter(q => typeOf(q) === k).length, nArch = Object.keys(P.archive).length;
-    const rows = Object.keys(LEC).map(l => {
-      const list = all.filter(q => q.lec == l), tt = tally(list), a = attempts(list);
-      return `<div class="lrow" data-l="${l}" role="button" tabindex="0"><span>${esc(LEC[l])}</span>${barHTML(tt)}<span class="n">${tt.total - tt.new}/${tt.total}</span><span class="acc">${pct(a[0], a[1])}</span></div>`;
-    }).join('');
-    const recent = P.hist.slice(-50), acc = recent.length ? Math.round(recent.reduce((a, h) => a + h[1], 0) / recent.length * 100) : null;
-    const total = attempts(all);
+  function dash() {
+    stopTimer(); S = null; setNav('dash');
+    const nArch = Object.keys(P.archive).length;
+    const weak = active().filter(q => statusOf(q.id) === 'weak').sort((a, b) => P.items[b.id].ts - P.items[a.id].ts);
     app.innerHTML = `
-      <div class="grid4">
-        <div class="kpi"><b>${t.total ? Math.floor((t.total - t.new) / t.total * 100) : 0}%</b><span>진행률 · ${t.total - t.new}/${t.total} 풀어봄</span></div>
-        <div class="kpi"><b>${pct(total[0], total[1])}</b><span>정답률 · 최근 ${recent.length}문항 ${acc === null ? '–' : acc + '%'}</span></div>
-        <div class="kpi"><b>${t.total ? Math.round(t.mastered / t.total * 100) : 0}%</b><span>mastered (2회 연속 정답)</span></div>
-        <div class="kpi"><b>${t.weak}</b><span>약점 (마지막에 틀림)</span></div>
-      </div>
-      ${resumeHTML()}
-      <div class="ctl" style="margin:16px 0 4px">
-        <button class="${savedSession() ? '' : 'primary'}" id="goWeak">복습 시작 (복습 ${dueN}개 + 새 문제)</button>
-        <button id="onlyWeak"${t.weak ? '' : ' disabled'}>약점만 (${t.weak})</button>
-        <button id="goPractice">연습 설정</button>
-        <button id="goExam">모의고사</button>
-      </div>
-      <div class="small">문제 유형: 빈칸 ${nBy('cloze')} · T/F ${nBy('tf')} · 복수선택 ${nBy('mcq')} · 계산 ${nBy('calc')} · 순서 ${nBy('order')} · 매칭 ${nBy('match')} · 시뮬레이션 ${nBy('sim')} (서술형은 모의고사 전용 ${QZ.bank.filter(q => q.t === 'short' && !P.archive[q.id]).length}문항). 강의를 누르면 해당 강의만 연습합니다.</div>
-      <div class="sec">강의별 진행</div><div class="lrow lhead"><span>강의</span><span></span><span class="n">풀이</span><span class="acc">정답률</span></div>${rows}
-      <div class="row small" style="margin-top:6px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--ok);border-radius:2px"></i> mastered</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--warn);border-radius:2px"></i> learning</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--bad);border-radius:2px"></i> weak</span></div>
-      <div class="sec">시험 형식 (공식 샘플)</div>
-      <div class="card small" style="color:var(--ink)">공식 샘플 PDF 기준: <b>A. True/False</b>(해설 없이 T/F) · <b>B. Select-all 객관식</b>(정답 여러 개) · <b>C. Short answer</b>(1–2줄 + 간단한 계산). 샘플은 "실제 시험보다 쉽고 출제 분포를 나타내지 않는다"고 명시돼 있으니, 개념을 <i>이유까지</i> 설명하고 숫자를 직접 계산할 수 있어야 합니다. 모의고사 모드가 이 형식을 그대로 따릅니다.</div>
-      <div class="sec">데이터</div>
-      <div class="ctl" style="margin-top:0"><button id="exp">진행 상황 내보내기</button><button id="imp">가져오기</button><button id="arch">제외한 문제 (${nArch})</button><button id="rst">초기화</button><button id="thm">테마 전환</button></div>
+      <div class="h-head"><h2>약점 목록 (${weak.length})</h2><button class="primary" id="dWeak"${weak.length ? '' : ' disabled'}>약점 복습 시작</button></div>
+      <div class="card">${weak.map(q => { const s = P.items[q.id]; return `<div class="weak-item">${fmt(plain(q))}${q.t === 'gen' ? '' : `<div class="a">→ ${fmt(ansPlain(q))}</div>`}<div class="small">${esc(LEC[q.lec])} · ${TYPE[typeOf(q)]} · ${s.c}/${s.n} 정답</div></div>`; }).join('') || '<div class="small">아직 약점이 없습니다.</div>'}</div>
+      <h2>데이터</h2>
+      <div class="ctl"><button id="exp">내보내기 (JSON)</button><button id="imp">가져오기</button><button id="arch">제외한 문제 (${nArch})</button><button id="rst">전체 초기화</button><button id="thm">테마 전환</button></div>
       <div class="small" style="margin-top:8px">진행 상황은 이 브라우저의 localStorage에만 저장됩니다. 기기를 바꾸려면 내보내기/가져오기를 쓰세요.</div>`;
-    const quick = status => () => { F.types.clear(); F.scope.clear(); F.status = status; F.smart = true; startPractice(); };
-    $('#goWeak').onclick = quick('due'); $('#onlyWeak').onclick = quick('weak'); bindResume(home);
-    $('#goPractice').onclick = practiceSetup; $('#goExam').onclick = examSetup;
-    $$('.lrow[data-l]').forEach(r => { const go = () => { F.scope = new Set([+r.dataset.l]); F.status = 'all'; practiceSetup(); }; r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+    $('#dWeak').onclick = () => startSession(weak, '약점');
     $('#exp').onclick = () => { const b = new Blob([JSON.stringify(P)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cs330-quiz-progress.json'; a.click(); };
-    $('#imp').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json'; i.onchange = () => { const f = i.files[0]; if (!f) return; f.text().then(txt => { try { const o = JSON.parse(txt); if (!o.items) throw 0; P = Object.assign({ v: 1, items: {}, hist: [], archive: {} }, o); P.archive = P.archive || {}; saveP(); home(); } catch (e) { alert('올바른 진행 상황 파일이 아닙니다.'); } }); }; i.click(); };
+    $('#imp').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json'; i.onchange = () => { const f = i.files[0]; if (!f) return; f.text().then(txt => { try { const o = JSON.parse(txt); if (!o.items) throw 0; P = Object.assign({ v: 1, items: {}, hist: [], archive: {} }, o); P.archive = P.archive || {}; saveP(); dash(); } catch (e) { alert('올바른 진행 상황 파일이 아닙니다.'); } }); }; i.click(); };
     $('#arch').onclick = archiveView;
-    $('#rst').onclick = () => { if (confirm('모든 진행 상황을 지울까요?')) { P = { v: 1, items: {}, hist: [], archive: {} }; saveP(); home(); } };
+    $('#rst').onclick = () => { if (confirm('모든 진행 상황을 지울까요?')) { P = { v: 1, items: {}, hist: [], archive: {}, settings: P.settings }; saveP(); dash(); } };
     $('#thm').onclick = () => { const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); r.dataset.theme = cur === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(LS_THM, r.dataset.theme); } catch (e) { /* ignore */ } };
+    window.scrollTo(0, 0);
   }
   try { const th = (localStorage.getItem(LS_THM) || localStorage.getItem('cs330quiz.theme')); if (th) document.documentElement.dataset.theme = th; } catch (e) { /* ignore */ }
 
   function archiveView() {
-    stopTimer(); setNav('home');
+    stopTimer(); setNav('dash');
     const list = QZ.bank.filter(q => P.archive[q.id]);
     app.innerHTML = `<div class="card"><b>제외한 문제 ${list.length}개</b> <span class="small">— 연습·모의고사에 나오지 않습니다. 되돌리려면 복원을 누르세요.</span></div>` +
       (list.map(q => `<div class="card" data-id="${esc(q.id)}"><div class="meta"><span class="pill">${esc(LEC[q.lec] || '')}</span><span class="pill">${TYPE[typeOf(q)]}</span></div><div class="q">${fmt(plain(q))}</div><div class="ctl"><button class="rs">복원</button></div></div>`).join('') || '<div class="small">제외한 문제가 없습니다.</div>') +
-      '<div class="ctl"><button id="hm">Home</button></div>';
+      '<div class="ctl"><button id="hm">⟵ 기록</button></div>';
     $$('.card[data-id] .rs').forEach(b => b.onclick = () => { delete P.archive[b.closest('.card').dataset.id]; saveP(); archiveView(); });
-    $('#hm').onclick = home;
+    $('#hm').onclick = dash;
   }
 
-  /* ----- practice setup ----- */
   function chipRow(label, opts, setOrVal, onPick, multi = true) {
     const on = v => multi ? setOrVal.has(v) : setOrVal === v;
     return `<div class="row"><span class="lbl">${label}</span>${opts.map(([v, l]) => `<button class="chip${on(v) ? ' on' : ''}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
   }
-  function filteredPool() {
-    return active().filter(q => {
-      if (F.types.size && !F.types.has(typeOf(q))) return false;
-      if (F.scope.size && !(F.scope.has(q.lec) || (F.scope.has('lab') && q.lab) || (F.scope.has('official') && q.official))) return false;
-      const st = statusOf(q.id);
-      if (F.status === 'new' && st !== 'new') return false;
-      if (F.status === 'weak' && st !== 'weak') return false;
-      if (F.status === 'nomaster' && st === 'mastered') return false;
-      if (F.status === 'due' && !(st !== 'new' && isDue(q.id)) && st !== 'new') return false;
-      return true;
-    });
-  }
-  function practiceSetup() {
-    stopTimer(); S = null; setNav('practice');
-    app.innerHTML = `
-      ${resumeHTML()}
-      <div id="f"></div>
-      <div class="card" style="margin-top:14px"><div class="small" id="info"></div>
-        <div class="ctl"><button class="primary" id="start">시작</button></div></div>
-      <div class="small">한 번에 한 문제 · 틀린 문제는 세션 끝에 한 번 더 · 힌트를 쓰면 약점 기록 · <b>Enter</b> 확인/다음 · <b>T / F</b>, <b>1–9 / a–i</b> 선택</div>`;
-    const draw = () => {
-      const p = filteredPool(), t = tally(p);
-      $('#f').innerHTML =
-        chipRow('범위', Object.entries(LEC).map(([k, v]) => [+k, v.split(' ')[0]]).concat([['lab', 'KeOS quiz']]), F.scope, 0) +
-        chipRow('상태', [['all', '전체'], ['due', '복습·새 문제'], ['nomaster', 'mastered 제외'], ['weak', '약점'], ['new', '새 문제']], F.status, 0, false) +
-        chipRow('문항 수', [[10, '10'], [20, '20'], [40, '40'], [9999, '전부']], F.count, 0, false) +
-        chipRow('순서', [['smart', '약점 우선'], ['rand', '무작위']], F.smart ? 'smart' : 'rand', 0, false);
-      $('#info').textContent = `해당 문제 ${p.length}개 (new ${t.new} · weak ${t.weak} · learning ${t.learning} · mastered ${t.mastered})`;
-      $('#start').disabled = !p.length;
-      const rows = $$('#f .row');
-      const bind = (idx, fn) => $$('button', rows[idx]).forEach(b => b.onclick = () => { fn(b.dataset.v); draw(); });
-      const tog = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); };
-      bind(0, v => tog(F.scope, /^\d+$/.test(v) ? +v : v));
-      bind(1, v => { F.status = v; }); bind(2, v => { F.count = +v; }); bind(3, v => { F.smart = v === 'smart'; });
-    };
-    draw(); $('#start').onclick = startPractice; bindResume(practiceSetup);
-  }
-
   /* ----- practice session ----- */
   const WEIGHT = { weak: 0, new: 1, learning: 2, mastered: 3 };
   /* the running session lives in the progress record, so reloads and nav clicks do not lose it */
   function persist() {
     if (!S) return;
     const c = S.cur, skip = c && c.answered && S.queue[S.i] === c.it ? 1 : 0;
-    P.session = { q: S.queue.map(it => [it.q.id, it.retry ? 1 : 0]), i: S.i + skip, res: S.res.map(r => [r.q.id, r.res, r.retry ? 1 : 0]) };
+    P.session = { q: S.queue.map(it => [it.q.id, it.retry ? 1 : 0]), i: S.i + skip, res: S.res.map(r => [r.q.id, r.res, r.retry ? 1 : 0]), label: S.label };
     saveP();
   }
   function savedSession() {
@@ -554,25 +561,25 @@
     s.q.forEach(([id, retry], k) => { const q = live.get(id); if (!q) return; queue.push({ q, retry: !!retry }); if (k < s.i) i++; });
     if (i >= queue.length) return null;
     const res = s.res.filter(([id]) => any.has(id)).map(([id, r, retry]) => ({ q: any.get(id), res: r, retry: !!retry, ans: null }));
-    return { queue, i, res, total: queue.filter(it => !it.retry).length };
+    return { queue, i, res, total: queue.filter(it => !it.retry).length, label: s.label || '전체' };
   }
   function resumePractice() { const s = savedSession(); if (!s) return home(); S = s; setNav('practice'); nextCard(); }
-  function startPractice() {
-    let pool = filteredPool();
-    if (!pool.length) { F.status = 'all'; pool = filteredPool(); }
+  function startSession(pool, label) {
+    if (!pool.length) return;
     if (savedSession() && !confirm('풀던 세션이 있습니다. 버리고 새로 시작할까요?')) return;
     // each question appears once per session (generators get a fresh instance; wrong ones return via retry)
-    let list = shuffle(pool.slice());
-    if (F.smart) list.sort((a, b) => WEIGHT[statusOf(a.id)] - WEIGHT[statusOf(b.id)]);
-    list = list.slice(0, F.count);
+    const o = opt();
+    let list = shuffle(pool);
+    if (o.order === 'smart') list.sort((a, b) => WEIGHT[statusOf(a.id)] - WEIGHT[statusOf(b.id)]);
+    list = list.slice(0, o.len);
     delete P.session;
-    S = { queue: list.map(q => ({ q, retry: false })), i: 0, res: [], total: list.length };
+    S = { queue: list.map(q => ({ q, retry: false })), i: 0, res: [], total: list.length, label };
     setNav('practice'); nextCard();
   }
   function statHTML() {
     const it = S.queue[S.i], total = S.queue.filter(x => !x.retry).length;
     const first = S.res.filter(r => !r.retry), ok = first.filter(r => r.res === 'ok').length;
-    return `<span>${it.retry ? `재도전 · 남은 ${S.queue.length - S.i}` : `${S.i + 1} / ${total}`}</span><span>✓ ${ok} · ✗ ${first.length - ok} · 정답률 ${pct(ok, first.length)}</span>`;
+    return `<span>${esc(S.label)} · ${it.retry ? `재도전 · 남은 ${S.queue.length - S.i}` : `${S.i + 1} / ${total}`}</span><span>✓ ${ok} · ✗ ${first.length - ok} · 정답률 ${pct(ok, first.length)}</span>`;
   }
   function nextCard() {
     if (S.i >= S.queue.length) return summary();
@@ -583,8 +590,8 @@
       <div class="stat" id="stat">${statHTML()}</div>
       <div class="prog"><div style="width:${S.i / S.queue.length * 100}%"></div></div>
       <div class="card" id="card">${metaHTML(q)}<div id="body">${h.render(q)}</div><div id="fb"></div><div class="ctl" id="ctl"></div></div>
-      <div class="ctl"><button id="pause">⟵ 나가기 (이어 풀기 가능)</button><button id="quit">세션 끝내기</button></div>`;
-    $('#pause').onclick = home;
+      <div class="ctl"><button id="pause">⟵ 메인 (이어 풀기 가능)</button><button id="quit">세션 끝내기</button></div>`;
+    $('#pause').onclick = () => home();
     $('#quit').onclick = () => {
       if (!S.res.length) { delete P.session; saveP(); return home(); }
       if (confirm('세션을 끝내고 결과를 볼까요?')) summary();
@@ -692,10 +699,13 @@
     const bad = S.res.filter(r => r.res !== 'ok'), uniq = [...new Map(bad.map(r => [r.q.id, r])).values()];
     delete P.session; saveP();
     app.innerHTML = `
-      <div class="card"><div class="score">${n ? Math.round(ok / n * 100) : 0}%</div><div class="small">첫 시도 ${ok} / ${n} 정답${again.length ? ` · 재도전 ${againOK} / ${again.length} 정답` : ''}</div></div>
+      <div class="card" style="text-align:center"><b>Session complete</b><div class="score">${ok} / ${n}</div><div class="small">정답률 ${pct(ok, n)} · 첫 시도 기준 · 힌트 사용은 오답으로 집계${again.length ? ` · 재도전 ${againOK} / ${again.length} 정답` : ''}</div></div>
       ${uniq.length ? `<div class="sec">다시 볼 문제 ${uniq.length}</div>` + uniq.map(r => `<div class="card"><div class="meta"><span class="pill">${esc(LEC[r.q.lec])}</span><span class="pill">${TYPE[typeOf(r.q)]}</span></div><div class="q">${fmt(plain(r.q))}</div>${r.q.t === 'gen' ? '' : `<div class="small">정답: ${fmt(ansPlain(r.q))}</div>`}</div>`).join('') : '<div class="card">전부 맞혔습니다 👏</div>'}
-      <div class="ctl"><button class="primary" id="again">같은 설정으로 다시</button><button id="hm">Home</button></div>`;
-    $('#again').onclick = startPractice; $('#hm').onclick = home; S = null;
+      <div class="ctl"><button class="primary" id="again"${uniq.length ? '' : ' disabled'}>틀린 것만 다시</button><button id="hm">메인으로</button><button id="toDash">기록</button></div>`;
+    const ids = new Set(uniq.map(r => r.q.id));
+    $('#again').onclick = () => startSession(active().filter(q => ids.has(q.id)), '틀린 것 다시');
+    $('#hm').onclick = () => home(); $('#toDash').onclick = dash; S = null;
+    window.scrollTo(0, 0);
   }
 
   document.addEventListener('keydown', e => {
@@ -721,7 +731,7 @@
       const lecs = E.lecs.size ? E.lecs : new Set(Object.keys(LEC).map(Number)), pool = activeAll().filter(q => lecs.has(q.lec));
       const c = k => pool.filter(q => typeOf(q) === k).length;
       app.innerHTML = `
-        <div class="card"><b>모의고사</b> <span class="small">— 공식 샘플 형식: A) True/False  B) Select-all  C) Short answer·계산. 제출 전에는 정답/해설이 나오지 않습니다.</span></div>
+        <div class="card"><b>모의고사</b> <span class="small">— 공식 샘플 형식: A) True/False  B) Select-all  C) Short answer·계산. 제출 전에는 정답/해설이 나오지 않습니다. 샘플은 "실제 시험보다 쉽고 출제 분포를 나타내지 않는다"고 명시돼 있으니, 개념을 <i>이유까지</i> 설명하고 숫자를 직접 계산할 수 있어야 합니다.</span></div>
         <div id="eLecs">${chipRow('범위', Object.entries(LEC).map(([k, v]) => [+k, v.split(' ')[0]]), E.lecs, 0)}</div>
         <div class="small">아무것도 선택하지 않으면 전체 범위</div>
         <div class="row" style="margin-top:12px"><span class="lbl">A T/F</span><input class="line" id="eTf" type="number" min="0" max="40" value="${E.tf}" style="width:90px"><span class="small">(문제 풀 ${c('tf')})</span></div>
@@ -792,7 +802,7 @@
       $('.ex', ctl).onclick = e => { e.target.textContent = toggleArchive(it.q.id) ? '제외 취소' : '시험에 안 나옴 (제외)'; };
     });
     $('#saveX').onclick = () => { X.flat.forEach(it => { const t = typeOf(it.q); let res; if (t === 'short') { const ks = it.q.keys || []; res = QZ.shortResult(ks.length ? ks.filter((_, k) => it.checked[k]).length / ks.length : 0); } else res = it.g.res; record(it.q.id, res === 'partial' ? 'hint' : res); }); $('#saveX').disabled = true; $('#saveX').textContent = '저장됨'; };
-    $('#hm').onclick = home; scoreAll();
+    $('#hm').onclick = () => home(); scoreAll();
   }
   function scoreAll() {
     let got = 0, max = 0; const sec = {};
