@@ -49,12 +49,6 @@
       ['Many-to-one (N:1)', 'All user threads sit on a single kernel thread; no multi-core use'],
       ['Many-to-many (M:N)', 'Many user threads are multiplexed over a sufficient number of kernel threads'],
     ], { why: 'Windows and Linux use 1:1; Solaris Green Threads and GNU Portable Threads are N:1; Solaris before v9 was M:N.', ref: 'L9 p.22-26', lvl: 1 }),
-    X(9, 'OS classification', 'Match each combination of address spaces and threads with an example from the lecture.', [
-      ['One address space, one thread', 'MS-DOS, early Macintosh'],
-      ['Many address spaces, one thread each', 'Traditional UNIX, xv6'],
-      ['One address space, many threads', 'Many embedded OSes (VxWorks, uClinux)'],
-      ['Many address spaces, many threads each', 'Mach, Linux, Windows, Solaris'],
-    ], { why: 'The classification has two independent axes: number of address spaces and threads per address space.', ref: 'L9 p.28', lvl: 2 }),
     X(9, 'pthreads', 'Match each Pthreads call with what it does.', [
       ['pthread_create()', 'Starts a new thread that runs a given routine'],
       ['pthread_exit()', 'Terminates the calling thread, leaving a return value'],

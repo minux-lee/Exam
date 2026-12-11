@@ -29,7 +29,6 @@
     C(14, 'OS support', 'So that an SSD learns that deleted data no longer needs to be kept, the OS issues the {{TRIM}} command.', { ref: 'L14 p.31', lvl: 1 }),
 
     /* ---------- true / false ---------- */
-    TF(14, 'architecture', 'In the two-socket Intel system of the lecture, SATA and USB devices attach to the processor chip directly, on the same links as main memory.', false, 'They sit behind the Platform Controller Hub (PCH), which reaches the CPU over a DMI link. Memory and PCIe 3.0 attach to the CPU directly.', { ref: 'L14 p.2', lvl: 1 }),
     TF(14, 'architecture', 'In a modern system, the bandwidth of the connections generally gets smaller the farther they are from the CPU.', true, 'Memory channels and CPU links are fastest; links behind the PCH are slower.', { ref: 'L14 p.2', lvl: 1 }),
     TF(14, 'I/O stack', 'In the layered I/O stack, naming, protection and buffering are jobs of the device drivers.', false, 'They belong to the device-independent software. Drivers set up device registers and check status.', { ref: 'L14 p.5', lvl: 2 }),
     TF(14, 'drivers', 'A kernel can support a driver only if that driver was statically linked into it before booting.', false, 'Drivers may also be selectively loaded at boot time or dynamically loaded during execution.', { ref: 'L14 p.6', lvl: 1 }),
