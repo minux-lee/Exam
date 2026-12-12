@@ -414,7 +414,7 @@
 
   /* ---------- views ---------- */
   /* 메인 = 세션 설정 화면 (HSS39921·HSS20186 퀴즈와 같은 구성). 선택이 없으면 전체. */
-  const F = { lecs: new Set(), lab: false, status: 'all' };
+  const F = { lecs: new Set(), types: new Set(), lab: false, status: 'all' };
   const E = { lecs: new Set(), tf: 10, mcq: 6, calc: 3, short: 3, min: 60 };
   let view = 'home', S = null, X = null, timer = null;
 
@@ -432,7 +432,11 @@
   const ORDERS = [['rand', '무작위'], ['smart', '약점 우선']];
   const opt = () => (P.settings = Object.assign({ len: 9999, order: 'rand' }, P.settings));
   const LECS = Object.keys(LEC).map(Number);
-  const inScope = q => (!F.lab || q.lab) && (!F.lecs.size || F.lecs.has(q.lec));
+  /* 종류 목록 순서. 서술(short)은 모의고사 전용이라 없다. */
+  const KINDS = ['calc', 'sim', 'order', 'match', 'cloze', 'tf', 'mcq'];
+  const HANDS = ['calc', 'sim'];
+  const handsOn = () => F.types.size === HANDS.length && HANDS.every(k => F.types.has(k));
+  const inScope = q => (!F.lab || q.lab) && (!F.lecs.size || F.lecs.has(q.lec)) && (!F.types.size || F.types.has(typeOf(q)));
   function inStatus(q, v) {
     const st = statusOf(q.id);
     return v === 'all' || (v === 'notm' ? st !== 'mastered' : v === 'due' ? st === 'new' || isDue(q.id) : st === v);
@@ -442,6 +446,7 @@
     const p = [];
     if (F.lab) p.push('KeOS quiz');
     if (F.lecs.size) p.push([...F.lecs].sort((a, b) => a - b).map(l => 'L' + l).join(', '));
+    if (F.types.size) p.push(KINDS.filter(k => F.types.has(k)).map(k => TYPE[k]).join(', '));
     if (F.status !== 'all') p.push(STATUS.find(v => v[0] === F.status)[1]);
     return p.join(' · ') || '전체';
   }
@@ -473,6 +478,12 @@
       const list = all.filter(q => q.lec === l), tt = tally(list), acc = attempts(list), on = F.lecs.has(l);
       return `<button type="button" class="lr${on ? ' on' : ''}" aria-pressed="${on}" data-l="${l}" data-f="lec:${l}"><span class="ck"></span><span class="key">L${l}</span><span class="nm">${esc(LEC[l].replace(/^L\d+\s*/, ''))}</span>${barHTML(tt)}<span class="num">${tt.done}/${tt.total}</span><span class="acc">${pct(acc[0], acc[1])}</span></button>`;
     }).join('');
+    const kinds = KINDS.map(k => {
+      const list = all.filter(q => typeOf(q) === k); if (!list.length) return '';
+      const tt = tally(list), acc = attempts(list), on = F.types.has(k);
+      return `<button type="button" class="lr${on ? ' on' : ''}" aria-pressed="${on}" data-k="${k}" data-f="kind:${k}"><span class="ck"></span><span class="nm wide">${TYPE[k]}</span>${barHTML(tt)}<span class="num">${tt.done}/${tt.total}</span><span class="acc">${pct(acc[0], acc[1])}</span></button>`;
+    }).join('');
+    const hands = tally(all.filter(q => HANDS.includes(typeOf(q))));
     const m = matches(), n = Math.min(m.length, o.len);
     app.innerHTML = `
       <div class="grid4">
@@ -484,17 +495,22 @@
       ${barHTML(t)}<div class="legend"><span><i class="m"></i>외움 ${t.mastered}</span><span><i class="l"></i>익히는 중 ${t.learning}</span><span><i class="w"></i>약점 ${t.weak}</span><span><i></i>안 푼 것 ${t.new}</span></div>
       ${resumeHTML()}
       <h2>무엇을 풀까</h2>
-      <div class="picks" id="fSet"><button class="chip${F.lab ? ' on' : ''}" aria-pressed="${F.lab}" data-f="set:lab">KeOS quiz ${lab.total}제<em>${lab.done}/${lab.total} 풀어봄 · 외움 ${lab.mastered}</em></button></div>
+      <div class="picks" id="fSet"><button class="chip${F.lab ? ' on' : ''}" aria-pressed="${F.lab}" data-f="set:lab">KeOS quiz ${lab.total}제<em>${lab.done}/${lab.total} 풀어봄 · 외움 ${lab.mastered}</em></button><button class="chip${handsOn() ? ' on' : ''}" aria-pressed="${handsOn()}" data-f="set:hands">계산·시뮬레이션 ${hands.total}제<em>${hands.done}/${hands.total} 풀어봄 · 외움 ${hands.mastered}</em></button></div>
       <div class="picks" id="fStatus">${chips('st', STATUS.map(([v, l]) => [v, `${l}<em>${scoped.filter(q => inStatus(q, v)).length}</em>`]), F.status)}</div>
       <div class="h-head"><h2>강의<small>눌러서 선택 · 선택이 없으면 전체</small></h2><button class="link" id="clrLec"${F.lecs.size ? '' : ' hidden'}>선택 해제</button></div>
       <div class="rows"><div class="lr head"><span class="hn">강의</span><span class="hp">진행</span><span class="acc">정답률</span></div>${rows}</div>
+      <div class="h-head"><h2>종류<small>눌러서 선택 · 선택이 없으면 전체</small></h2><button class="link" id="clrKind"${F.types.size ? '' : ' hidden'}>선택 해제</button></div>
+      <div class="rows"><div class="lr head"><span class="hn">종류</span><span class="hp">진행</span><span class="acc">정답률</span></div>${kinds}</div>
       <details class="more"${unfolded ? ' open' : ''}><summary>옵션 — 문제 수 ${o.len === 9999 ? '전부' : o.len} · ${ORDERS.find(v => v[0] === o.order)[1]}</summary>
         <div class="h-opt"><b>문제 수</b><span class="picks" id="fLen">${chips('len', LENS, o.len)}</span></div>
         <div class="h-opt"><b>순서</b><span class="picks" id="fOrd">${chips('ord', ORDERS, o.order)}</span></div>
       </details>
       <p class="small">틀린 문제는 세션 끝에 한 번 더 · 힌트를 쓰면 약점으로 기록 · <b>Enter</b> 확인/다음 · <b>T / F</b>, <b>1–9 / a–i</b> 선택</p>
       <div class="startbar"><div id="matchInfo"><b>${n}문제</b><span>${esc(scopeLabel())}${n < m.length ? ` · ${m.length}개 중 ${o.order === 'smart' ? '약점 우선' : '무작위'}` : ''}</span></div><button class="primary go" id="start"${n ? '' : ' disabled'}>${savedSession() ? '새로 시작' : '시작'}</button></div>`;
-    $('#fSet button').onclick = () => { F.lab = !F.lab; home(true); };
+    $('[data-f="set:lab"]').onclick = () => { F.lab = !F.lab; home(true); };
+    $('[data-f="set:hands"]').onclick = () => { const on = handsOn(); F.types.clear(); if (!on) HANDS.forEach(k => F.types.add(k)); home(true); };
+    $$('.lr[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; F.types.has(k) ? F.types.delete(k) : F.types.add(k); home(true); });
+    $('#clrKind').onclick = () => { F.types.clear(); home(true); };
     bindChips('#fStatus', v => { F.status = v; });
     bindChips('#fLen', v => { opt().len = +v; saveP(); });
     bindChips('#fOrd', v => { opt().order = v; saveP(); });

@@ -93,9 +93,10 @@ button.link{border:0;background:none;padding:4px 6px;min-height:0;color:var(--ac
 button.lr{border:0;border-top:1px solid var(--line);border-radius:0}
 button.lr:focus-visible{outline-offset:-2px}
 button.lr:hover{background:color-mix(in srgb,var(--accent) 6%,var(--card))}
-button.lr.on{background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+button.lr.on{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--ink)}
 .lr .ck{width:18px;height:18px;border:2px solid var(--dim);border-radius:4px;display:grid;place-items:center;font-size:.75rem;font-weight:700;line-height:1}
 .lr.on .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.lr.on .ck::after{content:"✓"}
+.lr .nm.wide{grid-column:2/4}
 .lr .key{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 .lr .num{text-align:right;font-size:.78rem;color:var(--dim);font-variant-numeric:tabular-nums}
 .lr .acc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
