@@ -278,7 +278,7 @@
         kind: 'sim', q: 'Run the same events twice: (1) on a condition variable, where each wait is lock; cond_wait and each signal is lock; cond_signal; unlock, with no state variable; (2) on a semaphore initialized to 0 (wait = sem_wait, signal = sem_post). No other wakeups occur.',
         state: { text: ev.join('\n') },
         fields: [
-          { label: 'CV version: threads still blocked', ans: cvq, kind: 'num' },
+          { label: 'Condition variable version: threads still blocked', ans: cvq, kind: 'num' },
           { label: 'Semaphore version: threads still blocked', ans: sb, kind: 'num' },
           { label: 'Semaphore version: sem_wait calls that have completed', ans: nw - sb, kind: 'num' },
         ],

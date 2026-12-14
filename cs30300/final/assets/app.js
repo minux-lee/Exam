@@ -74,7 +74,7 @@
     render(q) {
       H.cloze.prep(q);
       const html = q._p.parts.map(p => p.t !== undefined ? inl(p.t) :
-        `<input class="blank" data-b="${p.b}" size="${Math.max(5, Math.min(26, Math.max(...q._p.blanks[p.b].map(a => a.length)) + 2))}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="blank ${p.b + 1}">`).join('');
+        `<input class="blank" data-b="${p.b}" size="${Math.max(5, Math.min(26, Math.max(...q._p.blanks[p.b].map(a => a.length)) + 2))}" autocomplete="off" data-protonpass-ignore="true" data-1p-ignore data-lpignore="true" data-bwignore="true" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="blank ${p.b + 1}">`).join('');
       return `<div class="q cloze">${html}</div>`;
     },
     read: (q, el) => $$('input.blank', el).map(i => i.value),
@@ -129,7 +129,7 @@
 
   H.calc = {
     render(q) {
-      return `<div class="q">${fmt(q.q)}</div>${q.tag ? '<div class="small">Type: ' + esc(q.tag) + ' (values change every time)</div>' : ''}<input class="line" id="calcIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.kind === 'num' ? 'number (0x.. and 2^n accepted)' : 'value (hex, or fault)'}">`;
+      return `<div class="q">${fmt(q.q)}</div>${q.tag ? '<div class="small">Type: ' + esc(q.tag) + ' (values change every time)</div>' : ''}<input class="line" id="calcIn" autocomplete="off" data-protonpass-ignore="true" data-1p-ignore data-lpignore="true" data-bwignore="true" autocapitalize="off" spellcheck="false" placeholder="${q.kind === 'num' ? 'number (0x.. and 2^n accepted)' : 'value (hex, or fault)'}">`;
     },
     read: (q, el) => $('input.line', el).value,
     restore: (q, el, ans) => { $('input.line', el).value = ans || ''; },
@@ -380,7 +380,7 @@
       if (st.text) s += `<div class="simtext">${fmt(st.text)}</div>`;
       if (st.code) s += `<pre><code>${esc(st.code)}</code></pre>`;
       if (st.table) s += `<div class="tblwrap"><table class="simtbl"><thead><tr>${st.table.head.map(h => `<th>${inl(h)}</th>`).join('')}</tr></thead><tbody>${st.table.rows.map(r => `<tr>${r.map(c => `<td>${inl(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-      const f = q.fields.map((f, i) => `<div class="simf"><label for="sf${i}">${inl(f.label)}</label><input class="line simin" id="sf${i}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.kind === 'num' ? 'number (0x.. accepted)' : 'value'}">${f.unit ? `<span class="small">${esc(f.unit)}</span>` : ''}<span class="mk2"></span></div>`).join('');
+      const f = q.fields.map((f, i) => `<div class="simf"><label for="sf${i}">${inl(f.label)}</label><input class="line simin" id="sf${i}" data-i="${i}" autocomplete="off" data-protonpass-ignore="true" data-1p-ignore data-lpignore="true" data-bwignore="true" autocapitalize="off" spellcheck="false" placeholder="${f.kind === 'num' ? 'number (0x.. accepted)' : 'value'}">${f.unit ? `<span class="small">${esc(f.unit)}</span>` : ''}<span class="mk2"></span></div>`).join('');
       return `<div class="q">${fmt(q.q)}</div>${q.tag ? '<div class="small">Type: ' + esc(q.tag) + ' (values change every time)</div>' : ''}${s}<div class="simfs">${f}</div><div class="hintbox small" hidden></div>`;
     },
     bind(q, el) {
